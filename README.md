@@ -3,8 +3,8 @@ API para aplicação mobile de e-learning
 
 ### Configurar o ambiente de desenvolvimento
 
-**IDE:** Visual Studio Code
-**Linguagem:** Python 3.8 ou superior
+- **IDE:** Visual Studio Code
+- **Linguagem:** Python 3.8 ou superior
 
 Inicialize o ambiente de desenvolvimento com o seguinte comando:
 
@@ -37,3 +37,21 @@ Para executar o projeto, execute o seguinte comando:
 ```
 python app.py
 ```
+
+### Implantando o projeto no servidor
+
+Dentro do diretório do projeto, execute o seguinte comando para construir a imagem Docker:
+
+```
+docker build -t elearning:latest .
+```
+
+Uma vez construída a imagem, execute o container Docker com o seguinte comando:
+
+```
+docker run --name elearning -p 5000:5000 -d elearning:latest
+```
+
+A API estará acessível através da URL http://<ip-do-servidor>:5000/elearning.
+
+Configure adequadamente o servidor Web para realizar o proxy reverso para a aplicação, evitando de expor a porta 5000.

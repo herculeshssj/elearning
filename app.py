@@ -5,6 +5,7 @@ from functools import wraps
 import uuid
 import jwt
 import datetime
+import enum
 
 
 app = Flask(__name__)
@@ -15,6 +16,27 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
  
 db = SQLAlchemy(app)
 
+class Vinculo(enum.Enum):
+    Admin = 1
+    Professor = 2
+    Colaborador = 3
+    Aluno = 4
+
+
+class Escola(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    nome = db.Column(db.String(100), nullable = False)
+
+
+class Pessoa(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    nome = db.Column(db.String(100), nullable = False)
+    matricula = db.Column(db.String(50), nullable = True)
+    escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable = False)
+    senha = db.Column(db.String(100), nullable = False)
+    vinculo = db.Column(db.Integer, nullable = False)
+    ativo = db.Column(db.Boolean)
+
 
 class Users(db.Model):
    id = db.Column(db.Integer, primary_key=True)
@@ -22,6 +44,7 @@ class Users(db.Model):
    name = db.Column(db.String(50))
    password = db.Column(db.String(50))
    admin = db.Column(db.Boolean)
+
 
 class Books(db.Model):
    id = db.Column(db.Integer, primary_key=True)
@@ -31,6 +54,24 @@ class Books(db.Model):
    Publisher = db.Column(db.String(50), nullable=False)
    book_prize = db.Column(db.Integer)
 
+
+def inicializa_db():
+    # Gera o ID da escola
+    idEscola = str(uuid.uuid4())
+
+    # Gera o hash da senha do usuário admin. Senha: 123456
+    hashed_password = generate_password_hash('123456', method='sha256')
+
+    # Instancia a escola
+    escola = Escola(id = idEscola, nome='Escola padrão')
+
+    # Instancia o usuário administrador
+    admin = Pessoa(id = str(uuid.uuid4()), nome='Administrador', matricula='123456789', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Admin.value, ativo = True)
+
+    db.session.add(escola) # Persiste a escola
+    db.session.add(admin) # Persiste o usuário administrador
+    db.session.commit()
+    print('Banco de dados inicializado!')
 
 
 def token_required(f):

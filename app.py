@@ -110,6 +110,25 @@ def buscar_todas_escolas():
     return jsonify({'escolas': resultado})
 
 
+
+"""
+Efetua a autenticação do usuário
+"""
+@app.route('/elearning/autentica', methods=['POST']) 
+def autenticar_usuario():
+    auth = request.get_json()
+    if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
+       return make_response('Matrícula, escola e/ou senha vazios!', 401, {'Autenticacao': 'Autenticação requerida!"'})
+
+    usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId = auth['escola']).first()
+    if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
+        token = jwt.encode({'usuarioId' : usuario.id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
+        return jsonify({'token': token})
+    
+    return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})
+        
+
+
 """
 Autenticação nos alunos, professores e colaboradores no sistema
 """

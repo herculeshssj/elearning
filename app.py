@@ -63,7 +63,7 @@ def inicializa_db():
     hashed_password = generate_password_hash('123456', method='sha256')
 
     # Instancia a escola
-    escola = Escola(id = idEscola, nome='Escola padrão')
+    escola = Escola(id = idEscola, nome='Escola padrao')
 
     # Instancia o usuário administrador
     admin = Pessoa(id = str(uuid.uuid4()), nome='Administrador', matricula='123456789', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Admin.value, ativo = True)
@@ -82,15 +82,32 @@ def token_required(f):
            token = request.headers['x-access-tokens']
  
        if not token:
-           return jsonify({'message': 'a valid token is missing'})
+           return jsonify({'message': 'Um token válida está ausente!'})
        try:
            data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS512"])
            current_user = Users.query.filter_by(public_id=data['public_id']).first()
        except:
-           return jsonify({'message': 'token is invalid'})
+           return jsonify({'message': 'Token é inválido!'})
  
        return f(current_user, *args, **kwargs)
    return decorator
+
+
+
+"""
+Retorna a lista de escolas cadastradas
+"""
+@app.route('/elearning/escolas', methods=['GET'])
+def buscar_todas_escolas():
+    escolas = Escola.query.all()
+    resultado = []
+    for escola in escolas:
+        dados = {}
+        dados['id'] = escola.id
+        dados['nome'] = escola.nome
+        resultado.append(dados)
+
+    return jsonify({'escolas': resultado})
 
 
 """

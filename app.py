@@ -85,7 +85,7 @@ def token_required(f):
            return jsonify({'message': 'Um token válida está ausente!'})
        try:
            data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS512"])
-           current_user = Users.query.filter_by(public_id=data['public_id']).first()
+           current_user = Pessoa.query.filter_by(id=data['usuarioId']).first()
        except:
            return jsonify({'message': 'Token é inválido!'})
  
@@ -120,13 +120,14 @@ def autenticar_usuario():
     if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
        return make_response('Matrícula, escola e/ou senha vazios!', 401, {'Autenticacao': 'Autenticação requerida!"'})
 
-    usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId = auth['escola']).first()
+    usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId = auth['escola'], ativo=True).first()
     if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
         token = jwt.encode({'usuarioId' : usuario.id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
         return jsonify({'token': token})
     
     return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})
         
+
 
 
 """
@@ -145,6 +146,31 @@ def login_user():
        return jsonify({'token' : token})
  
    return make_response('Username and/or password incorrect',  401, {'Authentication': '"login required"'})
+
+
+
+"""
+Recupera as informações do usuário logado
+"""
+@app.route('/elearning/usuario', methods=['GET'])
+@token_required
+def recupera_usuario(current_user): 
+    usuario = Pessoa.query.filter_by(id = current_user.id).first()
+    if usuario is not None:
+        data = []
+        data.append(
+            {
+                "id": current_user.id,
+                "nome": current_user.nome,
+                "matricula": current_user.matricula,
+                "escola": current_user.escolaId,
+                "vinculo": current_user.vinculo
+            }
+        )
+        return jsonify({'usuario': data})
+    
+    return jsonify({'message': 'Usuário não encontrado!'})
+
 
 
 """

@@ -28,6 +28,12 @@ class Escola(db.Model):
     nome = db.Column(db.String(100), nullable = False)
 
 
+
+class Disciplina(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    nome = db.Column(db.String(100), nullable = False)
+
+
 class Pessoa(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable = False)
@@ -254,6 +260,35 @@ def delete_book(current_user, book_id):
    return jsonify({'message': 'Book deleted'})
  
 """
+
+"""
+Métodos REST para gerenciamento das disciplinas
+"""
+# Retorna todas as disciplinas da escola - método GET
+def disciplina_listar():
+    pass
+
+# Retorna uma disciplina - método GET
+def disciplina_visualizar():
+    pass
+
+# Salva uma disciplina - método POST
+def disciplina_salvar():
+    pass
+
+# Altera uma disciplina - método PUT
+def disciplina_alterar():
+    pass
+
+# Exclui uma disciplina - método DELETE
+def disciplina_excluir():
+    pass
+
+# Retorna as disciplinas de acordo com parâmetros - método GET
+def disciplina_buscar():
+    pass
+
+
 
 """
 Inicia a aplicação

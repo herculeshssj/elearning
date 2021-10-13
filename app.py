@@ -47,6 +47,22 @@ class Pessoa(db.Model):
     ativo = db.Column(db.Boolean)
 
 
+class Turma(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    nome = db.Column(db.String(100), nullable = False)
+    codigo = db.Column(db.String(20), nullable = False)
+    escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable=False)
+
+
+class Tarefa(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    professor = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable = False)
+    status = db.Column(db.Integer, nullable = False)
+    disciplina = db.Column(db.String(36), db.ForeignKey('disciplina.id'), nullable = False)
+    descricao = db.Column(db.String(100), nullable = False)
+    turma = db.Column(db.String(36), db.ForeignKey('turma.id'), nullable = True)
+
+
 def inicializa_db():
     # Gera o ID da escola
     # idEscola = str(uuid.uuid4())
@@ -72,6 +88,22 @@ def inicializa_db():
     # Persiste as disciplinas
     db.session.add(portugues)
     db.session.add(matematica)    
+
+    # Instancia duas turmas
+    turmaA = Turma(id = str(uuid.uuid4()), nome = '8a ano - Turma A', codigo = 'TURMA_8A', escolaId = idEscola)
+    turmaB = Turma(id = str(uuid.uuid4()), nome = '8a ano - Turma B', codigo = 'TURMA_8B', escolaId = idEscola)
+
+    # Persiste as turmas
+    db.session.add(turmaA)
+    db.session.add(turmaB)
+
+    # Instancia dois professores
+    professorA = Pessoa(id = str(uuid.uuid4()), nome='Arnaldo - Português', matricula='13579', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Professor.value, ativo = True)
+    professorB = Pessoa(id = str(uuid.uuid4()), nome='Bernardo - Matemática', matricula='02468', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Professor.value, ativo = True)
+
+    # Persiste os professores
+    db.session.add(professorA)
+    db.session.add(professorB)
 
     db.session.commit()
     print('Banco de dados inicializado!')

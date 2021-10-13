@@ -10,11 +10,14 @@ import enum
 
 app = Flask(__name__)
  
+
 app.config['SECRET_KEY']='004f2af45d3a4e161a7dd2d17fdae47f'
 app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///elearning.sqlite'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
  
+
 db = SQLAlchemy(app)
+
 
 class Vinculo(enum.Enum):
     Admin = 1
@@ -28,10 +31,10 @@ class Escola(db.Model):
     nome = db.Column(db.String(100), nullable = False)
 
 
-
 class Disciplina(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable = False)
+    escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable = False)
 
 
 class Pessoa(db.Model):
@@ -44,26 +47,11 @@ class Pessoa(db.Model):
     ativo = db.Column(db.Boolean)
 
 
-class Users(db.Model):
-   id = db.Column(db.Integer, primary_key=True)
-   public_id = db.Column(db.Integer)
-   name = db.Column(db.String(50))
-   password = db.Column(db.String(50))
-   admin = db.Column(db.Boolean)
-
-
-class Books(db.Model):
-   id = db.Column(db.Integer, primary_key=True)
-   user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
-   name = db.Column(db.String(50), unique=True, nullable=False)
-   Author = db.Column(db.String(50), unique=True, nullable=False)
-   Publisher = db.Column(db.String(50), nullable=False)
-   book_prize = db.Column(db.Integer)
-
-
 def inicializa_db():
     # Gera o ID da escola
-    idEscola = str(uuid.uuid4())
+    # idEscola = str(uuid.uuid4())
+    # idEscola congelado para poder facilitar nos testes com a API
+    idEscola = '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7'
 
     # Gera o hash da senha do usuário admin. Senha: 123456
     hashed_password = generate_password_hash('123456', method='sha256')
@@ -72,10 +60,19 @@ def inicializa_db():
     escola = Escola(id = idEscola, nome='Escola padrao')
 
     # Instancia o usuário administrador
-    admin = Pessoa(id = str(uuid.uuid4()), nome='Administrador', matricula='123456789', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Admin.value, ativo = True)
+    admin = Pessoa(id = str(uuid.uuid4()), nome='Administrador', matricula='123456', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Admin.value, ativo = True)
 
     db.session.add(escola) # Persiste a escola
     db.session.add(admin) # Persiste o usuário administrador
+
+    # Instancia duas disciplinas
+    portugues = Disciplina(id = str(uuid.uuid4()), nome='Português', escolaId = idEscola)
+    matematica = Disciplina(id = str(uuid.uuid4()), nome='Matemática', escolaId = idEscola)
+
+    # Persiste as disciplinas
+    db.session.add(portugues)
+    db.session.add(matematica)    
+
     db.session.commit()
     print('Banco de dados inicializado!')
 
@@ -99,7 +96,6 @@ def token_required(f):
    return decorator
 
 
-
 """
 Retorna a lista de escolas cadastradas
 """
@@ -114,7 +110,6 @@ def buscar_todas_escolas():
         resultado.append(dados)
 
     return jsonify({'escolas': resultado})
-
 
 
 """
@@ -133,7 +128,6 @@ def autenticar_usuario():
     
     return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})
         
-
 
 """
 Recupera as informações do usuário logado
@@ -158,140 +152,86 @@ def recupera_usuario(current_user):
     return jsonify({'message': 'Usuário não encontrado!'})
 
 
-
-
-"""
-Autenticação nos alunos, professores e colaboradores no sistema
-"""
-@app.route('/elearning/login', methods=['POST']) 
-def login_user():
-   auth = request.get_json() 
-   if not auth or not auth['username'] or not auth['password']: 
-       return make_response('Username and/or password empty', 401, {'Authentication': 'login required"'})   
- 
-   user = Users.query.filter_by(name=auth['username']).first()  
-   if user is not None and check_password_hash(user.password, auth['password']):
-       token = jwt.encode({'public_id' : user.public_id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
- 
-       return jsonify({'token' : token})
- 
-   return make_response('Username and/or password incorrect',  401, {'Authentication': '"login required"'})
-
-
-
-
-
-
-
-"""
-Rotina de teste - Listagem de usuários cadastrados
-"""
-@app.route('/elearning/users', methods=['GET'])
-@token_required
-def get_all_users(current_user): 
- 
-   users = Users.query.all()
-   result = []  
-   for user in users:  
-       user_data = {}  
-       user_data['public_id'] = user.public_id 
-       user_data['name'] = user.name
-       user_data['password'] = user.password
-       user_data['admin'] = user.admin     
-       result.append(user_data)  
-
-   return jsonify({'users': result})
-
-
-"""
-@app.route('/elearning/register', methods=['POST'])
-def signup_user(): 
-   data = request.get_json() 
-   hashed_password = generate_password_hash(data['password'], method='sha256')
- 
-   new_user = Users(public_id=str(uuid.uuid4()), name=data['name'], password=hashed_password, admin=False)
-   db.session.add(new_user) 
-   db.session.commit()   
-   return jsonify({'message': 'registered successfully'})
-
-
-
-
-
-
-
-
-@app.route('/book', methods=['POST'])
-@token_required
-def create_book(current_user):
- 
-   data = request.get_json()
- 
-   new_books = Books(name=data['name'], Author=data['Author'], Publisher=data['Publisher'], book_prize=data['book_prize'], user_id=current_user.id) 
-   db.session.add(new_books)  
-   db.session.commit() 
-   return jsonify({'message' : 'new books created'})
-
-
-@app.route('/books', methods=['GET'])
-@token_required
-def get_books(current_user):
- 
-   books = Books.query.filter_by(user_id=current_user.id).all()
-   output = []
-   for book in books:
-       book_data = {}
-       book_data['id'] = book.id
-       book_data['name'] = book.name
-       book_data['Author'] = book.Author
-       book_data['Publisher'] = book.Publisher
-       book_data['book_prize'] = book.book_prize
-       output.append(book_data)
- 
-   return jsonify({'list_of_books' : output})
-
-
-@app.route('/books/<book_id>', methods=['DELETE'])
-@token_required
-def delete_book(current_user, book_id): 
- 
-   book = Books.query.filter_by(id=book_id, user_id=current_user.id).first()  
-   if not book:  
-       return jsonify({'message': 'book does not exist'})  
- 
-   db.session.delete(book) 
-   db.session.commit()  
-   return jsonify({'message': 'Book deleted'})
- 
-"""
-
 """
 Métodos REST para gerenciamento das disciplinas
 """
 # Retorna todas as disciplinas da escola - método GET
-def disciplina_listar():
-    pass
+@app.route('/elearning/disciplina', methods=['GET'])
+@token_required
+def disciplina_listar(current_user):
+    disciplinas = Disciplina.query.filter_by(escolaId = current_user.escolaId).all()
+    resultado = []
+    for disciplina in disciplinas:
+        resultado.append(
+            {
+                "id": disciplina.id,
+                "nome": disciplina.nome
+            }
+        )
+
+    return jsonify({'disciplinas': resultado})
+
 
 # Retorna uma disciplina - método GET
-def disciplina_visualizar():
-    pass
+@app.route('/elearning/disciplina/<idDisciplina>', methods=['GET'])
+@token_required
+def disciplina_visualizar(current_user, idDisciplina):
+    disciplina = Disciplina.query.filter_by(id = idDisciplina, escolaId = current_user.escolaId).first()
+    if disciplina is not None:
+        data = []
+        data.append(
+            {
+                "id": disciplina.id,
+                "nome": disciplina.nome
+            }
+        )
+        return jsonify({'usuario': data})
+    else:
+        return jsonify({'mensagem':'Disciplina não encontrada!'})
+
 
 # Salva uma disciplina - método POST
-def disciplina_salvar():
-    pass
+@app.route('/elearning/disciplina', methods=['POST'])
+@token_required
+def disciplina_salvar(current_user):
+    data = request.get_json()
+    disciplina = Disciplina(id = str(uuid.uuid4()), nome = data['nome'], escolaId = current_user.escolaId)
+    db.session.add(disciplina)
+    db.session.commit()
+    return jsonify({'mensagem':'Disciplina cadastrada!'})
+
 
 # Altera uma disciplina - método PUT
-def disciplina_alterar():
-    pass
+@app.route('/elearning/disciplina/<idDisciplina>', methods=['PUT'])
+@token_required
+def disciplina_alterar(current_user, idDisciplina):
+    data = request.get_json()
+    disciplina = Disciplina.query.filter_by(id = idDisciplina, escolaId = current_user.escolaId).first()
+    if disciplina is not None:
+        disciplina.nome = data['nome']
+        db.session.merge(disciplina)
+        db.session.commit()
+        return jsonify({'mensagem':'Disciplina alterada!'})
+    else:
+        return jsonify({'mensagem':'Disciplina não encontrada!'})
+
 
 # Exclui uma disciplina - método DELETE
-def disciplina_excluir():
-    pass
+@app.route('/elearning/disciplina/<idDisciplina>', methods=['DELETE'])
+@token_required
+def disciplina_excluir(current_user, idDisciplina):
+    disciplina = Disciplina.query.filter_by(id = idDisciplina, escolaId = current_user.escolaId).first()
+    if disciplina is not None:
+        db.session.delete(disciplina)
+        db.session.commit()
+        return jsonify({'mensagem':'Disciplina excluída!'})
+    else:
+        return jsonify({'mensagem':'Disciplina não encontrada!'})
+
 
 # Retorna as disciplinas de acordo com parâmetros - método GET
 def disciplina_buscar():
     pass
-
 
 
 """

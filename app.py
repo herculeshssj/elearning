@@ -135,26 +135,6 @@ def autenticar_usuario():
         
 
 
-
-"""
-Autenticação nos alunos, professores e colaboradores no sistema
-"""
-@app.route('/elearning/login', methods=['POST']) 
-def login_user():
-   auth = request.get_json() 
-   if not auth or not auth['username'] or not auth['password']: 
-       return make_response('Username and/or password empty', 401, {'Authentication': 'login required"'})   
- 
-   user = Users.query.filter_by(name=auth['username']).first()  
-   if user is not None and check_password_hash(user.password, auth['password']):
-       token = jwt.encode({'public_id' : user.public_id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
- 
-       return jsonify({'token' : token})
- 
-   return make_response('Username and/or password incorrect',  401, {'Authentication': '"login required"'})
-
-
-
 """
 Recupera as informações do usuário logado
 """
@@ -176,6 +156,30 @@ def recupera_usuario(current_user):
         return jsonify({'usuario': data})
     
     return jsonify({'message': 'Usuário não encontrado!'})
+
+
+
+
+"""
+Autenticação nos alunos, professores e colaboradores no sistema
+"""
+@app.route('/elearning/login', methods=['POST']) 
+def login_user():
+   auth = request.get_json() 
+   if not auth or not auth['username'] or not auth['password']: 
+       return make_response('Username and/or password empty', 401, {'Authentication': 'login required"'})   
+ 
+   user = Users.query.filter_by(name=auth['username']).first()  
+   if user is not None and check_password_hash(user.password, auth['password']):
+       token = jwt.encode({'public_id' : user.public_id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
+ 
+       return jsonify({'token' : token})
+ 
+   return make_response('Username and/or password incorrect',  401, {'Authentication': '"login required"'})
+
+
+
+
 
 
 

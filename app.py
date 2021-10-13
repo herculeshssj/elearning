@@ -56,11 +56,11 @@ class Turma(db.Model):
 
 class Tarefa(db.Model):
     id = db.Column(db.String(36), primary_key=True)
-    professor = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable = False)
+    professorId = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable = False)
     status = db.Column(db.Integer, nullable = False)
-    disciplina = db.Column(db.String(36), db.ForeignKey('disciplina.id'), nullable = False)
+    disciplinaId = db.Column(db.String(36), db.ForeignKey('disciplina.id'), nullable = False)
     descricao = db.Column(db.String(100), nullable = False)
-    turma = db.Column(db.String(36), db.ForeignKey('turma.id'), nullable = True)
+    turmaId = db.Column(db.String(36), db.ForeignKey('turma.id'), nullable = True)
 
 
 def inicializa_db():
@@ -264,6 +264,42 @@ def disciplina_excluir(current_user, idDisciplina):
 # Retorna as disciplinas de acordo com parâmetros - método GET
 def disciplina_buscar():
     pass
+
+
+
+"""
+Métodos REST para gerenciamento das tarefas
+"""
+# Retorna todas as tarefas do professor - método GET
+@app.route('/elearning/tarefa', methods=['GET'])
+@token_required
+def tarefa_listar(current_user):
+    tarefas = Tarefa.query.filter_by(professorId = current_user.id).all()
+    resultado = []
+    for tarefa in tarefas:
+        resultado.append(
+            {
+                "id": tarefa.id,
+                "professor": tarefa.professorId,
+                "disciplina": tarefa.disciplinaId,
+                "descricao": tarefa.descricao,
+                "turma": tarefa.turmaId,
+                "status": tarefa.status
+            }
+        )
+
+    return jsonify({'tarefas': resultado})
+
+
+# Salva uma nova tarefa - método POST
+@app.route('/elearning/tarefa', methods=['POST'])
+@token_required
+def tarefa_salvar(current_user):
+    data = request.get_json()
+    tarefa = Tarefa(id = str(uuid.uuid4()), professorId = current_user.id, disciplinaId = data['disciplina'], turmaId = data['turma'], descricao = data['descricao'], status = data['status'])
+    db.session.add(tarefa)
+    db.session.commit()
+    return jsonify({'mensagem':'Tarefa cadastrada!'})
 
 
 """

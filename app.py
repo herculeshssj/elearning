@@ -266,6 +266,26 @@ def disciplina_buscar():
     pass
 
 
+"""
+Métodos REST para gerenciamento das turmas
+"""
+# Retorna todas as turmas da escola
+@app.route('/elearning/turma', methods=['GET'])
+@token_required
+def turma_listar(current_user):
+    turmas = Turma.query.filter_by(escolaId = current_user.escolaId).all()
+    resultado = []
+    for turma in turmas:
+        resultado.append(
+            {
+                "id": turma.id,
+                "nome":turma.nome,
+                "codigo":turma.codigo
+            }
+        )
+
+    return jsonify({'turmas': resultado})
+
 
 """
 Métodos REST para gerenciamento das tarefas

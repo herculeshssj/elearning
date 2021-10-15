@@ -175,7 +175,7 @@ def recupera_usuario(current_user):
                 "id": current_user.id,
                 "nome": current_user.nome,
                 "matricula": current_user.matricula,
-                "escola": current_user.escolaId,
+                "escolaId": current_user.escolaId,
                 "vinculo": current_user.vinculo
             }
         )
@@ -300,10 +300,10 @@ def tarefa_listar(current_user):
         resultado.append(
             {
                 "id": tarefa.id,
-                "professor": tarefa.professorId,
-                "disciplina": tarefa.disciplinaId,
+                "professorId": tarefa.professorId,
+                "disciplinaId": tarefa.disciplinaId,
                 "descricao": tarefa.descricao,
-                "turma": tarefa.turmaId,
+                "turmaId": tarefa.turmaId,
                 "status": tarefa.status
             }
         )
@@ -316,7 +316,7 @@ def tarefa_listar(current_user):
 @token_required
 def tarefa_salvar(current_user):
     data = request.get_json()
-    tarefa = Tarefa(id = str(uuid.uuid4()), professorId = current_user.id, disciplinaId = data['disciplina'], turmaId = data['turma'], descricao = data['descricao'], status = data['status'])
+    tarefa = Tarefa(id = str(uuid.uuid4()), professorId = current_user.id, disciplinaId = data['disciplinaId'], turmaId = data['turmaId'], descricao = data['descricao'], status = data['status'])
     db.session.add(tarefa)
     db.session.commit()
     return jsonify({'mensagem':'Tarefa cadastrada!'})

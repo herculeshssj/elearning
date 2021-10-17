@@ -9,4 +9,4 @@ COPY . .
 
 ENV FLASK_CONFIG=production
 
-CMD [ "python", "./app.py" ]
+CMD [ "python", "./run.py" ]

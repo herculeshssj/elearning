@@ -1,0 +1,152 @@
+from flask import jsonify, make_response, request
+from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
+from app.models import Pessoa, Escola, Turma, Tarefa
+from app import app, db
+import datetime
+import uuid
+import jwt
+
+
+def token_required(f):
+    @wraps(f)
+    def decorator(*args, **kwargs):
+        token = None
+        if 'x-access-tokens' in request.headers:
+            token = request.headers['x-access-tokens']
+
+        if not token:
+            return jsonify({'message': 'Um token válida está ausente!'})
+        try:
+            data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS512"])
+            current_user = Pessoa.query.filter_by(id=data['usuarioId']).first()
+        except:
+            return jsonify({'message': 'Token é inválido!'})
+
+        return f(current_user, *args, **kwargs)
+
+    return decorator
+
+
+"""
+Retorna a lista de escolas cadastradas
+"""
+
+
+@app.route('/elearning/escolas', methods=['GET'])
+def buscar_todas_escolas():
+    escolas = Escola.query.all()
+    resultado = []
+    for escola in escolas:
+        dados = {}
+        dados['id'] = escola.id
+        dados['nome'] = escola.nome
+        resultado.append(dados)
+
+    return jsonify({'escolas': resultado})
+
+
+"""
+Efetua a autenticação do usuário
+"""
+
+
+@app.route('/elearning/autentica', methods=['POST'])
+def autenticar_usuario():
+    auth = request.get_json()
+    if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
+        return make_response('Matrícula, escola e/ou senha vazios!', 401, {'Autenticacao': 'Autenticação requerida!"'})
+
+    usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId=auth['escola'], ativo=True).first()
+    if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
+        token = jwt.encode({'usuarioId': usuario.id, 'exp': datetime.datetime.utcnow() + datetime.timedelta(days=1)},
+                           app.config['SECRET_KEY'], "HS512")
+        return jsonify({'token': token})
+
+    return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})
+
+
+"""
+Recupera as informações do usuário logado
+"""
+
+
+@app.route('/elearning/usuario', methods=['GET'])
+@token_required
+def recupera_usuario(current_user):
+    usuario = Pessoa.query.filter_by(id=current_user.id).first()
+    if usuario is not None:
+        data = []
+        data.append(
+            {
+                "id": current_user.id,
+                "nome": current_user.nome,
+                "matricula": current_user.matricula,
+                "escolaId": current_user.escolaId,
+                "vinculo": current_user.vinculo
+            }
+        )
+        return jsonify({'usuario': data})
+
+    return jsonify({'message': 'Usuário não encontrado!'})
+
+
+"""
+Métodos REST para gerenciamento das turmas
+"""
+
+
+# Retorna todas as turmas da escola
+@app.route('/elearning/turma', methods=['GET'])
+@token_required
+def turma_listar(current_user):
+    turmas = Turma.query.filter_by(escolaId=current_user.escolaId).all()
+    resultado = []
+    for turma in turmas:
+        resultado.append(
+            {
+                "id": turma.id,
+                "nome": turma.nome,
+                "codigo": turma.codigo
+            }
+        )
+
+    return jsonify({'turmas': resultado})
+
+
+"""
+Métodos REST para gerenciamento das tarefas
+"""
+
+
+# Retorna todas as tarefas do professor - método GET
+@app.route('/elearning/tarefa', methods=['GET'])
+@token_required
+def tarefa_listar(current_user):
+    tarefas = Tarefa.query.filter_by(professorId=current_user.id).all()
+    resultado = []
+    for tarefa in tarefas:
+        resultado.append(
+            {
+                "id": tarefa.id,
+                "professorId": tarefa.professorId,
+                "disciplinaId": tarefa.disciplinaId,
+                "descricao": tarefa.descricao,
+                "turmaId": tarefa.turmaId,
+                "status": tarefa.status
+            }
+        )
+
+    return jsonify({'tarefas': resultado})
+
+
+# Salva uma nova tarefa - método POST
+@app.route('/elearning/tarefa', methods=['POST'])
+@token_required
+def tarefa_salvar(current_user):
+    data = request.get_json()
+    tarefa = Tarefa(id=str(uuid.uuid4()), professorId=current_user.id, disciplinaId=data['disciplinaId'],
+                    turmaId=data['turmaId'], descricao=data['descricao'], status=data['status'])
+    db.session.add(tarefa)
+    db.session.commit()
+    return jsonify({'mensagem': 'Tarefa cadastrada!'})

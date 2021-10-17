@@ -1,5 +1,6 @@
 flask==1.1.2
 pyjwt==2.0.0
-datetime
-uuid
+datetime~=4.3
+uuid~=1.30
 Flask-SQLAlchemy
+Werkzeug~=2.0.1

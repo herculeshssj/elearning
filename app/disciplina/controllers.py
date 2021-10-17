@@ -1,0 +1,91 @@
+from flask import jsonify, request, Blueprint
+from app import db
+from app.controllers import token_required
+from app.disciplina.models import Disciplina
+import uuid
+
+# Define the blueprint: 'disciplina', set its url prefix: app.url/auth
+mod_disciplina = Blueprint('disciplina', __name__, url_prefix='/elearning')
+
+"""
+Métodos REST para gerenciamento das disciplinas
+"""
+
+
+# Retorna todas as disciplinas da escola - método GET
+@mod_disciplina.route('/disciplina', methods=['GET'])
+@token_required
+def disciplina_listar(current_user):
+    disciplinas = Disciplina.query.filter_by(escolaId=current_user.escolaId).all()
+    resultado = []
+    for disciplina in disciplinas:
+        resultado.append(
+            {
+                "id": disciplina.id,
+                "nome": disciplina.nome
+            }
+        )
+
+    return jsonify({'disciplinas': resultado})
+
+
+# Retorna uma disciplina - método GET
+@mod_disciplina.route('/disciplina/<idDisciplina>', methods=['GET'])
+@token_required
+def disciplina_visualizar(current_user, idDisciplina):
+    disciplina = Disciplina.query.filter_by(id=idDisciplina, escolaId=current_user.escolaId).first()
+    if disciplina is not None:
+        data = []
+        data.append(
+            {
+                "id": disciplina.id,
+                "nome": disciplina.nome
+            }
+        )
+        return jsonify({'disciplina': data})
+    else:
+        return jsonify({'mensagem': 'Disciplina não encontrada!'})
+
+
+# Salva uma disciplina - método POST
+@mod_disciplina.route('/disciplina', methods=['POST'])
+@token_required
+def disciplina_salvar(current_user):
+    data = request.get_json()
+    disciplina = Disciplina(id=str(uuid.uuid4()), nome=data['nome'], escolaId=current_user.escolaId)
+    db.session.add(disciplina)
+    db.session.commit()
+    return jsonify({'mensagem': 'Disciplina cadastrada!'})
+
+
+# Altera uma disciplina - método PUT
+@mod_disciplina.route('/disciplina/<idDisciplina>', methods=['PUT'])
+@token_required
+def disciplina_alterar(current_user, idDisciplina):
+    data = request.get_json()
+    disciplina = Disciplina.query.filter_by(id=idDisciplina, escolaId=current_user.escolaId).first()
+    if disciplina is not None:
+        disciplina.nome = data['nome']
+        db.session.merge(disciplina)
+        db.session.commit()
+        return jsonify({'mensagem': 'Disciplina alterada!'})
+    else:
+        return jsonify({'mensagem': 'Disciplina não encontrada!'})
+
+
+# Exclui uma disciplina - método DELETE
+@mod_disciplina.route('/disciplina/<idDisciplina>', methods=['DELETE'])
+@token_required
+def disciplina_excluir(current_user, idDisciplina):
+    disciplina = Disciplina.query.filter_by(id=idDisciplina, escolaId=current_user.escolaId).first()
+    if disciplina is not None:
+        db.session.delete(disciplina)
+        db.session.commit()
+        return jsonify({'mensagem': 'Disciplina excluída!'})
+    else:
+        return jsonify({'mensagem': 'Disciplina não encontrada!'})
+
+
+# Retorna as disciplinas de acordo com parâmetros - método GET
+def disciplina_buscar():
+    pass

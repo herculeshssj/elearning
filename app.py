@@ -155,7 +155,7 @@ def autenticar_usuario():
 
     usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId = auth['escola'], ativo=True).first()
     if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
-        token = jwt.encode({'usuarioId' : usuario.id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(minutes=60)}, app.config['SECRET_KEY'], "HS512")
+        token = jwt.encode({'usuarioId' : usuario.id, 'exp' : datetime.datetime.utcnow() + datetime.timedelta(days=1)}, app.config['SECRET_KEY'], "HS512")
         return jsonify({'token': token})
     
     return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})

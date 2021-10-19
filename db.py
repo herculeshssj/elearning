@@ -28,6 +28,10 @@ def inicializa_db():
     db.session.add(escola) # Persiste a escola
     db.session.add(admin) # Persiste o usuário administrador
 
+    # Cria mais uma escola de exemplo
+    escolaExemplo = Escola(id = str(uuid.uuid4()), nome='Escola exemplo')
+    db.session.add(escolaExemplo)
+
     # Instancia duas disciplinas
     portugues = Disciplina(id = str(uuid.uuid4()), nome='Português', escolaId = idEscola)
     matematica = Disciplina(id = str(uuid.uuid4()), nome='Matemática', escolaId = idEscola)
@@ -51,6 +55,16 @@ def inicializa_db():
     # Persiste os professores
     db.session.add(professorA)
     db.session.add(professorB)
+
+    # Instancia três alunos
+    aluno1 = Pessoa(id = str(uuid.uuid4()), nome='Huguinho', matricula='11111', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Aluno.value, ativo = True)
+    aluno2 = Pessoa(id = str(uuid.uuid4()), nome='Zezinho', matricula='22222', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Aluno.value, ativo = True)
+    aluno3 = Pessoa(id = str(uuid.uuid4()), nome='Luizinho', matricula='33333', escolaId = idEscola, senha = hashed_password, vinculo = Vinculo.Aluno.value, ativo = True)
+
+    # Persiste os alunos
+    db.session.add(aluno1)
+    db.session.add(aluno2)
+    db.session.add(aluno3)
 
     db.session.commit()
     print('Banco de dados inicializado!')

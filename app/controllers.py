@@ -76,16 +76,13 @@ Recupera as informações do usuário logado
 def recupera_usuario(current_user):
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
-        data = []
-        data.append(
-            {
-                "id": current_user.id,
-                "nome": current_user.nome,
-                "matricula": current_user.matricula,
-                "escolaId": current_user.escolaId,
-                "vinculo": current_user.vinculo
-            }
-        )
+        data = {
+            "id": current_user.id,
+            "nome": current_user.nome,
+            "matricula": current_user.matricula,
+            "escolaId": current_user.escolaId,
+            "vinculo": current_user.vinculo         
+        }
         return jsonify({'usuario': data})
 
     return jsonify({'message': 'Usuário não encontrado!'})

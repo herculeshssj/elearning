@@ -1,7 +1,7 @@
-from flask import jsonify, make_response, request
+from flask import json, jsonify, make_response, request
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
-from app.models import Pessoa, Escola, Turma, Tarefa
+from app.models import Pessoa, Escola, StatusTarefa, Turma, Tarefa
 from app import app, db
 import datetime
 import uuid
@@ -150,3 +150,44 @@ def tarefa_salvar(current_user):
     db.session.add(tarefa)
     db.session.commit()
     return jsonify({'mensagem': 'Tarefa cadastrada!'})
+
+
+# Altera uma tarefa - método PUT
+@app.route('/elearning/tarefa/<idTarefa>', methods=['PUT'])
+@token_required
+def tarefa_alterar(current_user, idTarefa):
+    data = request.get_json()
+    tarefa = Tarefa.query.filter_by(id=idTarefa).first()
+    if tarefa is not None:
+        tarefa.disciplinaId = data['disciplinaId']
+        tarefa.descricao = data['descricao']
+        tarefa.turmaId = data['turmaId']
+        tarefa.status = data['status']
+
+        db.session.merge(tarefa)
+        db.session.commit()
+        return jsonify({'mensagem': 'Tarefa alterada!'})
+    else:
+        return jsonify({'mensagem': 'Tarefa não encontrada!'})
+
+
+
+# Retorna todas as tarefas disponíveis para os alunos - método GET
+@app.route('/elearning/aluno/tarefa', methods=['GET'])
+@token_required
+def tarefa_aluno_listar(current_user):
+    tarefas = Tarefa.query.filter_by(status=StatusTarefa.Publicado.value).all()
+    resultado = []
+    for tarefa in tarefas:
+        resultado.append(
+            {
+                "id": tarefa.id,
+                "professorId": tarefa.professorId,
+                "disciplinaId": tarefa.disciplinaId,
+                "descricao": tarefa.descricao,
+                "turmaId": tarefa.turmaId,
+                "status": tarefa.status
+            }
+        )
+
+    return jsonify({'tarefas': resultado})

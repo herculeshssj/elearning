@@ -9,6 +9,12 @@ class Vinculo(enum.Enum):
     Aluno = 4
 
 
+class StatusTarefa(enum.Enum):
+    Cadastrado = 0
+    Publicado = 1
+    Concluido = 2
+
+
 class Escola(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable=False)

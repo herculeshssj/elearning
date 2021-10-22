@@ -138,6 +138,26 @@ def tarefa_listar(current_user):
     return jsonify({'tarefas': resultado})
 
 
+# Retorna uma tarefa - método GET
+@app.route('/elearning/tarefa/<idTarefa>', methods=['GET'])
+@token_required
+def tarefa_visualizar(current_user, idTarefa):
+    tarefa = Tarefa.query.filter_by(id = idTarefa).first()
+    resultado = {}
+    if tarefa is not None:
+        resultado = { 
+            "id": tarefa.id,
+            "professorId": tarefa.professorId,
+            "disciplinaId": tarefa.disciplinaId,
+            "descricao": tarefa.descricao,
+            "titulo": tarefa.titulo,
+            "turmaId": tarefa.turmaId,
+            "status": tarefa.status
+        }
+    
+    return jsonify({'tarefa': resultado})
+
+
 # Salva uma nova tarefa - método POST
 @app.route('/elearning/tarefa', methods=['POST'])
 @token_required

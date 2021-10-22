@@ -42,5 +42,6 @@ class Tarefa(db.Model):
     professorId = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     status = db.Column(db.Integer, nullable=False)
     disciplinaId = db.Column(db.String(36), db.ForeignKey('disciplina.id'), nullable=False)
+    titulo = db.Column(db.String(50), nullable=False)
     descricao = db.Column(db.String(100), nullable=False)
     turmaId = db.Column(db.String(36), db.ForeignKey('turma.id'), nullable=True)

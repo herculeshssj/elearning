@@ -129,6 +129,7 @@ def tarefa_listar(current_user):
                 "professorId": tarefa.professorId,
                 "disciplinaId": tarefa.disciplinaId,
                 "descricao": tarefa.descricao,
+                "titulo": tarefa.titulo,
                 "turmaId": tarefa.turmaId,
                 "status": tarefa.status
             }
@@ -143,7 +144,7 @@ def tarefa_listar(current_user):
 def tarefa_salvar(current_user):
     data = request.get_json()
     tarefa = Tarefa(id=str(uuid.uuid4()), professorId=current_user.id, disciplinaId=data['disciplinaId'],
-                    turmaId=data['turmaId'], descricao=data['descricao'], status=data['status'])
+                    turmaId=data['turmaId'], descricao=data['descricao'], titulo=data['titulo'], status=data['status'])
     db.session.add(tarefa)
     db.session.commit()
     return jsonify({'mensagem': 'Tarefa cadastrada!'})
@@ -158,6 +159,7 @@ def tarefa_alterar(current_user, idTarefa):
     if tarefa is not None:
         tarefa.disciplinaId = data['disciplinaId']
         tarefa.descricao = data['descricao']
+        tarefa.titulo = data['titulo']
         tarefa.turmaId = data['turmaId']
         tarefa.status = data['status']
 
@@ -182,6 +184,7 @@ def tarefa_aluno_listar(current_user):
                 "professorId": tarefa.professorId,
                 "disciplinaId": tarefa.disciplinaId,
                 "descricao": tarefa.descricao,
+                "titulo": tarefa.titulo,
                 "turmaId": tarefa.turmaId,
                 "status": tarefa.status
             }

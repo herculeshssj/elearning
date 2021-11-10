@@ -61,3 +61,11 @@ docker run --name elearning -p 5000:5000 -d elearning:latest
 A API estará acessível através da URL http://<ip-do-servidor>:5000/elearning.
 
 Configure adequadamente o servidor Web para realizar o proxy reverso para a aplicação, evitando de expor a porta 5000.
+
+### Diversos
+
+Havendo necessidade de incluir mais dependências ao projeto, não esquecer de atualizar o arquivo **requirements.txt** através do comando:
+
+```
+python -m pip freeze > requirements.txt
+```

@@ -4,7 +4,7 @@
 		"postgres-jdbc-17d00b9f996-7744c0e454c9e120": {
 			"provider": "postgresql",
 			"driver": "postgres-jdbc",
-			"name": "postgres",
+			"name": "postgres - localhost",
 			"save-password": true,
 			"read-only": false,
 			"configuration": {
@@ -15,10 +15,10 @@
 				"home": "postgresql_client",
 				"type": "dev",
 				"provider-properties": {
-					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-show-non-default-db@": "true",
 					"@dbeaver-show-template-db@": "false",
 					"@dbeaver-show-unavailable-db@": "false",
-					"show-database-statistics": "false",
+					"show-database-statistics": "true",
 					"@dbeaver-read-all-data-types-db@": "false",
 					"@dbeaver-use-prepared-statements-db@": "false",
 					"postgresql.dd.plain.string": "false",
@@ -26,6 +26,50 @@
 				},
 				"auth-model": "native",
 				"handlers": {}
+			}
+		},
+		"postgres-jdbc-17d154672ab-251d5c482e57db09": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "postgres - oracle-cloud",
+			"save-password": true,
+			"read-only": false,
+			"configuration": {
+				"host": "10.0.0.104",
+				"port": "5432",
+				"database": "postgres",
+				"url": "jdbc:postgresql://10.0.0.104:5432/postgres",
+				"home": "postgresql_client",
+				"type": "prod",
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "true",
+					"@dbeaver-show-template-db@": "false",
+					"@dbeaver-show-unavailable-db@": "false",
+					"show-database-statistics": "true",
+					"@dbeaver-read-all-data-types-db@": "false",
+					"@dbeaver-use-prepared-statements-db@": "false",
+					"postgresql.dd.plain.string": "false",
+					"postgresql.dd.tag.string": "false"
+				},
+				"auth-model": "native",
+				"handlers": {
+					"ssh_tunnel": {
+						"type": "TUNNEL",
+						"enabled": true,
+						"save-password": true,
+						"properties": {
+							"jumpServer0.authType": "PASSWORD",
+							"keyPath": "id_rsa",
+							"implementation": "jsch",
+							"jumpServer0.keyPath": "id_rsa",
+							"jumpServer0.port": 22,
+							"port": 22,
+							"jumpServer0.enabled": false,
+							"host": "140.238.236.153",
+							"authType": "PUBLIC_KEY"
+						}
+					}
+				}
 			}
 		}
 	},
@@ -38,6 +82,15 @@
 			"confirm-execute": false,
 			"confirm-data-change": false,
 			"auto-close-transactions": false
+		},
+		"prod": {
+			"name": "Production",
+			"color": "org.jkiss.dbeaver.color.connectionType.prod.background",
+			"description": "Production database",
+			"auto-commit": false,
+			"confirm-execute": true,
+			"confirm-data-change": true,
+			"auto-close-transactions": true
 		}
 	}
 }

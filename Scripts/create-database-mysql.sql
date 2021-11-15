@@ -17,36 +17,36 @@ flush privileges;
 
 -- Escola
 create table escola (
-	id varchar(36) default generate_uuid(),
+	id bigint auto_increment,
 	nome varchar(100) not null,
 	primary key(id)
 );
 
 -- Disciplina
 create table disciplina (
-	id varchar(36) default generate_uuid(),
+	id bigint auto_increment,
 	nome varchar(100) not null,
-	id_escola varchar(36) not null,
+	id_escola bigint not null,
 	primary key(id),
 	constraint fk_disciplina_escola foreign key (id_escola) references escola(id)
 );
 
 -- Turma
 create table turma (
-	id varchar(36) default generate_uuid(),
+	id bigint auto_increment,
 	nome varchar(100) not null,
 	codigo varchar(100) not null,
-	id_escola varchar(36) not null,
+	id_escola bigint not null,
 	primary key(id),
 	constraint fk_turma_escola foreign key (id_escola) references escola(id)
 );
 
 -- Pessoa
 create table pessoa (
-	id varchar(36) default generate_uuid(),
+	id bigint auto_increment,
 	nome varchar(100) not null,
 	matricula varchar(50) not null,
-	id_escola varchar(36) not null,
+	id_escola bigint not null,
 	senha varchar(64) not null,
 	vinculo integer,
 	ativo boolean,
@@ -56,9 +56,9 @@ create table pessoa (
 
 -- AlunoTurma
 create table aluno_turma (
-	id varchar(36) default generate_uuid(),
-	id_pessoa varchar(36) not null, 
-	id_turma varchar(36) not null,
+	id bigint auto_increment,
+	id_pessoa bigint not null, 
+	id_turma bigint not null,
 	primary key (id),
 	constraint fk_aluno_turma_pessoa foreign key(id_pessoa) references pessoa(id),
 	constraint fk_aluno_turma_turma foreign key(id_turma) references turma(id)
@@ -66,16 +66,16 @@ create table aluno_turma (
 
 -- Atributo
 create table atributo (
-	id varchar(36) default generate_uuid(),
+	id bigint auto_increment,
 	nome varchar(100) not null,
 	primary key(id)
 );
 
 -- PessoaAtributo
 create table pessoa_atributo (
-	id varchar(36) default generate_uuid(),
-	id_atributo varchar(36) not null,
-	id_pessoa varchar(36) not null,
+	id bigint auto_increment,
+	id_atributo bigint not null,
+	id_pessoa bigint not null,
 	valorAtributo varchar(100) not null,
 	primary key(id),
 	constraint fk_pessoa_atributo_atributo foreign key(id_atributo) references atributo(id),
@@ -84,12 +84,12 @@ create table pessoa_atributo (
 
 -- Desafio
 create table desafio (
-	id varchar(36) default generate_uuid(),
-	id_pessoa varchar(36) not null,
+	id bigint auto_increment,
+	id_pessoa bigint not null,
 	status_desafio integer,
-	id_disciplina varchar(36) not null,
+	id_disciplina bigint not null,
 	descricao varchar(300) not null,
-	id_turma varchar(36) null,
+	id_turma bigint null,
 	titulo varchar(100) not null,
 	primary key(id),
 	constraint fk_desafio_pessoa foreign key(id_pessoa) references pessoa(id),
@@ -99,9 +99,9 @@ create table desafio (
 
 -- DesafioAtributo
 create table desafio_atributo (
-	id varchar(36) default generate_uuid(),
-	id_atributo varchar(36) not null,
-	id_desafio varchar(36) not null,
+	id bigint auto_increment,
+	id_atributo bigint not null,
+	id_desafio bigint not null,
 	valor_atributo varchar(100) not null,
 	primary key(id),
 	constraint fk_desafio_atributo_atributo foreign key(id_atributo) references atributo(id),
@@ -110,9 +110,9 @@ create table desafio_atributo (
 
 -- PessoaDesafio
 create table pessoa_desafio (
-	id varchar(36) default generate_uuid(),
-	id_pessoa varchar(36) not null,
-	id_desafio varchar(36) not null,
+	id bigint auto_increment,
+	id_pessoa bigint not null,
+	id_desafio bigint not null,
 	status_desafio integer,
 	primary key(id),
 	constraint fk_pessoa_desafio_pessoa foreign key(id_pessoa) references pessoa(id),
@@ -121,8 +121,8 @@ create table pessoa_desafio (
 
 -- Conquista
 create table conquista (
-	id varchar(36) default generate_uuid(),
-	id_atributo varchar(36) not null,
+	id bigint auto_increment,
+	id_atributo bigint not null,
 	valor varchar(20) not null,
 	ativo boolean,
 	primary key (id),
@@ -131,10 +131,10 @@ create table conquista (
 
 -- Carrinho
 create table carrinho (
-	id varchar(36) default generate_uuid(),
-	id_conquista varchar(36) not null,
+	id bigint auto_increment,
+	id_conquista bigint not null,
 	quantidade integer,
-	id_pessoa varchar(36) not null,
+	id_pessoa bigint not null,
 	primary key(id),
 	constraint fk_carrinho_conquista foreign key(id_conquista) references conquista(id),
 	constraint fk_carrinho_pessoa foreign key(id_pessoa) references pessoa(id)
@@ -142,12 +142,12 @@ create table carrinho (
 
 -- HistoricoCompra
 create table historico_compra (
-	id varchar(36) default generate_uuid(),
-	id_conquista varchar(36) not null,
+	id bigint auto_increment,
+	id_conquista bigint not null,
 	quantidade integer,
 	valor varchar(20) not null,
 	data_compra timestamp default now(),
-	id_pessoa varchar(36),
+	id_pessoa bigint,
 	primary key(id),
 	constraint fk_historico_compra_conquista foreign key(id_conquista) references conquista(id),
 	constraint fk_historico_compra_pessoa foreign key(id_pessoa) references pessoa(id)

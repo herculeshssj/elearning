@@ -11,8 +11,7 @@
 				"database": "C:\\Git\\elearning\\elearning.sqlite",
 				"url": "jdbc:sqlite:C:\\Git\\elearning\\elearning.sqlite",
 				"type": "dev",
-				"auth-model": "native",
-				"handlers": {}
+				"auth-model": "native"
 			}
 		},
 		"postgres-jdbc-17d23a6ee30-1a28d3247980b24e": {
@@ -46,13 +45,13 @@
 						"save-password": true,
 						"properties": {
 							"jumpServer0.authType": "PASSWORD",
+							"jumpServer0.port": 22.0,
+							"port": 22.0,
 							"keyPath": "id_rsa",
 							"implementation": "jsch",
-							"jumpServer0.keyPath": "id_rsa",
-							"jumpServer0.port": 22,
-							"port": 22,
 							"jumpServer0.enabled": false,
 							"host": "140.238.236.153",
+							"jumpServer0.keyPath": "id_rsa",
 							"authType": "PUBLIC_KEY"
 						}
 					}
@@ -80,13 +79,13 @@
 						"save-password": true,
 						"properties": {
 							"jumpServer0.authType": "PASSWORD",
+							"jumpServer0.port": 22.0,
+							"port": 22.0,
 							"keyPath": "id_rsa",
 							"implementation": "jsch",
-							"jumpServer0.keyPath": "id_rsa",
-							"jumpServer0.port": 22,
-							"port": 22,
 							"jumpServer0.enabled": false,
 							"host": "140.238.236.153",
+							"jumpServer0.keyPath": "id_rsa",
 							"authType": "PUBLIC_KEY"
 						}
 					}

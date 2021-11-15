@@ -1,7 +1,7 @@
 from flask import json, jsonify, make_response, request
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
-from app.models import Pessoa, Escola, StatusTarefa, Turma, Tarefa
+from app.models import Pessoa, Escola, StatusDesafio, Turma, Desafio
 from app import app, db
 import datetime
 import uuid
@@ -120,7 +120,7 @@ Métodos REST para gerenciamento das tarefas
 @app.route('/elearning/tarefa', methods=['GET'])
 @token_required
 def tarefa_listar(current_user):
-    tarefas = Tarefa.query.filter_by(professorId=current_user.id).all()
+    tarefas = Desafio.query.filter_by(professorId=current_user.id).all()
     resultado = []
     for tarefa in tarefas:
         resultado.append(
@@ -142,7 +142,7 @@ def tarefa_listar(current_user):
 @app.route('/elearning/tarefa/<idTarefa>', methods=['GET'])
 @token_required
 def tarefa_visualizar(current_user, idTarefa):
-    tarefa = Tarefa.query.filter_by(id = idTarefa).first()
+    tarefa = Desafio.query.filter_by(id = idTarefa).first()
     resultado = {}
     if tarefa is not None:
         resultado = { 
@@ -163,7 +163,7 @@ def tarefa_visualizar(current_user, idTarefa):
 @token_required
 def tarefa_salvar(current_user):
     data = request.get_json()
-    tarefa = Tarefa(id=str(uuid.uuid4()), professorId=current_user.id, disciplinaId=data['disciplinaId'],
+    tarefa = Desafio(id=str(uuid.uuid4()), professorId=current_user.id, disciplinaId=data['disciplinaId'],
                     turmaId=data['turmaId'], descricao=data['descricao'], titulo=data['titulo'], status=data['status'])
     db.session.add(tarefa)
     db.session.commit()
@@ -175,7 +175,7 @@ def tarefa_salvar(current_user):
 @token_required
 def tarefa_alterar(current_user, idTarefa):
     data = request.get_json()
-    tarefa = Tarefa.query.filter_by(id=idTarefa).first()
+    tarefa = Desafio.query.filter_by(id=idTarefa).first()
     if tarefa is not None:
         tarefa.disciplinaId = data['disciplinaId']
         tarefa.descricao = data['descricao']
@@ -195,7 +195,7 @@ def tarefa_alterar(current_user, idTarefa):
 @app.route('/elearning/aluno/tarefa', methods=['GET'])
 @token_required
 def tarefa_aluno_listar(current_user):
-    tarefas = Tarefa.query.filter_by(status=StatusTarefa.Publicado.value).all()
+    tarefas = Desafio.query.filter_by(status=StatusDesafio.Publicado.value).all()
     resultado = []
     for tarefa in tarefas:
         resultado.append(

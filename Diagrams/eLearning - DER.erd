@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="eLearning - DER.erd">
+	<entities>
+		<data-source id="postgres-jdbc-17d23a6ee30-1a28d3247980b24e">
+			<entity id="1" name="aluno_turma" fq-name="public.aluno_turma" order="0" x="385" y="890">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="2" name="atributo" fq-name="public.atributo" order="1" x="1030" y="27">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="3" name="carrinho" fq-name="public.carrinho" order="2" x="809" y="291">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="4" name="conquista" fq-name="public.conquista" order="3" x="728" y="120">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="5" name="desafio" fq-name="public.desafio" order="4" x="245" y="648">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="6" name="desafio_atributo" fq-name="public.desafio_atributo" order="5" x="112" y="49">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="7" name="disciplina" fq-name="public.disciplina" order="6" x="774" y="684">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="8" name="escola" fq-name="public.escola" order="7" x="1056" y="635">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="9" name="historico_compra" fq-name="public.historico_compra" order="8" x="367" y="214">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="10" name="pessoa" fq-name="public.pessoa" order="9" x="557" y="454">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="11" name="pessoa_atributo" fq-name="public.pessoa_atributo" order="10" x="1044" y="399">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="12" name="pessoa_desafio" fq-name="public.pessoa_desafio" order="11" x="14" y="398">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="13" name="turma" fq-name="public.turma" order="12" x="806" y="883">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="fk_conquista_atributo" fq-name="public.conquista.fk_conquista_atributo" type="fk" pk-ref="2" fk-ref="4"/>
+		<relation name="fk_desafio_atributo_atributo" fq-name="public.desafio_atributo.fk_desafio_atributo_atributo" type="fk" pk-ref="2" fk-ref="6"/>
+		<relation name="fk_pessoa_atributo_atributo" fq-name="public.pessoa_atributo.fk_pessoa_atributo_atributo" type="fk" pk-ref="2" fk-ref="11"/>
+		<relation name="fk_carrinho_conquista" fq-name="public.carrinho.fk_carrinho_conquista" type="fk" pk-ref="4" fk-ref="3"/>
+		<relation name="fk_historico_compra_conquista" fq-name="public.historico_compra.fk_historico_compra_conquista" type="fk" pk-ref="4" fk-ref="9"/>
+		<relation name="fk_desafio_atributo_desafio" fq-name="public.desafio_atributo.fk_desafio_atributo_desafio" type="fk" pk-ref="5" fk-ref="6"/>
+		<relation name="fk_pessoa_desafio_desafio" fq-name="public.pessoa_desafio.fk_pessoa_desafio_desafio" type="fk" pk-ref="5" fk-ref="12"/>
+		<relation name="fk_desafio_disciplina" fq-name="public.desafio.fk_desafio_disciplina" type="fk" pk-ref="7" fk-ref="5"/>
+		<relation name="fk_disciplina_escola" fq-name="public.disciplina.fk_disciplina_escola" type="fk" pk-ref="8" fk-ref="7"/>
+		<relation name="fk_pessoa_escola" fq-name="public.pessoa.fk_pessoa_escola" type="fk" pk-ref="8" fk-ref="10"/>
+		<relation name="fk_turma_escola" fq-name="public.turma.fk_turma_escola" type="fk" pk-ref="8" fk-ref="13"/>
+		<relation name="fk_aluno_turma_pessoa" fq-name="public.aluno_turma.fk_aluno_turma_pessoa" type="fk" pk-ref="10" fk-ref="1"/>
+		<relation name="fk_carrinho_pessoa" fq-name="public.carrinho.fk_carrinho_pessoa" type="fk" pk-ref="10" fk-ref="3"/>
+		<relation name="fk_desafio_pessoa" fq-name="public.desafio.fk_desafio_pessoa" type="fk" pk-ref="10" fk-ref="5"/>
+		<relation name="fk_historico_compra_pessoa" fq-name="public.historico_compra.fk_historico_compra_pessoa" type="fk" pk-ref="10" fk-ref="9"/>
+		<relation name="fk_pessoa_atributo_pessoa" fq-name="public.pessoa_atributo.fk_pessoa_atributo_pessoa" type="fk" pk-ref="10" fk-ref="11"/>
+		<relation name="fk_pessoa_desafio_pessoa" fq-name="public.pessoa_desafio.fk_pessoa_desafio_pessoa" type="fk" pk-ref="10" fk-ref="12"/>
+		<relation name="fk_aluno_turma_turma" fq-name="public.aluno_turma.fk_aluno_turma_turma" type="fk" pk-ref="13" fk-ref="1"/>
+		<relation name="fk_desafio_turma" fq-name="public.desafio.fk_desafio_turma" type="fk" pk-ref="13" fk-ref="5"/>
+	</relations>
+</diagram>

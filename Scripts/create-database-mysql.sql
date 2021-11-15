@@ -152,3 +152,25 @@ create table historico_compra (
 	constraint fk_historico_compra_conquista foreign key(id_conquista) references conquista(id),
 	constraint fk_historico_compra_pessoa foreign key(id_pessoa) references pessoa(id)
 );
+
+-- Vinculo
+create table vinculo (
+	id int not null unique,
+	descricao varchar(15) not null
+);
+
+insert into vinculo (id, descricao) values (1, 'Admin');
+insert into vinculo (id, descricao) values (2, 'Professor');
+insert into vinculo (id, descricao) values (3, 'Colaborador');
+insert into vinculo (id, descricao) values (4, 'Aluno');
+
+create table status_desafio (
+	id int not null unique,
+	descricao varchar(15) not null
+);
+
+insert into status_desafio (id, descricao) values (0, 'Cadastrado');
+insert into status_desafio (id, descricao) values (1, 'Publicado');
+insert into status_desafio (id, descricao) values (2, 'Concluído');
+insert into status_desafio (id, descricao) values (3, 'Aceito');
+insert into status_desafio (id, descricao) values (4, 'Corrigir');

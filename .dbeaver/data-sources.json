@@ -1,47 +1,35 @@
 {
 	"folders": {},
 	"connections": {
-		"postgres-jdbc-17d00b9f996-7744c0e454c9e120": {
-			"provider": "postgresql",
-			"driver": "postgres-jdbc",
-			"name": "postgres - localhost",
+		"sqlite_jdbc-17d23a2041d-a69f52259530288": {
+			"provider": "sqlite",
+			"driver": "sqlite_jdbc",
+			"name": "elearning.sqlite",
 			"save-password": true,
 			"read-only": false,
 			"configuration": {
-				"host": "localhost",
-				"port": "5432",
-				"database": "postgres",
-				"url": "jdbc:postgresql://localhost:5432/postgres",
-				"home": "postgresql_client",
+				"database": "C:\\Git\\elearning\\elearning.sqlite",
+				"url": "jdbc:sqlite:C:\\Git\\elearning\\elearning.sqlite",
 				"type": "dev",
-				"provider-properties": {
-					"@dbeaver-show-non-default-db@": "true",
-					"@dbeaver-show-template-db@": "false",
-					"@dbeaver-show-unavailable-db@": "false",
-					"show-database-statistics": "true",
-					"@dbeaver-read-all-data-types-db@": "false",
-					"@dbeaver-use-prepared-statements-db@": "false",
-					"postgresql.dd.plain.string": "false",
-					"postgresql.dd.tag.string": "false"
-				},
-				"auth-model": "native"
+				"auth-model": "native",
+				"handlers": {}
 			}
 		},
-		"postgres-jdbc-17d154672ab-251d5c482e57db09": {
+		"postgres-jdbc-17d23a6ee30-1a28d3247980b24e": {
 			"provider": "postgresql",
 			"driver": "postgres-jdbc",
-			"name": "postgres - oracle-cloud",
+			"name": "elearning - PostgreSQL - Oracle Cloud",
 			"save-password": true,
 			"read-only": false,
 			"configuration": {
 				"host": "10.0.0.104",
 				"port": "5432",
-				"database": "postgres",
-				"url": "jdbc:postgresql://10.0.0.104:5432/postgres",
+				"database": "elearning",
+				"url": "jdbc:postgresql://10.0.0.104:5432/elearning",
 				"home": "postgresql_client",
-				"type": "prod",
+				"type": "dev",
 				"provider-properties": {
-					"@dbeaver-show-non-default-db@": "true",
+					"@dbeaver-show-non-default-db@": "false",
 					"@dbeaver-show-template-db@": "false",
 					"@dbeaver-show-unavailable-db@": "false",
 					"show-database-statistics": "true",
@@ -71,43 +59,19 @@
 				}
 			}
 		},
-		"sqlite_jdbc-17d23a2041d-a69f52259530288": {
-			"provider": "sqlite",
-			"driver": "sqlite_jdbc",
-			"name": "elearning.sqlite",
-			"save-password": true,
-			"read-only": false,
-			"configuration": {
-				"database": "C:\\Git\\elearning\\elearning.sqlite",
-				"url": "jdbc:sqlite:C:\\Git\\elearning\\elearning.sqlite",
-				"type": "dev",
-				"auth-model": "native",
-				"handlers": {}
-			}
-		},
-		"postgres-jdbc-17d23a6ee30-1a28d3247980b24e": {
-			"provider": "postgresql",
-			"driver": "postgres-jdbc",
-			"name": "elearning - Oracle Cloud",
+		"mysql8-17d242449e5-4a9cb73b944032f": {
+			"provider": "mysql",
+			"driver": "mysql8",
+			"name": "elearning - MySQL - Oracle Cloud",
 			"save-password": true,
 			"read-only": false,
 			"configuration": {
 				"host": "10.0.0.104",
-				"port": "5432",
+				"port": "3306",
 				"database": "elearning",
-				"url": "jdbc:postgresql://10.0.0.104:5432/elearning",
-				"home": "postgresql_client",
-				"type": "prod",
-				"provider-properties": {
-					"@dbeaver-show-non-default-db@": "false",
-					"@dbeaver-show-template-db@": "false",
-					"@dbeaver-show-unavailable-db@": "false",
-					"show-database-statistics": "true",
-					"@dbeaver-read-all-data-types-db@": "false",
-					"@dbeaver-use-prepared-statements-db@": "false",
-					"postgresql.dd.plain.string": "false",
-					"postgresql.dd.tag.string": "false"
-				},
+				"url": "jdbc:mysql://10.0.0.104:3306/elearning",
+				"home": "mysql_client",
+				"type": "dev",
 				"auth-model": "native",
 				"handlers": {
 					"ssh_tunnel": {
@@ -139,15 +103,6 @@
 			"confirm-execute": false,
 			"confirm-data-change": false,
 			"auto-close-transactions": false
-		},
-		"prod": {
-			"name": "Production",
-			"color": "org.jkiss.dbeaver.color.connectionType.prod.background",
-			"description": "Production database",
-			"auto-commit": false,
-			"confirm-execute": true,
-			"confirm-data-change": true,
-			"auto-close-transactions": true
 		}
 	}
 }

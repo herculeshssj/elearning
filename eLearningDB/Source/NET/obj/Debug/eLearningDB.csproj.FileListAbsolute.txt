@@ -1,0 +1,7 @@
+C:\Git\elearning\eLearningDB\Source\NET\bin\OutSystems.NsseLearningDB.dll
+C:\Git\elearning\eLearningDB\Source\NET\bin\OutSystems.NsseLearningDB.pdb
+C:\Git\elearning\eLearningDB\Source\NET\bin\OutSystems.NsseLearningDB.xml
+C:\Git\elearning\eLearningDB\Source\NET\obj\Debug\eLearningDB.csproj.AssemblyReference.cache
+C:\Git\elearning\eLearningDB\Source\NET\obj\Debug\eLearningDB.csproj.CoreCompileInputs.cache
+C:\Git\elearning\eLearningDB\Source\NET\obj\Debug\OutSystems.NsseLearningDB.dll
+C:\Git\elearning\eLearningDB\Source\NET\obj\Debug\OutSystems.NsseLearningDB.pdb

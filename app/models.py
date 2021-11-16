@@ -27,7 +27,7 @@ class Pessoa(db.Model):
     nome = db.Column(db.String(100), nullable=False)
     matricula = db.Column(db.String(50), nullable=True)
     escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable=False)
-    senha = db.Column(db.String(100), nullable=False)
+    senha = db.Column(db.String(64), nullable=False)
     vinculo = db.Column(db.Integer, nullable=False)
     ativo = db.Column(db.Boolean)
 
@@ -35,7 +35,7 @@ class Pessoa(db.Model):
 class Turma(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable=False)
-    codigo = db.Column(db.String(20), nullable=False)
+    codigo = db.Column(db.String(100), nullable=False)
     escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable=False)
 
 
@@ -44,8 +44,8 @@ class Desafio(db.Model):
     professorId = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     statusDesafio = db.Column(db.Integer, nullable=False)
     disciplinaId = db.Column(db.String(36), db.ForeignKey('disciplina.id'), nullable=False)
-    titulo = db.Column(db.String(50), nullable=False)
-    descricao = db.Column(db.String(100), nullable=False)
+    titulo = db.Column(db.String(100), nullable=False)
+    descricao = db.Column(db.String(300), nullable=False)
     turmaId = db.Column(db.String(36), db.ForeignKey('turma.id'), nullable=True)
 
 
@@ -57,7 +57,7 @@ class AlunoTurma(db.Model):
 
 class Atributo(db.Model):
     id = db.Column(db.String(36), primary_key=True)
-    nome = db.Column(db.String(50), nullable=False)
+    nome = db.Column(db.String(100), nullable=False)
 
 
 class DesafioAtributo(db.Model):
@@ -84,7 +84,7 @@ class PessoaDesafio(db.Model):
 class Conquista(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     atributoId = db.Column(db.String(36), db.ForeignKey('atributo.id'), nullable=False)
-    valor = db.Column(db.String(100), nullable=False)
+    valor = db.Column(db.String(20), nullable=False)
     ativo = db.Column(db.Boolean)
 
 
@@ -99,6 +99,6 @@ class HistoricoCompra(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     conquistaId = db.Column(db.String(36), db.ForeignKey('conquista.id'), nullable=False)
     quantidade = db.Column(db.Integer, nullable=False)
-    valor = db.Column(db.String(100), nullable=False)
+    valor = db.Column(db.String(20), nullable=False)
     dataCompra = db.Column(db.DateTime, nullable=False)
     pessoaId = db.Column(db.String(36), db.ForeignKey('pessoa.id'), nullable=False)

@@ -176,7 +176,7 @@ def tarefa_alterar(current_user, idTarefa):
 @app.route('/elearning/aluno/tarefa', methods=['GET'])
 @token_required
 def tarefa_aluno_listar(current_user):
-    tarefas = Desafio.query.filter_by(status=StatusDesafio.Publicado.value).all()
+    tarefas = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
     resultado = []
     for tarefa in tarefas:
         resultado.append(

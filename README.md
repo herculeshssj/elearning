@@ -30,12 +30,6 @@ Não esqueça de atualizar a versão do pip instalado no ambiente:
 python -m pip install --upgrade pip
 ```
 
-Logo em seguida, inicialize a base de dados. Para isso, execute o seguinte script Python:
-
-```
-python db.py
-```
-
 ### Executando o projeto
 
 Para executar o projeto, execute o seguinte comando:

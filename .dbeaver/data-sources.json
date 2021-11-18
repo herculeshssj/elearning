@@ -45,13 +45,13 @@
 						"save-password": true,
 						"properties": {
 							"jumpServer0.authType": "PASSWORD",
-							"jumpServer0.port": 22.0,
-							"port": 22.0,
 							"keyPath": "id_rsa",
 							"implementation": "jsch",
+							"jumpServer0.keyPath": "id_rsa",
+							"jumpServer0.port": 22,
+							"port": 22,
 							"jumpServer0.enabled": false,
 							"host": "140.238.236.153",
-							"jumpServer0.keyPath": "id_rsa",
 							"authType": "PUBLIC_KEY"
 						}
 					}
@@ -81,8 +81,7 @@
 					"postgresql.dd.plain.string": "false",
 					"postgresql.dd.tag.string": "false"
 				},
-				"auth-model": "native",
-				"handlers": {}
+				"auth-model": "native"
 			}
 		}
 	},

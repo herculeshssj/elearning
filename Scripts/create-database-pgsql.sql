@@ -56,7 +56,7 @@ create table pessoa (
 	nome varchar(100) not null,
 	matricula varchar(50) not null,
 	id_escola varchar(36) not null,
-	senha varchar(64) not null,
+	senha varchar(96) not null,
 	vinculo integer,
 	ativo boolean,
 	primary key(id),

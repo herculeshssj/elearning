@@ -5,6 +5,10 @@ from app.escola.models import Escola
 from werkzeug.security import generate_password_hash
 import uuid
 
+"""
+D E P R E C I A D O ! ! ! 
+NÃO RODAR, UTILIZAR O SCRIPT SQL!!!
+"""
 def inicializa_db():
     # Exclui a base de dados
     db.drop_all()

@@ -1,12 +1,12 @@
-/* CriaÁ„o do usu·rio e da base */
+/* Cria√ß√£o do usu√°rio e da base */
 
--- CriaÁ„o do usu·rio
-create user elearning with encrypted password 'elearning';
+-- Cria√ß√£o do usu√°rio
+create user elearning with encrypted password 'eL3*rn!ngE1e4rn$ng';
 
--- CriaÁ„o da base
+-- Cria√ß√£o da base
 create database elearning with owner elearning encoding 'UTF-8';
 
--- FunÁ„o para geraÁ„o do UUID
+-- Fun√ß√£o para gerar do UUID
 CREATE or replace FUNCTION generate_uuid () RETURNS varchar AS
 $$
 DECLARE
@@ -22,7 +22,7 @@ $$ LANGUAGE plpgsql;
 select generate_uuid();
 
 
-/* CriaÁ„o das tabelas */
+/* Cria√ß√£o das tabelas */
 
 -- Escola
 create table escola (
@@ -162,6 +162,7 @@ create table historico_compra (
 	constraint fk_historico_compra_pessoa foreign key(id_pessoa) references pessoa(id)
 );
 
+/*
 -- Vinculo
 create table vinculo (
 	id int not null unique,
@@ -180,6 +181,7 @@ create table status_desafio (
 
 insert into status_desafio (id, descricao) values (0, 'Cadastrado');
 insert into status_desafio (id, descricao) values (1, 'Publicado');
-insert into status_desafio (id, descricao) values (2, 'ConcluÌdo');
+insert into status_desafio (id, descricao) values (2, 'Conclu√≠do');
 insert into status_desafio (id, descricao) values (3, 'Aceito');
 insert into status_desafio (id, descricao) values (4, 'Corrigir');
+*/

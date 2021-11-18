@@ -1,6 +1,7 @@
 from app import db
 from app.models import *
-from app.disciplina.models import *
+from app.disciplina.models import Disciplina
+from app.escola.models import Escola
 from werkzeug.security import generate_password_hash
 import uuid
 
@@ -31,6 +32,9 @@ def inicializa_db():
     # Cria mais uma escola de exemplo
     escolaExemplo = Escola(id = str(uuid.uuid4()), nome='Escola exemplo')
     db.session.add(escolaExemplo)
+
+    # Salva as alterações na base
+    db.session.commit()
 
     # Instancia duas disciplinas
     portugues = Disciplina(id = str(uuid.uuid4()), nome='Português', escolaId = idEscola)

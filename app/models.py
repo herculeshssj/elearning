@@ -17,17 +17,12 @@ class StatusDesafio(enum.Enum):
     Corrigir = 4
 
 
-class Escola(db.Model):
-    id = db.Column(db.String(36), primary_key=True)
-    nome = db.Column(db.String(100), nullable=False)
-
-
 class Pessoa(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable=False)
     matricula = db.Column(db.String(50), nullable=True)
     escolaId = db.Column(db.String(36), db.ForeignKey('escola.id'), nullable=False)
-    senha = db.Column(db.String(64), nullable=False)
+    senha = db.Column(db.String(96), nullable=False)
     vinculo = db.Column(db.Integer, nullable=False)
     ativo = db.Column(db.Boolean)
 

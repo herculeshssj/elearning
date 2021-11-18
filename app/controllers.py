@@ -1,7 +1,8 @@
 from flask import json, jsonify, make_response, request
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
-from app.models import Pessoa, Escola, StatusDesafio, Turma, Desafio
+from app.models import Pessoa, StatusDesafio, Turma, Desafio
+from app.escola.models import Escola
 from app import app, db
 import datetime
 import uuid
@@ -29,28 +30,8 @@ def token_required(f):
 
 
 """
-Retorna a lista de escolas cadastradas
-"""
-
-
-@app.route('/elearning/escolas', methods=['GET'])
-def buscar_todas_escolas():
-    escolas = Escola.query.all()
-    resultado = []
-    for escola in escolas:
-        dados = {}
-        dados['id'] = escola.id
-        dados['nome'] = escola.nome
-        resultado.append(dados)
-
-    return jsonify({'escolas': resultado})
-
-
-"""
 Efetua a autenticação do usuário
 """
-
-
 @app.route('/elearning/autentica', methods=['POST'])
 def autenticar_usuario():
     auth = request.get_json()

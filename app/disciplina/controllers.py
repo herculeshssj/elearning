@@ -13,7 +13,7 @@ Métodos REST para gerenciamento das disciplinas
 
 
 # Retorna todas as disciplinas da escola - método GET
-@mod_disciplina.route('/disciplina', methods=['GET'])
+@mod_disciplina.route('/disciplinas', methods=['GET'])
 @token_required
 def disciplina_listar(current_user):
     disciplinas = Disciplina.query.filter_by(escolaId=current_user.escolaId).all()

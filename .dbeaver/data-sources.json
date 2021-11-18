@@ -58,38 +58,31 @@
 				}
 			}
 		},
-		"mysql8-17d242449e5-4a9cb73b944032f": {
-			"provider": "mysql",
-			"driver": "mysql8",
-			"name": "elearning - MySQL - Oracle Cloud",
+		"postgres-jdbc-17d307debaa-ac6d99de78a43c3": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "elearning - PostgreSQL - localhost",
 			"save-password": true,
 			"read-only": false,
 			"configuration": {
-				"host": "10.0.0.104",
-				"port": "3306",
+				"host": "elearning-db",
+				"port": "5432",
 				"database": "elearning",
-				"url": "jdbc:mysql://10.0.0.104:3306/elearning",
-				"home": "mysql_client",
+				"url": "jdbc:postgresql://elearning-db:5432/elearning",
+				"home": "postgresql_client",
 				"type": "dev",
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-show-template-db@": "false",
+					"@dbeaver-show-unavailable-db@": "false",
+					"show-database-statistics": "false",
+					"@dbeaver-read-all-data-types-db@": "false",
+					"@dbeaver-use-prepared-statements-db@": "false",
+					"postgresql.dd.plain.string": "false",
+					"postgresql.dd.tag.string": "false"
+				},
 				"auth-model": "native",
-				"handlers": {
-					"ssh_tunnel": {
-						"type": "TUNNEL",
-						"enabled": true,
-						"save-password": true,
-						"properties": {
-							"jumpServer0.authType": "PASSWORD",
-							"jumpServer0.port": 22.0,
-							"port": 22.0,
-							"keyPath": "id_rsa",
-							"implementation": "jsch",
-							"jumpServer0.enabled": false,
-							"host": "140.238.236.153",
-							"jumpServer0.keyPath": "id_rsa",
-							"authType": "PUBLIC_KEY"
-						}
-					}
-				}
+				"handlers": {}
 			}
 		}
 	},

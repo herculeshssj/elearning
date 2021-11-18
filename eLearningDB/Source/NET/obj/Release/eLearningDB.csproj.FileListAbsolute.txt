@@ -1,5 +1,0 @@
-C:\Git\elearning\eLearningDB\Source\NET\bin\OutSystems.NsseLearningDB.dll
-C:\Git\elearning\eLearningDB\Source\NET\bin\OutSystems.NsseLearningDB.xml
-C:\Git\elearning\eLearningDB\Source\NET\obj\Release\eLearningDB.csproj.AssemblyReference.cache
-C:\Git\elearning\eLearningDB\Source\NET\obj\Release\eLearningDB.csproj.CoreCompileInputs.cache
-C:\Git\elearning\eLearningDB\Source\NET\obj\Release\OutSystems.NsseLearningDB.dll

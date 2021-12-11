@@ -1,7 +1,7 @@
 -- :)
 
-select * from escola e ;
-select * from pessoa p ;
+select * from escola e ;  -- ID acc8c152-3d10-4029-84f9-b691898784b7
+select * from pessoa p where id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
 
 /* default school */
 /*
@@ -17,3 +17,146 @@ select * from pessoa p ;
  * Cloud
  * Marine 
  */
+
+
+/*** Insert of the data ***/
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Loren',
+	'111111',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	2,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Cheri',
+	'222222',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Portu',
+	'333333',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Tuga',
+	'444444',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Cotton',
+	'555555',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Shine',
+	'666666',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Cloud',
+	'777777',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Marine',
+	'888888',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	4,
+	true
+);
+
+insert into pessoa (id, nome, matricula, id_escola, senha, vinculo, ativo) values (
+	generate_uuid(),
+	'Hercules',
+	'999999',
+	'acc8c152-3d10-4029-84f9-b691898784b7',
+	'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86',
+	3,
+	true
+);
+
+
+select * from disciplina d where id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+insert into disciplina (id, nome, id_escola) values (generate_uuid(), 'Literature', 'acc8c152-3d10-4029-84f9-b691898784b7');
+
+select * from turma where id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+insert into turma (id, nome, codigo, id_escola) values (
+	generate_uuid(),
+	'Pet Class',
+	'PETCLASS1A',
+	'acc8c152-3d10-4029-84f9-b691898784b7'	
+);
+
+
+select * from aluno_turma at2 ;
+
+select generate_uuid(), nome from pessoa p ;
+
+insert into aluno_turma (id, id_pessoa, id_turma)
+	select generate_uuid(), p.id, '4508eada-2215-43b8-a8e4-afcfcd17ee23' from pessoa p where p.id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+
+
+-- Escola
+select * from escola e where id = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+-- Pessoas
+select * from pessoa p where p.id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+-- Disciplinas
+select * from disciplina d where d.id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+-- Turmas
+select * from turma t where t.id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7';
+
+-- Grade horária
+-- Turma
+-- Disciplina
+-- Professor
+-- DiaSemana
+-- Horário
+
+-- Presença
+-- Pessoa
+-- Dia/Hora
+-- Presente (sim/não)
+
+
+

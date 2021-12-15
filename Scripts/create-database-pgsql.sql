@@ -85,7 +85,7 @@ create table pessoa_atributo (
 	id varchar(36) default generate_uuid(),
 	id_atributo varchar(36) not null,
 	id_pessoa varchar(36) not null,
-	valorAtributo varchar(100) not null,
+	valor_atributo varchar(100) not null,
 	primary key(id),
 	constraint fk_pessoa_atributo_atributo foreign key(id_atributo) references atributo(id),
 	constraint fk_pessoa_atributo_pessoa foreign key(id_pessoa) references pessoa(id)

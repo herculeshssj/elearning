@@ -1,7 +1,7 @@
-from flask import jsonify, make_response, request
+from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
-from app.models import Acao, Pessoa, StatusDesafio, Turma, Desafio, Atividade
+from app.models import Acao, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo
 from app import app, db
 import datetime
 import uuid
@@ -102,6 +102,33 @@ def recupera_usuario(current_user):
         'mensagem': 'Usuário não encontrado!'
     })
     return make_response(resposta, 404)
+
+
+"""
+Recupera as informações de pontuação do aluno
+"""
+@app.route('/elearning/aluno/pontuacao', methods=['GET'])
+@token_required
+def recupera_pontuacao_aluno(current_user):
+    atributo = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+    pontuacao = PessoaAtributo.query.filter_by(pessoaId=current_user.id, atributoId=atributo.id).first()
+    if pontuacao is not None:
+        data = {
+            "alunoId" : current_user.id,
+            "pontuacao" : pontuacao.valorAtributo
+        }
+        return jsonify({
+            'sucesso':True,
+            'mensagem':'Pontuação encontrada!',
+            'pontuacao': data
+        })
+
+    resposta = jsonify({
+        'sucesso': False,
+        'mensagem': 'Pontuação não encontrada!'
+    })
+    return make_response(resposta, 404)
+
 
 
 """

@@ -159,4 +159,13 @@ select * from turma t where t.id_escola = 'acc8c152-3d10-4029-84f9-b691898784b7'
 -- Presente (sim/não)
 
 
+/*************************************************************/
+select * from pessoa_atributo pa 
+inner join pessoa p on p.id = pa.id_pessoa ;
+
+update pessoa_atributo set valor_atributo = '100' where id = '82a4207f-6d7f-69f6-f5ce-b8a5458a0ff2';
+update pessoa_atributo set valor_atributo = '200' where id = '38573d26-dbf1-042b-79cf-fa6fe676b485';
+update pessoa_atributo set valor_atributo = '300' where id = '60918581-74a5-536d-f008-fb92a9fec8ab';
+
+delete from pessoa_atributo where valor_atributo = '0';
 

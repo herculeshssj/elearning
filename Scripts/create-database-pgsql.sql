@@ -162,6 +162,18 @@ create table historico_compra (
 	constraint fk_historico_compra_pessoa foreign key(id_pessoa) references pessoa(id)
 );
 
+-- Atividade
+create table atividade (
+	id varchar(36) default generate_uuid(),
+	id_pessoa varchar(36) not null,
+	id_escola varchar(36) not null,
+	data_hora timestamp default now(),
+	acao integer,
+	primary key(id),
+	constraint fk_atividade_pessoa foreign key(id_pessoa) references pessoa(id),
+	constraint fk_atividade_escola foreign key(id_escola) references escola(id)
+);
+
 /*
 -- Vinculo
 create table vinculo (

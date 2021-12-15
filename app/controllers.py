@@ -1,7 +1,7 @@
 from flask import jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
-from app.models import Pessoa, StatusDesafio, Turma, Desafio
+from app.models import Acao, Pessoa, StatusDesafio, Turma, Desafio, Atividade
 from app import app, db
 import datetime
 import uuid
@@ -56,6 +56,13 @@ def autenticar_usuario():
     if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
         token = jwt.encode({'usuarioId': usuario.id, 'exp': datetime.datetime.utcnow() + datetime.timedelta(days=1)},
                            app.config['SECRET_KEY'], "HS512")
+
+        # Registrando o login do usuário
+        atividade = Atividade(id=str(uuid.uuid4()), escolaId=auth['escola'], pessoaId=usuario.id, dataHora=datetime.datetime.utcnow(), 
+            acao=Acao.Login.value)
+        db.session.add(atividade)
+        db.session.commit()
+
         return jsonify({
             'sucesso': True,
             'mensagem': 'Autenticação bem sucedida!',

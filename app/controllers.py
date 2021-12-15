@@ -46,11 +46,10 @@ Efetua a autenticação do usuário
 def autenticar_usuario():
     auth = request.get_json()
     if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
-        resposta = jsonify({
+        return jsonify({
             'sucesso':False,
             'mensagem': 'Escola, matrícula e/ou senha vazios!'
         })
-        return make_response(resposta, 401)
 
     usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId=auth['escola'], ativo=True).first()
     if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
@@ -69,11 +68,10 @@ def autenticar_usuario():
             'token': token
         })
 
-    resposta = jsonify({
+    return jsonify({
         'sucesso': False,
         'mensagem': 'Matrícula e/ou senha incorretos!'
     })
-    return make_response(resposta, 403)
 
 
 """
@@ -97,11 +95,10 @@ def recupera_usuario(current_user):
             'usuario': data
         })
 
-    resposta = jsonify({
+    return jsonify({
         'sucesso': False,
         'mensagem': 'Usuário não encontrado!'
     })
-    return make_response(resposta, 404)
 
 
 """
@@ -123,11 +120,10 @@ def recupera_pontuacao_aluno(current_user):
             'pontuacao': data
         })
 
-    resposta = jsonify({
+    return jsonify({
         'sucesso': False,
         'mensagem': 'Pontuação não encontrada!'
     })
-    return make_response(resposta, 404)
 
 
 

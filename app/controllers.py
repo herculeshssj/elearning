@@ -1,14 +1,16 @@
-from flask import json, jsonify, make_response, request
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import jsonify, make_response, request
+from werkzeug.security import check_password_hash
 from functools import wraps
 from app.models import Pessoa, StatusDesafio, Turma, Desafio
-from app.escola.models import Escola
 from app import app, db
 import datetime
 import uuid
 import jwt
 
 
+"""
+Decorator para validar o token do usuário
+"""
 def token_required(f):
     @wraps(f)
     def decorator(*args, **kwargs):
@@ -17,12 +19,20 @@ def token_required(f):
             token = request.headers['x-access-tokens']
 
         if not token:
-            return jsonify({'message': 'Um token válida está ausente!'})
+            resposta =  jsonify({
+                'sucesso': False,
+                'mensagem': 'Um token válido está ausente!'
+            })
+            return make_response(resposta, 403)
         try:
             data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS512"])
             current_user = Pessoa.query.filter_by(id=data['usuarioId']).first()
         except:
-            return jsonify({'message': 'Token é inválido!'})
+            resposta = jsonify({
+                'sucesso': False,
+                'mensagem': 'Token é inválido!'
+            })
+            return make_response(resposta, 403)
 
         return f(current_user, *args, **kwargs)
 
@@ -36,22 +46,32 @@ Efetua a autenticação do usuário
 def autenticar_usuario():
     auth = request.get_json()
     if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
-        return make_response('Matrícula, escola e/ou senha vazios!', 401, {'Autenticacao': 'Autenticação requerida!"'})
+        resposta = jsonify({
+            'sucesso':False,
+            'mensagem': 'Escola, matrícula e/ou senha vazios!'
+        })
+        return make_response(resposta, 401)
 
     usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId=auth['escola'], ativo=True).first()
     if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
         token = jwt.encode({'usuarioId': usuario.id, 'exp': datetime.datetime.utcnow() + datetime.timedelta(days=1)},
                            app.config['SECRET_KEY'], "HS512")
-        return jsonify({'token': token})
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Autenticação bem sucedida!',
+            'token': token
+        })
 
-    return make_response('Matrícula e/ou senha incorretos!', 401, {'Autenticacao': 'Autenticação requerida!'})
+    resposta = jsonify({
+        'sucesso': False,
+        'mensagem': 'Matrícula e/ou senha incorretos!'
+    })
+    return make_response(resposta, 403)
 
 
 """
 Recupera as informações do usuário logado
 """
-
-
 @app.route('/elearning/usuario', methods=['GET'])
 @token_required
 def recupera_usuario(current_user):
@@ -64,9 +84,17 @@ def recupera_usuario(current_user):
             "escolaId": current_user.escolaId,
             "vinculo": current_user.vinculo         
         }
-        return jsonify({'usuario': data})
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Usuário encontrado!',
+            'usuario': data
+        })
 
-    return jsonify({'message': 'Usuário não encontrado!'})
+    resposta = jsonify({
+        'sucesso': False,
+        'mensagem': 'Usuário não encontrado!'
+    })
+    return make_response(resposta, 404)
 
 
 """

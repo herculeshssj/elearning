@@ -80,6 +80,13 @@ Recupera as informações do usuário logado
 @app.route('/elearning/usuario', methods=['GET'])
 @token_required
 def recupera_usuario(current_user):
+    # Verifica se o usuário possui o atributo PONTUACAO_GERAL_ALUNO
+    atributo = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+    pontuacao = PessoaAtributo.query.filter_by(pessoaId=current_user.id, atributoId=atributo.id).first()
+    pontuacaoAluno = '0'
+    if pontuacao is not None:
+        pontuacaoAluno = str(pontuacao.valorAtributo)
+    
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
         data = {
@@ -87,7 +94,8 @@ def recupera_usuario(current_user):
             "nome": current_user.nome,
             "matricula": current_user.matricula,
             "escolaId": current_user.escolaId,
-            "vinculo": current_user.vinculo         
+            "vinculo": current_user.vinculo,
+            "pontuacao": pontuacaoAluno         
         }
         return jsonify({
             'sucesso': True,
@@ -99,32 +107,6 @@ def recupera_usuario(current_user):
         'sucesso': False,
         'mensagem': 'Usuário não encontrado!'
     })
-
-
-"""
-Recupera as informações de pontuação do aluno
-"""
-@app.route('/elearning/aluno/pontuacao', methods=['GET'])
-@token_required
-def recupera_pontuacao_aluno(current_user):
-    atributo = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
-    pontuacao = PessoaAtributo.query.filter_by(pessoaId=current_user.id, atributoId=atributo.id).first()
-    if pontuacao is not None:
-        data = {
-            "alunoId" : current_user.id,
-            "pontuacao" : pontuacao.valorAtributo
-        }
-        return jsonify({
-            'sucesso':True,
-            'mensagem':'Pontuação encontrada!',
-            'pontuacao': data
-        })
-
-    return jsonify({
-        'sucesso': False,
-        'mensagem': 'Pontuação não encontrada!'
-    })
-
 
 
 """

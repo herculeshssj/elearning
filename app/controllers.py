@@ -1,7 +1,7 @@
 from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
-from app.models import Acao, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo
+from app.models import Acao, AlunoTurma, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo, Vinculo
 from app import app, db
 import datetime
 import uuid
@@ -86,6 +86,12 @@ def recupera_usuario(current_user):
     pontuacaoAluno = '0'
     if pontuacao is not None:
         pontuacaoAluno = str(pontuacao.valorAtributo)
+
+    # Verifica a turma do aluno
+    turma = None
+    if current_user.vinculo == Vinculo.Aluno.value:
+        alunoTurma = AlunoTurma.query.filter_by(alunoId=current_user.id).first()
+        turma = Turma.query.filter_by(id=alunoTurma.turmaId).first()
     
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
@@ -94,6 +100,8 @@ def recupera_usuario(current_user):
             "nome": current_user.nome,
             "matricula": current_user.matricula,
             "escolaId": current_user.escolaId,
+            "turmaId": turma.id if turma is not None else '',
+            "turma" : turma.nome if turma is not None else '',
             "vinculo": current_user.vinculo,
             "pontuacao": pontuacaoAluno         
         }
@@ -107,29 +115,6 @@ def recupera_usuario(current_user):
         'sucesso': False,
         'mensagem': 'Usuário não encontrado!'
     })
-
-
-"""
-Métodos REST para gerenciamento das turmas
-"""
-
-
-# Retorna todas as turmas da escola
-@app.route('/elearning/turma', methods=['GET'])
-@token_required
-def turma_listar(current_user):
-    turmas = Turma.query.filter_by(escolaId=current_user.escolaId).all()
-    resultado = []
-    for turma in turmas:
-        resultado.append(
-            {
-                "id": turma.id,
-                "nome": turma.nome,
-                "codigo": turma.codigo
-            }
-        )
-
-    return jsonify({'turmas': resultado})
 
 
 """

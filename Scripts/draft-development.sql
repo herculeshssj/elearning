@@ -169,3 +169,15 @@ update pessoa_atributo set valor_atributo = '300' where id = '60918581-74a5-536d
 
 delete from pessoa_atributo where valor_atributo = '0';
 
+/*************************************************************/
+
+select * from turma t ;
+'0ff65288-eadf-4ef1-858e-012d8d2f3d32'
+
+select * from aluno_turma at2 ;
+insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), '04b5c085-bca6-4fd5-afda-8a184af91acf', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
+insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), '730e47ac-8283-4c68-9375-8e87e3ec787d', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
+insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'b6edb9d7-57e7-494a-a8e2-d5432f989675', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
+
+
+

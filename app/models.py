@@ -16,6 +16,7 @@ class StatusDesafio(enum.Enum):
     Aceito = 3
     Corrigir = 4
 
+
 class Acao(enum.Enum):
     Login = 1
 
@@ -26,6 +27,7 @@ class Atividade(db.Model):
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     dataHora = db.Column('data_hora', db.DateTime, nullable=False)
     acao = db.Column(db.Integer, nullable=False)
+
 
 class Pessoa(db.Model):
     id = db.Column(db.String(36), primary_key=True)

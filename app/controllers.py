@@ -1,16 +1,16 @@
 from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
-from app.models import Acao, AlunoTurma, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo, Vinculo
+from app.models import Acao, AlunoTurma, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo, \
+    Vinculo
+from app.escola.models import Escola
 from app import app, db
 import datetime
 import uuid
 import jwt
 
 
-"""
-Decorator para validar o token do usuário
-"""
+# Decorator para validar o token do usuário
 def token_required(f):
     @wraps(f)
     def decorator(*args, **kwargs):
@@ -19,7 +19,7 @@ def token_required(f):
             token = request.headers['x-access-tokens']
 
         if not token:
-            resposta =  jsonify({
+            resposta = jsonify({
                 'sucesso': False,
                 'mensagem': 'Um token válido está ausente!'
             })
@@ -39,15 +39,13 @@ def token_required(f):
     return decorator
 
 
-"""
-Efetua a autenticação do usuário
-"""
+# Efetua a autenticação do usuário
 @app.route('/elearning/autentica', methods=['POST'])
 def autenticar_usuario():
     auth = request.get_json()
     if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
         return jsonify({
-            'sucesso':False,
+            'sucesso': False,
             'mensagem': 'Escola, matrícula e/ou senha vazios!'
         })
 
@@ -57,8 +55,9 @@ def autenticar_usuario():
                            app.config['SECRET_KEY'], "HS512")
 
         # Registrando o login do usuário
-        atividade = Atividade(id=str(uuid.uuid4()), escolaId=auth['escola'], pessoaId=usuario.id, dataHora=datetime.datetime.utcnow(), 
-            acao=Acao.Login.value)
+        atividade = Atividade(id=str(uuid.uuid4()), escolaId=auth['escola'], pessoaId=usuario.id,
+                              dataHora=datetime.datetime.utcnow(),
+                              acao=Acao.Login.value)
         db.session.add(atividade)
         db.session.commit()
 
@@ -74,9 +73,7 @@ def autenticar_usuario():
     })
 
 
-"""
-Recupera as informações do usuário logado
-"""
+# Recupera as informações do usuário logado
 @app.route('/elearning/usuario', methods=['GET'])
 @token_required
 def recupera_usuario(current_user):
@@ -92,18 +89,22 @@ def recupera_usuario(current_user):
     if current_user.vinculo == Vinculo.Aluno.value:
         alunoTurma = AlunoTurma.query.filter_by(alunoId=current_user.id).first()
         turma = Turma.query.filter_by(id=alunoTurma.turmaId).first()
-    
+
+    # Recupera o nome da escola do aluno
+    escola = Escola.query.filter_by(id=current_user.escolaId).first()
+
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
         data = {
             "id": current_user.id,
             "nome": current_user.nome,
             "matricula": current_user.matricula,
+            "escola": escola.nome,
             "escolaId": current_user.escolaId,
             "turmaId": turma.id if turma is not None else '',
-            "turma" : turma.nome if turma is not None else '',
+            "turma": turma.nome if turma is not None else '',
             "vinculo": current_user.vinculo,
-            "pontuacao": pontuacaoAluno         
+            "pontuacao": pontuacaoAluno
         }
         return jsonify({
             'sucesso': True,
@@ -119,7 +120,7 @@ def recupera_usuario(current_user):
 
 """
 Métodos REST para gerenciamento das tarefas
-"""
+
 
 
 # Retorna todas as tarefas do professor - método GET
@@ -148,10 +149,10 @@ def tarefa_listar(current_user):
 @app.route('/elearning/tarefa/<idTarefa>', methods=['GET'])
 @token_required
 def tarefa_visualizar(current_user, idTarefa):
-    tarefa = Desafio.query.filter_by(id = idTarefa).first()
+    tarefa = Desafio.query.filter_by(id=idTarefa).first()
     resultado = {}
     if tarefa is not None:
-        resultado = { 
+        resultado = {
             "id": tarefa.id,
             "professorId": tarefa.professorId,
             "disciplinaId": tarefa.disciplinaId,
@@ -160,7 +161,7 @@ def tarefa_visualizar(current_user, idTarefa):
             "turmaId": tarefa.turmaId,
             "status": tarefa.status
         }
-    
+
     return jsonify({'tarefa': resultado})
 
 
@@ -170,7 +171,7 @@ def tarefa_visualizar(current_user, idTarefa):
 def tarefa_salvar(current_user):
     data = request.get_json()
     tarefa = Desafio(id=str(uuid.uuid4()), professorId=current_user.id, disciplinaId=data['disciplinaId'],
-                    turmaId=data['turmaId'], descricao=data['descricao'], titulo=data['titulo'], status=data['status'])
+                     turmaId=data['turmaId'], descricao=data['descricao'], titulo=data['titulo'], status=data['status'])
     db.session.add(tarefa)
     db.session.commit()
     return jsonify({'mensagem': 'Tarefa cadastrada!'})
@@ -196,7 +197,6 @@ def tarefa_alterar(current_user, idTarefa):
         return jsonify({'mensagem': 'Tarefa não encontrada!'})
 
 
-
 # Retorna todas as tarefas disponíveis para os alunos - método GET
 @app.route('/elearning/aluno/tarefa', methods=['GET'])
 @token_required
@@ -217,3 +217,4 @@ def tarefa_aluno_listar(current_user):
         )
 
     return jsonify({'tarefas': resultado})
+"""

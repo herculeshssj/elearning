@@ -174,6 +174,26 @@ create table atividade (
 	constraint fk_atividade_escola foreign key(id_escola) references escola(id)
 );
 
+-- ProfessorTurma
+create table professor_turma (
+	id varchar(36) default generate_uuid(),
+	id_pessoa varchar(36) not null, 
+	id_turma varchar(36) not null,
+	primary key (id),
+	constraint fk_professor_turma_pessoa foreign key(id_pessoa) references pessoa(id),
+	constraint fk_professor_turma_turma foreign key(id_turma) references turma(id)
+);
+
+-- ProfessorDiscipina
+create table professor_disciplina (
+	id varchar(36) default generate_uuid(),
+	id_pessoa varchar(36) not null, 
+	id_disciplina varchar(36) not null,
+	primary key (id),
+	constraint fk_professor_disciplina_pessoa foreign key(id_pessoa) references pessoa(id),
+	constraint fk_professor_disciplina_disciplina foreign key(id_disciplina) references disciplina(id)
+);
+
 /*
 -- Vinculo
 create table vinculo (

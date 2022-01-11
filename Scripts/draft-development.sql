@@ -179,5 +179,18 @@ insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), '04b5
 insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), '730e47ac-8283-4c68-9375-8e87e3ec787d', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
 insert into aluno_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'b6edb9d7-57e7-494a-a8e2-d5432f989675', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
 
+/*************************************************************/
+
+-- ProfessorTurma
+select * from turma t ;
+select * from pessoa p ;
+select * from disciplina d ;
+
+insert into professor_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
+insert into professor_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'd0873b7d-c866-4989-a603-24efa5e4c849', '0ff65288-eadf-4ef1-858e-012d8d2f3d32');
+
+insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 'fc60557c-0422-42d9-a770-7c870e760ad9');
+insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(), 'd0873b7d-c866-4989-a603-24efa5e4c849', '16062888-c923-425b-9aa2-6093474ea9e6');
+
 
 

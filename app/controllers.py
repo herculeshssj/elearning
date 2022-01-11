@@ -2,8 +2,9 @@ from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
 from app.models import Acao, AlunoTurma, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo, \
-    Vinculo
+    Vinculo, ProfessorTurma, ProfessorDisciplina
 from app.escola.models import Escola
+from app.disciplina.models import Disciplina
 from app import app, db
 import datetime
 import uuid
@@ -93,6 +94,12 @@ def recupera_usuario(current_user):
     # Recupera o nome da escola do aluno
     escola = Escola.query.filter_by(id=current_user.escolaId).first()
 
+    # Verifica a disciplina do professor
+    disciplina = None
+    if current_user.vinculo == Vinculo.Professor.value:
+        professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
+        disciplina = Disciplina.query.filter_by(id=professorDisciplina.disciplinaId).first()
+
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
         data = {
@@ -104,7 +111,8 @@ def recupera_usuario(current_user):
             "turmaId": turma.id if turma is not None else '',
             "turma": turma.nome if turma is not None else '',
             "vinculo": current_user.vinculo,
-            "pontuacao": pontuacaoAluno
+            "pontuacao": pontuacaoAluno,
+            "disciplina": disciplina.nome if disciplina is not None else ''
         }
         return jsonify({
             'sucesso': True,

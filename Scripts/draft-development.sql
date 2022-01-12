@@ -193,4 +193,125 @@ insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate
 insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(), 'd0873b7d-c866-4989-a603-24efa5e4c849', '16062888-c923-425b-9aa2-6093474ea9e6');
 
 
+/*************************************************************/
 
+select * from aluno_turma at2 ;
+select * from atividade a ;
+select * from desafio d ;
+select * from desafio_atributo da ;
+select * from pessoa p ;
+select * from disciplina d ;
+select * from turma t ;
+
+-- Desafios do professor Arnaldo da disciplina Português
+-- professorId = dce14522-4789-4aa4-acce-f0028fa564fc
+-- escolaId = 6f9f2771-43f7-414d-a5cf-b67eb7eec2b7
+-- disciplinaId = fc60557c-0422-42d9-a770-7c870e760ad9
+-- turmaId = 0ff65288-eadf-4ef1-858e-012d8d2f3d32
+
+
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 2, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 1', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 1');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 2, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 2', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 2');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 2, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 3', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 3');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 2, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 4', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 4');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 2, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 5', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 5');
+
+
+-- Desafios do professor Bernardo da disciplina Matemática
+-- professorId = d0873b7d-c866-4989-a603-24efa5e4c849
+-- escolaId = 6f9f2771-43f7-414d-a5cf-b67eb7eec2b7
+-- disciplinaId = 16062888-c923-425b-9aa2-6093474ea9e6
+-- turmaId = 0ff65288-eadf-4ef1-858e-012d8d2f3d32
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, '16062888-c923-425b-9aa2-6093474ea9e6', 'Descrição do desafio de matemática 1', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de matemática 1');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, '16062888-c923-425b-9aa2-6093474ea9e6', 'Descrição do desafio de matemática 2', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de matemática 2');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, '16062888-c923-425b-9aa2-6093474ea9e6', 'Descrição do desafio de matemática 3', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de matemática 3');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, '16062888-c923-425b-9aa2-6093474ea9e6', 'Descrição do desafio de matemática 4', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de matemática 4');
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo)
+VALUES(generate_uuid(), 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, '16062888-c923-425b-9aa2-6093474ea9e6', 'Descrição do desafio de matemática 5', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de matemática 5');
+
+
+select * from desafio_atributo da ;
+select * from atributo a ;
+
+INSERT INTO public.atributo
+(id, nome)
+VALUES(generate_uuid(), 'PONTUACAO_DESAFIO');
+
+
+select * from atributo a ;
+
+-- atributoId = 9b4cf85f-4bba-7590-5481-b973ef1e6e5b
+select * from desafio d ;
+select * from disciplina d ;
+
+
+/*
+ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc7
+d4c60497-c0e9-c515-32a4-69dce1592e4a
+11ff6285-c306-9289-f800-2bc3a3d9f0c6
+2a5beaf2-a7cc-db9f-1dff-c2f278daadff
+b5777736-3909-d086-963b-abff5c5894e2
+*/
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc7', '100');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'd4c60497-c0e9-c515-32a4-69dce1592e4a', '500');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '11ff6285-c306-9289-f800-2bc3a3d9f0c6', '200');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '2a5beaf2-a7cc-db9f-1dff-c2f278daadff', '300');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5777736-3909-d086-963b-abff5c5894e2', '400');
+
+
+update desafio set status_desafio = 1 where status_desafio = 2;
+
+
+select * from desafio d;
+select * from desafio_atributo da 
+/*
+029a5094-8075-7faa-be8b-82f0f31b5dd6
+28c381c3-6578-0276-48f0-5a2c1231648c
+f23ecd9d-3d2b-c105-515d-3f85a410d949
+5996ca79-78a7-d41a-97cd-edb5f0917b2c
+b5fccf18-a501-984a-ec1e-ac240b9a65ee
+*/
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '029a5094-8075-7faa-be8b-82f0f31b5dd6', '400');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '28c381c3-6578-0276-48f0-5a2c1231648c', '200');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'f23ecd9d-3d2b-c105-515d-3f85a410d949', '600');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '5996ca79-78a7-d41a-97cd-edb5f0917b2c', '800');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5fccf18-a501-984a-ec1e-ac240b9a65ee', '1000');

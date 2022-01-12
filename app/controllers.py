@@ -2,7 +2,7 @@ from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
 from functools import wraps
 from app.models import Acao, AlunoTurma, Pessoa, PessoaAtributo, StatusDesafio, Turma, Desafio, Atividade, Atributo, \
-    Vinculo, ProfessorTurma, ProfessorDisciplina
+    Vinculo, ProfessorTurma, ProfessorDisciplina, DesafioAtributo
 from app.escola.models import Escola
 from app.disciplina.models import Disciplina
 from app import app, db
@@ -125,53 +125,85 @@ def recupera_usuario(current_user):
         'mensagem': 'Usuário não encontrado!'
     })
 
+# Recupera todos os desafios disponíveis para o aluno
+@app.route('/elearning/desafios', methods=['GET'])
+@token_required
+def buscar_todos_desafios_aluno(current_user):
+    # Traz todos os desafios publicados por todos os professores para todas as turmas
+    desafios = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
+
+    resultado = []
+    if desafios is not None:
+        for desafio in desafios:
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': resultado
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+
+# Recupera todos os atributos do desafio selecionado
+@app.route('/elearning/desafio/<idDesafio>/atributos', methods=['GET'])
+@token_required
+def buscar_todos_desafio_atributos(current_user, idDesafio):
+    desafiosAtributos = DesafioAtributo.query.filter_by(desafioId=idDesafio).all()
+    resultado = []
+    if desafiosAtributos is not None:
+        for desafioAtributo in desafiosAtributos:
+
+            # Recupera o atributo
+            atributo = Atributo.query.filter_by(id=desafioAtributo.atributoId).first()
+
+            dados = {}
+            dados['id'] = desafioAtributo.id
+            dados['atributoId'] = desafioAtributo.atributoId
+            dados['atributo'] = atributo.nome
+            dados['desafioId'] = desafioAtributo.desafioId
+            dados['valorAtributo'] = desafioAtributo.valorAtributo
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Atributos encontrados!',
+            'atributos': resultado
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum atributo encontrado!'
+        })
 
 """
 Métodos REST para gerenciamento das tarefas
-
-
-
-# Retorna todas as tarefas do professor - método GET
-@app.route('/elearning/tarefa', methods=['GET'])
-@token_required
-def tarefa_listar(current_user):
-    tarefas = Desafio.query.filter_by(professorId=current_user.id).all()
-    resultado = []
-    for tarefa in tarefas:
-        resultado.append(
-            {
-                "id": tarefa.id,
-                "professorId": tarefa.professorId,
-                "disciplinaId": tarefa.disciplinaId,
-                "descricao": tarefa.descricao,
-                "titulo": tarefa.titulo,
-                "turmaId": tarefa.turmaId,
-                "status": tarefa.status
-            }
-        )
-
-    return jsonify({'tarefas': resultado})
-
-
-# Retorna uma tarefa - método GET
-@app.route('/elearning/tarefa/<idTarefa>', methods=['GET'])
-@token_required
-def tarefa_visualizar(current_user, idTarefa):
-    tarefa = Desafio.query.filter_by(id=idTarefa).first()
-    resultado = {}
-    if tarefa is not None:
-        resultado = {
-            "id": tarefa.id,
-            "professorId": tarefa.professorId,
-            "disciplinaId": tarefa.disciplinaId,
-            "descricao": tarefa.descricao,
-            "titulo": tarefa.titulo,
-            "turmaId": tarefa.turmaId,
-            "status": tarefa.status
-        }
-
-    return jsonify({'tarefa': resultado})
-
 
 # Salva uma nova tarefa - método POST
 @app.route('/elearning/tarefa', methods=['POST'])
@@ -203,26 +235,4 @@ def tarefa_alterar(current_user, idTarefa):
         return jsonify({'mensagem': 'Tarefa alterada!'})
     else:
         return jsonify({'mensagem': 'Tarefa não encontrada!'})
-
-
-# Retorna todas as tarefas disponíveis para os alunos - método GET
-@app.route('/elearning/aluno/tarefa', methods=['GET'])
-@token_required
-def tarefa_aluno_listar(current_user):
-    tarefas = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
-    resultado = []
-    for tarefa in tarefas:
-        resultado.append(
-            {
-                "id": tarefa.id,
-                "professorId": tarefa.professorId,
-                "disciplinaId": tarefa.disciplinaId,
-                "descricao": tarefa.descricao,
-                "titulo": tarefa.titulo,
-                "turmaId": tarefa.turmaId,
-                "status": tarefa.status
-            }
-        )
-
-    return jsonify({'tarefas': resultado})
 """

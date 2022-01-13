@@ -145,6 +145,10 @@ def buscar_todos_desafios_aluno(current_user):
             # Recupera a turma
             turma = Turma.query.filter_by(id=desafio.turmaId).first()
 
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
             dados = {}
             dados['id'] = desafio.id
             dados['professorId'] = desafio.professorId
@@ -156,13 +160,14 @@ def buscar_todos_desafios_aluno(current_user):
             dados['descricao'] = desafio.descricao
             dados['turmaId'] = desafio.turmaId
             dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
 
             resultado.append(dados)
 
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafios encontrados!',
-            'desafios': resultado
+            'desafios': sorted(resultado, key=lambda d: d['pontuacao'], reverse=True)
         })
     else:
         return jsonify({

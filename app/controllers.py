@@ -207,6 +207,53 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
             'mensagem': 'Nenhum atributo encontrado!'
         })
 
+# Recupera os detalhes do desafio
+@app.route('/elearning/desafio/<idDesafio>', methods=['GET'])
+@token_required
+def buscar_desafio(current_user, idDesafio):
+    desafio = Desafio.query.filter_by(id=idDesafio).first()
+
+    if desafio is not None:
+
+        # Recupera o nome do professor
+        professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+        # Recupera a disciplina
+        disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+        # Recupera a turma
+        turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+        # Recupera a pontuação do desafio
+        atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+        data = {
+            "id" : desafio.id,
+            "professorId": desafio.professorId,
+            "professor": professor.nome,
+            "statusDesafio" : desafio.statusDesafio,
+            "disciplinaId" : desafio.disciplinaId,
+            "disciplina" : disciplina.nome,
+            "titulo" : desafio.titulo,
+            "descricao" : desafio.descricao,
+            "turmaId" : desafio.turmaId,
+            "turma" : turma.nome,
+            "pontuacao" : int(desafioAtributo.valorAtributo)
+        }
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio encontrado!',
+            'usuario': data
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
+
+
 """
 Métodos REST para gerenciamento das tarefas
 

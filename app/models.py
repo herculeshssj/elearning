@@ -15,6 +15,7 @@ class StatusDesafio(enum.Enum):
     Concluido = 2
     Aceito = 3
     Corrigir = 4
+    Rejeitado = 5
 
 
 class Acao(enum.Enum):

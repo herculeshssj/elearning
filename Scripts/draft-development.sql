@@ -320,5 +320,7 @@ VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5fccf18-a501-9
 
 /*************************************************************/
 
-select * from pessoa_desafio pd ;
-select * from desafio;
+select * from pessoa_desafio pd 
+join desafio d on d.id = pd.id_desafio 
+where pd.status_desafio = 2;
+where pd

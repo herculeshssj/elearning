@@ -311,7 +311,8 @@ def concluir_desafio(current_user, idDesafio):
 
     if desafio is not None:
         # Verifica se o desafio está apto para ser concluído
-        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio, pessoaId=current_user.id, statusDesafioAluno=StatusDesafioAluno.Aceito.value).first()
+        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio, pessoaId=current_user.id,
+                                                      statusDesafioAluno=StatusDesafioAluno.Aceito.value).first()
 
         if pessoaDesafio is not None:
             # Busca PessoaDesafio para alterar
@@ -428,3 +429,92 @@ def buscar_todos_desafios_aluno(current_user):
             'sucesso': False,
             'mensagem': 'Nenhum desafio encontrado!'
         })
+
+
+# Recupera todos os desafios a corrigir do professor
+@app.route('/elearning/desafios/professor', methods=['GET'])
+@token_required
+def buscar_todos_desafios_a_corrigir(current_user):
+    # Traz os desafios a corrigir do professor
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId, PessoaDesafio.statusDesafioAluno==StatusDesafioAluno.Corrigir.value, Desafio.professorId==current_user.id).all()
+    resultado = []
+    if result is not None:
+        for pessoaDesafio, desafio in result:
+
+            # Traz os dados do aluno
+            aluno = Pessoa.query.filter_by(id=pessoaDesafio.pessoaId).first()
+
+            dados = {}
+            dados['desafioId'] = desafio.id
+            dados['tituloDesafio'] = desafio.titulo
+            dados['nomeAluno'] = aluno.nome
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': resultado
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Nenhum desafio encontrado!'
+    })
+
+
+"""
+    # Traz todos os desafios publicados por todos os professores para todas as turmas
+    desafios = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
+
+    resultado = []
+    if desafios is not None:
+        for desafio in desafios:
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            # Recupera o status do desafio caso o mesmo tenha sido aceito
+            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
+            statusDesafioAluno = 0
+            if pessoaDesafio is not None:
+                statusDesafioAluno = pessoaDesafio.statusDesafioAluno
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = statusDesafioAluno
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['pontuacao'], reverse=True)
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+
+"""

@@ -149,6 +149,12 @@ def buscar_todos_desafios_disponiveis(current_user):
             atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
             desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
 
+            # Recupera o status do desafio caso o mesmo tenha sido aceito
+            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id).first()
+            statusDesafioAluno = 0
+            if pessoaDesafio is not None:
+                statusDesafioAluno = pessoaDesafio.statusDesafioAluno
+
             dados = {}
             dados['id'] = desafio.id
             dados['professorId'] = desafio.professorId
@@ -161,6 +167,7 @@ def buscar_todos_desafios_disponiveis(current_user):
             dados['turmaId'] = desafio.turmaId
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = statusDesafioAluno
 
             resultado.append(dados)
 
@@ -333,26 +340,3 @@ def buscar_todos_desafios_aluno(current_user):
             'sucesso': False,
             'mensagem': 'Nenhum desafio encontrado!'
         })
-
-
-"""
-
-# Altera uma tarefa - método PUT
-@app.route('/elearning/tarefa/<idTarefa>', methods=['PUT'])
-@token_required
-def tarefa_alterar(current_user, idTarefa):
-    data = request.get_json()
-    tarefa = Desafio.query.filter_by(id=idTarefa).first()
-    if tarefa is not None:
-        tarefa.disciplinaId = data['disciplinaId']
-        tarefa.descricao = data['descricao']
-        tarefa.titulo = data['titulo']
-        tarefa.turmaId = data['turmaId']
-        tarefa.status = data['status']
-
-        db.session.merge(tarefa)
-        db.session.commit()
-        return jsonify({'mensagem': 'Tarefa alterada!'})
-    else:
-        return jsonify({'mensagem': 'Tarefa não encontrada!'})
-"""

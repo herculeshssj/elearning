@@ -13,9 +13,13 @@ class StatusDesafio(enum.Enum):
     Cadastrado = 0
     Publicado = 1
     Concluido = 2
-    Aceito = 3
-    Corrigir = 4
-    Rejeitado = 5
+
+
+class StatusDesafioAluno(enum.Enum):
+    Aceito = 1
+    Corrigir = 2
+    Concluido = 3
+    Rejeitado = 4
 
 
 class Acao(enum.Enum):
@@ -86,7 +90,7 @@ class PessoaDesafio(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=False)
-    statusDesafio = db.Column('status_desafio', db.Integer, nullable=False)
+    statusDesafioAluno = db.Column('status_desafio', db.Integer, nullable=False)
 
 
 class Conquista(db.Model):

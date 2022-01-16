@@ -315,3 +315,10 @@ VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', '5996ca79-78a7-d
 INSERT INTO public.desafio_atributo
 (id, id_atributo, id_desafio, valor_atributo)
 VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5fccf18-a501-984a-ec1e-ac240b9a65ee', '1000');
+
+
+
+/*************************************************************/
+
+select * from pessoa_desafio pd ;
+select * from desafio;

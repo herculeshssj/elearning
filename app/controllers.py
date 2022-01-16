@@ -278,7 +278,7 @@ def aceitar_desafio(current_user, idDesafio):
 
     if desafio is not None:
         # Verifica se o desafio já não foi aceito anteriormente
-        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio).first()
+        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio, pessoaId=current_user.id).first()
 
         if pessoaDesafio is None:
             # Cria uma nova entrada em PessoaDesafio

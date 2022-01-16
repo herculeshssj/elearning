@@ -297,6 +297,84 @@ def aceitar_desafio(current_user, idDesafio):
                 'mensagem': 'Desafio já foi aceito!'
             })
 
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
+
+
+# Alteração do status da tarefa pelo aluno - desafio concluído
+@app.route('/elearning/desafio/<idDesafio>/aluno', methods=['PUT'])
+@token_required
+def concluir_desafio(current_user, idDesafio):
+    desafio = Desafio.query.filter_by(id=idDesafio).first()
+
+    if desafio is not None:
+        # Verifica se o desafio está apto para ser concluído
+        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio, pessoaId=current_user.id, statusDesafioAluno=StatusDesafioAluno.Aceito.value).first()
+
+        if pessoaDesafio is not None:
+            # Busca PessoaDesafio para alterar
+            alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
+
+            # Altera o desafio e salva as mudanças na base
+            alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Corrigir.value
+            db.session.merge(alterarDesafio)
+            db.session.commit()
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Desafio concluído com sucesso!'
+            })
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Desafio não pôde ser concluído!'
+            })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
+
+
+# Alteração do status da tarefa pelo aluno - desafio rejeitado
+@app.route('/elearning/desafio/<idDesafio>/aluno', methods=['DELETE'])
+@token_required
+def rejeitar_desafio(current_user, idDesafio):
+    desafio = Desafio.query.filter_by(id=idDesafio).first()
+
+    if desafio is not None:
+        # Verifica se o desafio está apto para ser rejeitado
+        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=idDesafio, pessoaId=current_user.id,
+                                                      statusDesafioAluno=StatusDesafioAluno.Aceito.value).first()
+
+        if pessoaDesafio is not None:
+            # Busca PessoaDesafio para alterar
+            alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
+
+            # Altera o desafio e salva as mudanças na base
+            alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
+            db.session.merge(alterarDesafio)
+            db.session.commit()
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Desafio foi rejeitado! Nenhuma pontuação foi obtida!'
+            })
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Desafio não pôde ser rejeitado!'
+            })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
+
 
 # Recupera todos os desafios disponíveis para o aluno
 @app.route('/elearning/desafios/aluno', methods=['GET'])

@@ -462,59 +462,47 @@ def buscar_todos_desafios_a_corrigir(current_user):
         'mensagem': 'Nenhum desafio encontrado!'
     })
 
+# Alteração do status da tarefa pelo professor - desafio concluído e pontuação ganha
+@app.route('/elearning/desafio/<idDesafio>/professor', methods=['PUT'])
+@token_required
+def concluir_desafio_professor(current_user, idDesafio):
+    # Busca o desafio a ser atualizado para validar os requisitos
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
+                                                             Desafio.id == idDesafio,
+                                                             PessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Corrigir.value,
+                                                             Desafio.professorId == current_user.id).first()
 
-"""
-    # Traz todos os desafios publicados por todos os professores para todas as turmas
-    desafios = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
+    if result is not None:
+        pessoaDesafio, desafio = result
 
-    resultado = []
-    if desafios is not None:
-        for desafio in desafios:
+        # Busca o desafio para alterar
+        alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
 
-            # Recupera o nome do professor
-            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+        # Altera o desafio e salva as mudanças na base
+        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Concluido
+        db.session.merge(alterarDesafio)
 
-            # Recupera a disciplina
-            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+        """"
+        Contabiliza a pontuação do aluno
+        """
+        atributoPontuacaoAluno = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+        atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+        pessoaAtributo = PessoaAtributo.query.filter_by(atributoId=atributoPontuacaoAluno.id, pessoaId=pessoaDesafio.pessoaId).first()
+        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id, desafioId=desafio.id).first()
 
-            # Recupera a turma
-            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+        pontuacaoAluno = int(pessoaAtributo.valorAtributo)
+        pontuacaoAluno = pontuacaoAluno + int(desafioAtributo.valorAtributo)
 
-            # Recupera a pontuação do desafio
-            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
-            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
-
-            # Recupera o status do desafio caso o mesmo tenha sido aceito
-            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
-            statusDesafioAluno = 0
-            if pessoaDesafio is not None:
-                statusDesafioAluno = pessoaDesafio.statusDesafioAluno
-
-            dados = {}
-            dados['id'] = desafio.id
-            dados['professorId'] = desafio.professorId
-            dados['professor'] = professor.nome
-            dados['statusDesafio'] = desafio.statusDesafio
-            dados['disciplinaId'] = desafio.disciplinaId
-            dados['disciplina'] = disciplina.nome
-            dados['titulo'] = desafio.titulo
-            dados['descricao'] = desafio.descricao
-            dados['turmaId'] = desafio.turmaId
-            dados['turma'] = turma.nome
-            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
-            dados['statusDesafioAluno'] = statusDesafioAluno
-
-            resultado.append(dados)
+        pessoaAtributo.valorAtributo = str(pontuacaoAluno)
+        db.session.merge(pessoaAtributo)
+        db.session.commit()
 
         return jsonify({
             'sucesso': True,
-            'mensagem': 'Desafios encontrados!',
-            'desafios': sorted(resultado, key=lambda d: d['pontuacao'], reverse=True)
-        })
-    else:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Nenhum desafio encontrado!'
+            'mensagem': 'Desafio concluído com sucesso! Pontuação concedida ao aluno.'
         })
 
-"""
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })

@@ -125,6 +125,7 @@ def recupera_usuario(current_user):
         'mensagem': 'Usuário não encontrado!'
     })
 
+
 # Recupera todos os desafios disponíveis para o aluno
 @app.route('/elearning/desafios', methods=['GET'])
 @token_required
@@ -150,7 +151,7 @@ def buscar_todos_desafios_disponiveis(current_user):
             desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
 
             # Recupera o status do desafio caso o mesmo tenha sido aceito
-            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id).first()
+            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
             statusDesafioAluno = 0
             if pessoaDesafio is not None:
                 statusDesafioAluno = pessoaDesafio.statusDesafioAluno
@@ -182,6 +183,7 @@ def buscar_todos_desafios_disponiveis(current_user):
             'mensagem': 'Nenhum desafio encontrado!'
         })
 
+
 # Recupera todos os atributos do desafio selecionado
 @app.route('/elearning/desafio/<idDesafio>/atributos', methods=['GET'])
 @token_required
@@ -190,7 +192,6 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
     resultado = []
     if desafiosAtributos is not None:
         for desafioAtributo in desafiosAtributos:
-
             # Recupera o atributo
             atributo = Atributo.query.filter_by(id=desafioAtributo.atributoId).first()
 
@@ -214,6 +215,7 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
             'mensagem': 'Nenhum atributo encontrado!'
         })
 
+
 # Recupera os detalhes do desafio
 @app.route('/elearning/desafio/<idDesafio>', methods=['GET'])
 @token_required
@@ -235,18 +237,25 @@ def buscar_desafio(current_user, idDesafio):
         atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
         desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
 
+        # Recupera o status do desafio caso o mesmo tenha sido aceito
+        pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
+        statusDesafioAluno = 0
+        if pessoaDesafio is not None:
+            statusDesafioAluno = pessoaDesafio.statusDesafioAluno
+
         data = {
-            "id" : desafio.id,
+            "id": desafio.id,
             "professorId": desafio.professorId,
             "professor": professor.nome,
-            "statusDesafio" : desafio.statusDesafio,
-            "disciplinaId" : desafio.disciplinaId,
-            "disciplina" : disciplina.nome,
-            "titulo" : desafio.titulo,
-            "descricao" : desafio.descricao,
-            "turmaId" : desafio.turmaId,
-            "turma" : turma.nome,
-            "pontuacao" : int(desafioAtributo.valorAtributo)
+            "statusDesafio": desafio.statusDesafio,
+            "disciplinaId": desafio.disciplinaId,
+            "disciplina": disciplina.nome,
+            "titulo": desafio.titulo,
+            "descricao": desafio.descricao,
+            "turmaId": desafio.turmaId,
+            "turma": turma.nome,
+            "pontuacao": int(desafioAtributo.valorAtributo),
+            "statusDesafioAluno": statusDesafioAluno
         }
 
         return jsonify({
@@ -273,7 +282,8 @@ def aceitar_desafio(current_user, idDesafio):
 
         if pessoaDesafio is None:
             # Cria uma nova entrada em PessoaDesafio
-            novoDesafio = PessoaDesafio(id=str(uuid.uuid4()), pessoaId=current_user.id, desafioId=idDesafio, statusDesafioAluno=StatusDesafioAluno.Aceito.value)
+            novoDesafio = PessoaDesafio(id=str(uuid.uuid4()), pessoaId=current_user.id, desafioId=idDesafio,
+                                        statusDesafioAluno=StatusDesafioAluno.Aceito.value)
             db.session.add(novoDesafio)
             db.session.commit()
             return jsonify({
@@ -298,7 +308,6 @@ def buscar_todos_desafios_aluno(current_user):
     resultado = []
     if desafiosAceitos is not None:
         for desafioAceito in desafiosAceitos:
-
             # Traz as informações do desafio
             desafio = Desafio.query.filter_by(id=desafioAceito.desafioId).first()
 
@@ -327,13 +336,14 @@ def buscar_todos_desafios_aluno(current_user):
             dados['turmaId'] = desafio.turmaId
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = desafioAceito.statusDesafioAluno
 
             resultado.append(dados)
 
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafios encontrados!',
-            'desafios': sorted(resultado, key=lambda d: d['pontuacao'], reverse=True)
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafioAluno'])
         })
     else:
         return jsonify({

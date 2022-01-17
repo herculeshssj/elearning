@@ -479,7 +479,7 @@ def concluir_desafio_professor(current_user, idDesafio):
         alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
 
         # Altera o desafio e salva as mudanças na base
-        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Concluido
+        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Concluido.value
         db.session.merge(alterarDesafio)
 
         """"
@@ -500,6 +500,38 @@ def concluir_desafio_professor(current_user, idDesafio):
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafio concluído com sucesso! Pontuação concedida ao aluno.'
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
+
+
+# Alteração do status da tarefa pelo professor - desafio rejeitado pelo professor
+@app.route('/elearning/desafio/<idDesafio>/professor', methods=['DELETE'])
+@token_required
+def rejeitar_desafio_professor(current_user, idDesafio):
+    # Busca o desafio a ser atualizado para validar os requisitos
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
+                                                             Desafio.id == idDesafio,
+                                                             PessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Corrigir.value,
+                                                             Desafio.professorId == current_user.id).first()
+
+    if result is not None:
+        pessoaDesafio, desafio = result
+
+        # Busca o desafio para alterar
+        alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
+
+        # Altera o desafio e salva as mudanças na base
+        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
+        db.session.merge(alterarDesafio)
+        db.session.commit()
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio rejeitado! Nenhum ponto foi dado ao aluno.'
         })
 
     return jsonify({

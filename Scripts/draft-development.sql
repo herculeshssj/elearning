@@ -320,7 +320,17 @@ VALUES(generate_uuid(), '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5fccf18-a501-9
 
 /*************************************************************/
 
+select * from pessoa_desafio pd ;
+
 select * from pessoa_desafio pd 
-join desafio d on d.id = pd.id_desafio 
+join desafio d on d.id = pd.id_desafio
+join pessoa p on p.id = d.id_pessoa 
 where pd.status_desafio = 2;
-where pd
+
+
+select * from pessoa_desafio pd 
+inner join desafio d on d.id = pd.id_desafio 
+inner join pessoa p on p.id = pd.id_pessoa 
+where pd.id = '0a837175-55be-41ee-9b5f-87275e77467f'
+
+select * from pessoa_atributo pa where pa.id_pessoa = '04b5c085-bca6-4fd5-afda-8a184af91acf'

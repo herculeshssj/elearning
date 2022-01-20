@@ -334,3 +334,6 @@ inner join pessoa p on p.id = pd.id_pessoa
 where pd.id = '0a837175-55be-41ee-9b5f-87275e77467f'
 
 select * from pessoa_atributo pa where pa.id_pessoa = '04b5c085-bca6-4fd5-afda-8a184af91acf'
+
+
+/*************************************************************/

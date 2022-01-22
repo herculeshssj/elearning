@@ -168,10 +168,12 @@ create table atividade (
 	id_pessoa varchar(36) not null,
 	id_escola varchar(36) not null,
 	data_hora timestamp default now(),
+	id_desafio varchar(36) null,
 	acao integer,
 	primary key(id),
 	constraint fk_atividade_pessoa foreign key(id_pessoa) references pessoa(id),
-	constraint fk_atividade_escola foreign key(id_escola) references escola(id)
+	constraint fk_atividade_escola foreign key(id_escola) references escola(id),
+	constraint fk_atividade_desafio foreign key(id_desafio) references desafio(id)
 );
 
 -- ProfessorTurma

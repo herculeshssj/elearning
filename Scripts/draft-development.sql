@@ -337,3 +337,10 @@ select * from pessoa_atributo pa where pa.id_pessoa = '04b5c085-bca6-4fd5-afda-8
 
 
 /*************************************************************/
+
+alter table atividade add column id_desafio varchar(36) null;
+alter table atividade add constraint fk_atividade_desafion foreign key (id_desafio) references desafio(id);
+
+/*************************************************************/
+
+select * from atividade a order by a.data_hora desc;

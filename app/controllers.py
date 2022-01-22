@@ -40,6 +40,17 @@ def token_required(f):
     return decorator
 
 
+# Registra a atividade do usuário na API
+def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao):
+    # Registrando o login do usuário
+    atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
+                          desafioId=desafioId,
+                          dataHora=datetime.datetime.utcnow(),
+                          acao=acao)
+    db.session.add(atividade)
+    db.session.commit()
+
+
 # Efetua a autenticação do usuário
 @app.route('/elearning/autentica', methods=['POST'])
 def autenticar_usuario():
@@ -56,11 +67,14 @@ def autenticar_usuario():
                            app.config['SECRET_KEY'], "HS512")
 
         # Registrando o login do usuário
+        """
         atividade = Atividade(id=str(uuid.uuid4()), escolaId=auth['escola'], pessoaId=usuario.id,
                               dataHora=datetime.datetime.utcnow(),
                               acao=Acao.Login.value)
         db.session.add(atividade)
         db.session.commit()
+        """
+        registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None)
 
         return jsonify({
             'sucesso': True,
@@ -264,6 +278,9 @@ def buscar_desafio(current_user, idDesafio):
             "statusDesafioAluno": statusDesafioAluno
         }
 
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, acao=Acao.VisualizarDesafio.value)
+
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafio encontrado!',
@@ -292,6 +309,11 @@ def aceitar_desafio(current_user, idDesafio):
                                         statusDesafioAluno=StatusDesafioAluno.Aceito.value)
             db.session.add(novoDesafio)
             db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.AceitarDesafio.value, desafioId=idDesafio)
+
             return jsonify({
                 'sucesso': True,
                 'mensagem': 'Desafio aceito com sucesso!'
@@ -329,6 +351,10 @@ def concluir_desafio(current_user, idDesafio):
             db.session.merge(alterarDesafio)
             db.session.commit()
 
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId)
+
             return jsonify({
                 'sucesso': True,
                 'mensagem': 'Desafio concluído com sucesso!'
@@ -365,6 +391,10 @@ def rejeitar_desafio(current_user, idDesafio):
             alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
             db.session.merge(alterarDesafio)
             db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId)
 
             return jsonify({
                 'sucesso': True,
@@ -503,6 +533,10 @@ def concluir_desafio_professor(current_user, idDesafio):
         db.session.merge(pessoaAtributo)
         db.session.commit()
 
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId)
+
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafio concluído com sucesso! Pontuação concedida ao aluno.'
@@ -534,6 +568,10 @@ def rejeitar_desafio_professor(current_user, idDesafio):
         alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
         db.session.merge(alterarDesafio)
         db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId)
 
         return jsonify({
             'sucesso': True,

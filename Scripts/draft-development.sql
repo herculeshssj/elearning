@@ -352,3 +352,10 @@ alter table desafio add column data_expiracao timestamp null;
 
 
 /*************************************************************/
+
+
+alter table desafio add column url varchar(3000) null;
+alter table pessoa_desafio add column url varchar(3000) null;
+
+
+/*************************************************************/

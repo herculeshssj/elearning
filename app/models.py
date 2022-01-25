@@ -67,6 +67,7 @@ class Desafio(db.Model):
     descricao = db.Column(db.String(300), nullable=False)
     turmaId = db.Column('id_turma', db.String(36), db.ForeignKey('turma.id'), nullable=True)
     dataExpiracao = db.Column('data_expiracao', db.DateTime, nullable=True)
+    url = db.Column(db.String(3000), nullable=True)
 
 
 class AlunoTurma(db.Model):
@@ -99,6 +100,7 @@ class PessoaDesafio(db.Model):
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=False)
     statusDesafioAluno = db.Column('status_desafio', db.Integer, nullable=False)
+    url = db.Column(db.String(3000), nullable=True)
 
 
 class Conquista(db.Model):

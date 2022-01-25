@@ -101,6 +101,7 @@ create table desafio (
 	id_turma varchar(36) null,
 	titulo varchar(100) not null,
 	data_expiracao timestamp null,
+	url varchar(3000) null,
 	primary key(id),
 	constraint fk_desafio_pessoa foreign key(id_pessoa) references pessoa(id),
 	constraint fk_desafio_disciplina foreign key(id_disciplina) references disciplina(id),
@@ -124,6 +125,7 @@ create table pessoa_desafio (
 	id_pessoa varchar(36) not null,
 	id_desafio varchar(36) not null,
 	status_desafio integer,
+	url varchar(3000),
 	primary key(id),
 	constraint fk_pessoa_desafio_pessoa foreign key(id_pessoa) references pessoa(id),
 	constraint fk_pessoa_desafio_desafio foreign key(id_desafio) references desafio(id)

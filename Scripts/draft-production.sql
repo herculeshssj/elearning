@@ -16,3 +16,8 @@ alter table atividade add constraint fk_atividade_desafion foreign key (id_desaf
 alter table desafio add column data_expiracao timestamp null;
 
 /*************************************************************/
+
+alter table desafio add column url varchar(3000) null;
+alter table pessoa_desafio add column url varchar(3000) null;
+
+/*************************************************************/

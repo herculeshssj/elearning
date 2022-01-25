@@ -423,6 +423,10 @@ def buscar_todos_desafios_aluno(current_user):
     resultado = []
     if desafiosAceitos is not None:
         for desafioAceito in desafiosAceitos:
+            # Se o desafio foi rejeitado, o mesmo não aparece mais para o aluno
+            if desafioAceito.statusDesafioAluno == StatusDesafioAluno.Rejeitado.value:
+                continue
+
             # Traz as informações do desafio
             desafio = Desafio.query.filter_by(id=desafioAceito.desafioId).first()
 

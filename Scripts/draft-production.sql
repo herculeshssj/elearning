@@ -10,3 +10,9 @@ select * from pessoa_desafio pd ;
 
 alter table atividade add column id_desafio varchar(36) null;
 alter table atividade add constraint fk_atividade_desafion foreign key (id_desafio) references desafio(id);
+
+/*************************************************************/
+
+alter table desafio add column data_expiracao timestamp null;
+
+/*************************************************************/

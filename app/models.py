@@ -13,6 +13,7 @@ class StatusDesafio(enum.Enum):
     Cadastrado = 0
     Publicado = 1
     Concluido = 2
+    Expirado = 3
 
 
 class StatusDesafioAluno(enum.Enum):
@@ -65,6 +66,7 @@ class Desafio(db.Model):
     titulo = db.Column(db.String(100), nullable=False)
     descricao = db.Column(db.String(300), nullable=False)
     turmaId = db.Column('id_turma', db.String(36), db.ForeignKey('turma.id'), nullable=True)
+    dataExpiracao = db.Column('data_expiracao', db.DateTime, nullable=True)
 
 
 class AlunoTurma(db.Model):

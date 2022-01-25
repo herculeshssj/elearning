@@ -344,3 +344,11 @@ alter table atividade add constraint fk_atividade_desafion foreign key (id_desaf
 /*************************************************************/
 
 select * from atividade a order by a.data_hora desc;
+
+/*************************************************************/
+
+
+alter table desafio add column data_expiracao timestamp null;
+
+
+/*************************************************************/

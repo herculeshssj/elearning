@@ -100,6 +100,7 @@ create table desafio (
 	descricao varchar(300) not null,
 	id_turma varchar(36) null,
 	titulo varchar(100) not null,
+	data_expiracao timestamp null,
 	primary key(id),
 	constraint fk_desafio_pessoa foreign key(id_pessoa) references pessoa(id),
 	constraint fk_desafio_disciplina foreign key(id_disciplina) references disciplina(id),

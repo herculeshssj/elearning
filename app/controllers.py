@@ -471,6 +471,71 @@ def buscar_todos_desafios_aluno(current_user):
         })
 
 
+# Recupera todos os desafios disponíveis para o aluno de acordo com o status informado
+@app.route('/elearning/desafios/aluno/<status>', methods=['GET'])
+@token_required
+def buscar_todos_desafios_aluno_por_status(current_user, status):
+
+    # Verifica qual status foi informado
+    switcher = {
+        'aceito': 1,
+        'corrigir': 2,
+        'concluido': 3,
+        'rejeitado': 4
+    }
+    statusDesafioAlunoSelecionado = switcher.get(status, 0)
+
+    # Traz todos os desafios aceitos pelo aluno
+    desafiosAceitos = PessoaDesafio.query.filter_by(pessoaId=current_user.id, statusDesafioAluno=statusDesafioAlunoSelecionado).all()
+
+    resultado = []
+    if desafiosAceitos is not None:
+        for desafioAceito in desafiosAceitos:
+
+            # Traz as informações do desafio
+            desafio = Desafio.query.filter_by(id=desafioAceito.desafioId).first()
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = desafioAceito.statusDesafioAluno
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafioAluno'])
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+
+
 # Recupera todos os desafios a corrigir do professor
 @app.route('/elearning/desafios/professor', methods=['GET'])
 @token_required

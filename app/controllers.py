@@ -189,6 +189,7 @@ def buscar_todos_desafios_disponiveis(current_user):
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
             dados['statusDesafioAluno'] = statusDesafioAluno
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
 
             resultado.append(dados)
 
@@ -275,7 +276,8 @@ def buscar_desafio(current_user, idDesafio):
             "turmaId": desafio.turmaId,
             "turma": turma.nome,
             "pontuacao": int(desafioAtributo.valorAtributo),
-            "statusDesafioAluno": statusDesafioAluno
+            "statusDesafioAluno": statusDesafioAluno,
+            "nivelDificuldade": desafio.nivelDificuldade
         }
 
         # Registra a atividade do usuário
@@ -456,6 +458,7 @@ def buscar_todos_desafios_aluno(current_user):
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
             dados['statusDesafioAluno'] = desafioAceito.statusDesafioAluno
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
 
             resultado.append(dados)
 
@@ -521,6 +524,7 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
             dados['statusDesafioAluno'] = desafioAceito.statusDesafioAluno
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
 
             resultado.append(dados)
 

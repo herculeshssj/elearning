@@ -21,3 +21,7 @@ alter table desafio add column url varchar(3000) null;
 alter table pessoa_desafio add column url varchar(3000) null;
 
 /*************************************************************/
+
+alter table desafio add column nivel_dificuldade integer not null default 3;
+
+/*************************************************************/

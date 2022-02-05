@@ -139,6 +139,38 @@ INSERT INTO public.desafio_atributo
 VALUES('fddc9031-c681-194d-623f-5425d2005bbb', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'b5fccf18-a501-984a-ec1e-ac240b9a65ee', '1000');
 
 
+/* 2022-02-05 */
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo, data_expiracao, url)
+VALUES('ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc8', 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 6', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 6', NULL, NULL);
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo, data_expiracao, url)
+VALUES('ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc9', 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 7', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 7', NULL, NULL);
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo, data_expiracao, url)
+VALUES('ed6aeb8a-3bb7-2c35-5e00-49cbf1548cca', 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 8', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 8', NULL, NULL);
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo, data_expiracao, url)
+VALUES('ed6aeb8a-3bb7-2c35-5e00-49cbf1548ccb', 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 9', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 9', NULL, NULL);
+INSERT INTO public.desafio
+(id, id_pessoa, status_desafio, id_disciplina, descricao, id_turma, titulo, data_expiracao, url)
+VALUES('ed6aeb8a-3bb7-2c35-5e00-49cbf1548ccc', 'dce14522-4789-4aa4-acce-f0028fa564fc', 1, 'fc60557c-0422-42d9-a770-7c870e760ad9', 'Descrição do desafio de português 10', '0ff65288-eadf-4ef1-858e-012d8d2f3d32', 'Desafio de português 10', NULL, NULL);
+
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES('b104e311-6b29-9f98-f882-f4870f129c63', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc8', '100');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES('b104e311-6b29-9f98-f882-f4870f129c6f', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc9', '100');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES('b104e311-6b29-9f98-f882-f4870f129c70', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548cca', '100');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES('b104e311-6b29-9f98-f882-f4870f129c71', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548ccb', '100');
+INSERT INTO public.desafio_atributo
+(id, id_atributo, id_desafio, valor_atributo)
+VALUES('b104e311-6b29-9f98-f882-f4870f129c72', '9b4cf85f-4bba-7590-5481-b973ef1e6e5b', 'ed6aeb8a-3bb7-2c35-5e00-49cbf1548ccc', '100');
 
 
 

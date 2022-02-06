@@ -746,46 +746,45 @@ def alterar_desafio(current_user, idDesafio):
         })
 
     # Define o status do desafio
-    statusDesafio = StatusDesafio.Cadastrado.value
-
     if data['liberarDesafio']:
         statusDesafio = StatusDesafio.Publicado.value
 
-    # Recupera o ID da turma e o ID da disciplina
-    professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
-    professorTurma = ProfessorTurma.query.filter_by(professorId=current_user.id).first()
+    # Busca o desafio que será alterado
+    desafio = Desafio.query.filter_by(id=idDesafio).first()
 
-    # Seta os valores do novo desafio
-    desafioId = str(uuid.uuid4())
-    novoDesafio = Desafio(id=desafioId,
-                          titulo=data['titulo'],
-                          descricao=data['descricao'],
-                          professorId=current_user.id,
-                          turmaId=professorTurma.turmaId,
-                          disciplinaId=professorDisciplina.disciplinaId,
-                          statusDesafio=statusDesafio,
-                          nivelDificuldade=int(data['nivelDificuldade']))
+    # Seta os novos valores no desafio
+    if desafio is not None:
 
-    # Define a pontuação
-    atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
-    desafioAtributo = DesafioAtributo(id=str(uuid.uuid4()),
-                                      atributoId=atributoPontuacaoDesafio.id,
-                                      desafioId=desafioId,
-                                      valorAtributo=str(data['pontuacao']))
+        desafio.titulo = data['titulo']
+        desafio.descricao = data['descricao']
+        desafio.statusDesafio = statusDesafio
+        desafio.nivelDificuldade = int(data['nivelDificuldade'])
 
-    # Salva os dados na base
-    db.session.add(novoDesafio)
-    db.session.add(desafioAtributo)
-    db.session.commit()
+        # Busca a pontuação do desafio para poder alterar
+        atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id, desafioId=desafio.id).first()
 
-    # Registra a atividade do usuário
-    registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                acao=Acao.AlterarDesafio.value, desafioId=desafioId, observacao=None)
+        desafioAtributo.valorAtributo = str(data['pontuacao'])
 
-    return jsonify({
-        'sucesso': True,
-        'mensagem': 'Desafio alterado com sucesso!'
-    })
+        # Salva as alterações
+        db.session.merge(desafio)
+        db.session.merge(desafioAtributo)
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.AlterarDesafio.value, desafioId=desafio.id, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio alterado com sucesso!'
+        })
+
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Desafio não encontrado!'
+        })
 
 
 @app.route('/elearning/desafio/<idDesafio>', methods=['DELETE'])

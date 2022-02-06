@@ -14,6 +14,7 @@ class StatusDesafio(enum.Enum):
     Publicado = 1
     Concluido = 2
     Expirado = 3
+    Excluido = 4
 
 
 class StatusDesafioAluno(enum.Enum):
@@ -31,6 +32,10 @@ class Acao(enum.Enum):
     ConcluirDesafio = 5
     RejeitarDesafio = 6
     CadastrarDesafio = 7
+    AlterarDesafio = 8
+    ExcluirDesafio = 9
+    PublicarDesafio = 10
+    ExpirarDesafio = 11
 
 
 class Atividade(db.Model):
@@ -40,6 +45,7 @@ class Atividade(db.Model):
     dataHora = db.Column('data_hora', db.DateTime, nullable=False)
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=True)
     acao = db.Column(db.Integer, nullable=False)
+    observacao = db.Column('observacao', db.String(5000), nullable=True)
 
 
 class Pessoa(db.Model):

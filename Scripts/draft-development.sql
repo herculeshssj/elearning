@@ -408,8 +408,10 @@ alter table desafio add column nivel_dificuldade integer not null default 3;
 /*************************************************************/
 
 
-select * from desafio d ;
-select * from desafio_atributo da ;
+select * from desafio d 
+inner join desafio_atributo da on d.id = da.id_desafio 
+;
+
 select * from atividade a order by a.data_hora desc;
 
 select * from pessoa p where p.id = 'dce14522-4789-4aa4-acce-f0028fa564fc';
@@ -417,3 +419,7 @@ select * from pessoa p where p.id = 'dce14522-4789-4aa4-acce-f0028fa564fc';
 
 select * from professor_disciplina pd ;
 select * from professor_turma pt ;
+
+alter table atividade add column observacao varchar(5000) null;
+
+/*************************************************************/

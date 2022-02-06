@@ -45,12 +45,13 @@ def token_required(f):
 
 
 # Registra a atividade do usuário na API
-def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao):
+def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao, observacao):
     # Registrando o login do usuário
     atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
                           desafioId=desafioId,
                           dataHora=datetime.datetime.utcnow(),
-                          acao=acao)
+                          acao=acao,
+                          observacao=observacao)
     db.session.add(atividade)
     db.session.commit()
 
@@ -78,7 +79,7 @@ def autenticar_usuario():
         db.session.add(atividade)
         db.session.commit()
         """
-        registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None)
+        registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -285,7 +286,7 @@ def buscar_desafio(current_user, idDesafio):
         }
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, acao=Acao.VisualizarDesafio.value)
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, acao=Acao.VisualizarDesafio.value, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -318,7 +319,7 @@ def aceitar_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.AceitarDesafio.value, desafioId=idDesafio)
+                                        acao=Acao.AceitarDesafio.value, desafioId=idDesafio, observacao=None)
 
             return jsonify({
                 'sucesso': True,
@@ -359,7 +360,7 @@ def concluir_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId)
+                                        acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
             return jsonify({
                 'sucesso': True,
@@ -400,7 +401,7 @@ def rejeitar_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId)
+                                        acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
             return jsonify({
                 'sucesso': True,
@@ -613,7 +614,7 @@ def concluir_desafio_professor(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId)
+                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -649,7 +650,7 @@ def rejeitar_desafio_professor(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId)
+                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -717,7 +718,7 @@ def cadastrar_desafio(current_user):
 
     # Registra a atividade do usuário
     registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                acao=Acao.CadastrarDesafio.value, desafioId=desafioId)
+                                acao=Acao.CadastrarDesafio.value, desafioId=desafioId, observacao=None)
 
     return jsonify({
         'sucesso': True,
@@ -728,10 +729,94 @@ def cadastrar_desafio(current_user):
 @app.route('/elearning/desafio/<idDesafio>', methods=['PUT'])
 @token_required
 def alterar_desafio(current_user, idDesafio):
-    pass
+    # Salva o conteúdo do request
+    data = request.get_json()
+
+    # Valida o preenchimento dos campos obrigatórios
+    if data['titulo'] is None:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Informe o título do desafio!'
+        })
+
+    if data['descricao'] is None:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Informe detalhes sobre o desafio!'
+        })
+
+    # Define o status do desafio
+    statusDesafio = StatusDesafio.Cadastrado.value
+
+    if data['liberarDesafio']:
+        statusDesafio = StatusDesafio.Publicado.value
+
+    # Recupera o ID da turma e o ID da disciplina
+    professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
+    professorTurma = ProfessorTurma.query.filter_by(professorId=current_user.id).first()
+
+    # Seta os valores do novo desafio
+    desafioId = str(uuid.uuid4())
+    novoDesafio = Desafio(id=desafioId,
+                          titulo=data['titulo'],
+                          descricao=data['descricao'],
+                          professorId=current_user.id,
+                          turmaId=professorTurma.turmaId,
+                          disciplinaId=professorDisciplina.disciplinaId,
+                          statusDesafio=statusDesafio,
+                          nivelDificuldade=int(data['nivelDificuldade']))
+
+    # Define a pontuação
+    atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+    desafioAtributo = DesafioAtributo(id=str(uuid.uuid4()),
+                                      atributoId=atributoPontuacaoDesafio.id,
+                                      desafioId=desafioId,
+                                      valorAtributo=str(data['pontuacao']))
+
+    # Salva os dados na base
+    db.session.add(novoDesafio)
+    db.session.add(desafioAtributo)
+    db.session.commit()
+
+    # Registra a atividade do usuário
+    registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                acao=Acao.AlterarDesafio.value, desafioId=desafioId, observacao=None)
+
+    return jsonify({
+        'sucesso': True,
+        'mensagem': 'Desafio alterado com sucesso!'
+    })
 
 
 @app.route('/elearning/desafio/<idDesafio>', methods=['DELETE'])
 @token_required
 def excluir_desafio(current_user, idDesafio):
-    pass
+
+    # Localiza o desafio pelo ID
+    desafio = Desafio.query.filter_by(id=idDesafio).first()
+
+    if desafio is not None:
+        # Localiza os atributos do desafio
+        desafioAtributos = DesafioAtributo.query.filter_by(desafioId=desafio.id).all()
+
+        # Localiza o desafio e efetua a exclusão lógica
+        desafioAExcluir = Desafio.query.filter_by(id=desafio.id).first()
+        desafioAExcluir.statusDesafio = StatusDesafio.Excluido.value
+        db.session.merge(desafioAExcluir)
+
+        # Commita as alterações
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.ExcluirDesafio.value, desafioId=desafio.id, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio excluído com sucesso!'
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })

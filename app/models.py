@@ -30,6 +30,7 @@ class Acao(enum.Enum):
     CorrigirDesafio = 4
     ConcluirDesafio = 5
     RejeitarDesafio = 6
+    CadastrarDesafio = 7
 
 
 class Atividade(db.Model):

@@ -403,3 +403,17 @@ select * from pessoa_desafio pd ;
 select * from atividade a order by a.data_hora desc;
 
 alter table desafio add column nivel_dificuldade integer not null default 3;
+
+
+/*************************************************************/
+
+
+select * from desafio d ;
+select * from desafio_atributo da ;
+select * from atividade a order by a.data_hora desc;
+
+select * from pessoa p where p.id = 'dce14522-4789-4aa4-acce-f0028fa564fc';
+
+
+select * from professor_disciplina pd ;
+select * from professor_turma pt ;

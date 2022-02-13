@@ -65,7 +65,7 @@ def desafio_professor_listar(current_user):
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafios encontrados!',
-            'desafios': sorted(resultado, key=lambda d: d['titulo'], reverse=False)
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafio'], reverse=False)
         })
     else:
         return jsonify({
@@ -153,7 +153,7 @@ def desafio_professor_salvar(current_user):
 
     # Seta a data de expiração do trabalho
     dataExpiracao = None
-    if data['dataExpiracao'] is not None and len(data['dataExpiracao']) > 0:
+    if data['dataExpiracao'] is not None and len(str(data['dataExpiracao'])) > 0:
         dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
 
     # Define o status do desafio

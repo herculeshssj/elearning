@@ -423,3 +423,7 @@ select * from professor_turma pt ;
 alter table atividade add column observacao varchar(5000) null;
 
 /*************************************************************/
+
+select * from professor_disciplina pd ;
+'dce14522-4789-4aa4-acce-f0028fa564fc'
+select * from desafio d ;

@@ -544,7 +544,7 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
             'mensagem': 'Nenhum desafio encontrado!'
         })
 
-
+"""
 # Recupera todos os desafios a corrigir do professor
 @app.route('/elearning/desafios/professor', methods=['GET'])
 @token_required
@@ -576,6 +576,7 @@ def buscar_todos_desafios_a_corrigir(current_user):
         'mensagem': 'Nenhum desafio encontrado!'
     })
 
+"""
 
 # Alteração do status da tarefa pelo professor - desafio concluído e pontuação ganha
 @app.route('/elearning/desafio/<idDesafio>/professor', methods=['PUT'])
@@ -597,9 +598,9 @@ def concluir_desafio_professor(current_user, idDesafio):
         alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Concluido.value
         db.session.merge(alterarDesafio)
 
-        """"
-        Contabiliza a pontuação do aluno
-        """
+        
+        # Contabiliza a pontuação do aluno
+        
         atributoPontuacaoAluno = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
         atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
         pessoaAtributo = PessoaAtributo.query.filter_by(atributoId=atributoPontuacaoAluno.id, pessoaId=pessoaDesafio.pessoaId).first()
@@ -625,8 +626,10 @@ def concluir_desafio_professor(current_user, idDesafio):
         'sucesso': False,
         'mensagem': 'Desafio não encontrado!'
     })
+"""
 
 
+"""
 # Alteração do status da tarefa pelo professor - desafio rejeitado pelo professor
 @app.route('/elearning/desafio/<idDesafio>/professor', methods=['DELETE'])
 @token_required
@@ -662,160 +665,3 @@ def rejeitar_desafio_professor(current_user, idDesafio):
         'mensagem': 'Desafio não encontrado!'
     })
 
-
-
-@app.route('/elearning/desafio', methods=['POST'])
-@token_required
-def cadastrar_desafio(current_user):
-    # Salva o conteúdo do request
-    data = request.get_json()
-
-    # Valida o preenchimento dos campos obrigatórios
-    if data['titulo'] is None:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe o título do desafio!'
-        })
-
-    if data['descricao'] is None:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe detalhes sobre o desafio!'
-        })
-
-    # Define o status do desafio
-    statusDesafio = StatusDesafio.Cadastrado.value
-
-    if data['liberarDesafio']:
-        statusDesafio = StatusDesafio.Publicado.value
-
-    # Recupera o ID da turma e o ID da disciplina
-    professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
-    professorTurma = ProfessorTurma.query.filter_by(professorId=current_user.id).first()
-
-    # Seta os valores do novo desafio
-    desafioId = str(uuid.uuid4())
-    novoDesafio = Desafio(id=desafioId,
-                          titulo=data['titulo'],
-                          descricao=data['descricao'],
-                          professorId=current_user.id,
-                          turmaId=professorTurma.turmaId,
-                          disciplinaId=professorDisciplina.disciplinaId,
-                          statusDesafio=statusDesafio,
-                          nivelDificuldade=int(data['nivelDificuldade']))
-
-    # Define a pontuação
-    atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
-    desafioAtributo = DesafioAtributo(id=str(uuid.uuid4()),
-                                      atributoId=atributoPontuacaoDesafio.id,
-                                      desafioId=desafioId,
-                                      valorAtributo=str(data['pontuacao']))
-
-    # Salva os dados na base
-    db.session.add(novoDesafio)
-    db.session.add(desafioAtributo)
-    db.session.commit()
-
-    # Registra a atividade do usuário
-    registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                acao=Acao.CadastrarDesafio.value, desafioId=desafioId, observacao=None)
-
-    return jsonify({
-        'sucesso': True,
-        'mensagem': 'Desafio cadastrado com sucesso!'
-    })
-
-
-@app.route('/elearning/desafio/<idDesafio>', methods=['PUT'])
-@token_required
-def alterar_desafio(current_user, idDesafio):
-    # Salva o conteúdo do request
-    data = request.get_json()
-
-    # Valida o preenchimento dos campos obrigatórios
-    if data['titulo'] is None:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe o título do desafio!'
-        })
-
-    if data['descricao'] is None:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe detalhes sobre o desafio!'
-        })
-
-    # Define o status do desafio
-    if data['liberarDesafio']:
-        statusDesafio = StatusDesafio.Publicado.value
-
-    # Busca o desafio que será alterado
-    desafio = Desafio.query.filter_by(id=idDesafio).first()
-
-    # Seta os novos valores no desafio
-    if desafio is not None:
-
-        desafio.titulo = data['titulo']
-        desafio.descricao = data['descricao']
-        desafio.statusDesafio = statusDesafio
-        desafio.nivelDificuldade = int(data['nivelDificuldade'])
-
-        # Busca a pontuação do desafio para poder alterar
-        atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
-        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id, desafioId=desafio.id).first()
-
-        desafioAtributo.valorAtributo = str(data['pontuacao'])
-
-        # Salva as alterações
-        db.session.merge(desafio)
-        db.session.merge(desafioAtributo)
-        db.session.commit()
-
-        # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                    acao=Acao.AlterarDesafio.value, desafioId=desafio.id, observacao=None)
-
-        return jsonify({
-            'sucesso': True,
-            'mensagem': 'Desafio alterado com sucesso!'
-        })
-
-    else:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Desafio não encontrado!'
-        })
-
-
-@app.route('/elearning/desafio/<idDesafio>', methods=['DELETE'])
-@token_required
-def excluir_desafio(current_user, idDesafio):
-
-    # Localiza o desafio pelo ID
-    desafio = Desafio.query.filter_by(id=idDesafio).first()
-
-    if desafio is not None:
-        # Localiza os atributos do desafio
-        desafioAtributos = DesafioAtributo.query.filter_by(desafioId=desafio.id).all()
-
-        # Localiza o desafio e efetua a exclusão lógica
-        desafioAExcluir = Desafio.query.filter_by(id=desafio.id).first()
-        desafioAExcluir.statusDesafio = StatusDesafio.Excluido.value
-        db.session.merge(desafioAExcluir)
-
-        # Commita as alterações
-        db.session.commit()
-
-        # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                    acao=Acao.ExcluirDesafio.value, desafioId=desafio.id, observacao=None)
-
-        return jsonify({
-            'sucesso': True,
-            'mensagem': 'Desafio excluído com sucesso!'
-        })
-
-    return jsonify({
-        'sucesso': False,
-        'mensagem': 'Desafio não encontrado!'
-    })

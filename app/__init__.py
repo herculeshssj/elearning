@@ -13,10 +13,12 @@ db = SQLAlchemy(app)
 # Import a module / component using its blueprint handler variable (mod_auth)
 from app.disciplina.controllers import mod_disciplina
 from app.escola.controllers import mod_escola
+from app.desafio_professor.controllers import mod_desafio_professor
 
 # Register blueprint(s)
 app.register_blueprint(mod_disciplina)
 app.register_blueprint(mod_escola)
+app.register_blueprint(mod_desafio_professor)
 
 # Monitoring via Prometheus
 

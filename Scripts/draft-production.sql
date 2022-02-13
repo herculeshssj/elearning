@@ -38,3 +38,8 @@ select * from professor_turma pt ;
 
 
 alter table atividade add column observacao varchar(5000) null;
+
+select * from desafio d 
+inner join desafio_atributo da on d.id = da.id_desafio 
+;
+select * from atividade a order by a.data_hora desc;

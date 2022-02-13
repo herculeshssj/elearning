@@ -133,17 +133,22 @@ def desafio_professor_salvar(current_user):
     data = request.get_json()
 
     # Valida o preenchimento dos campos obrigatórios
-    if data['titulo'] is None:
+    if data['titulo'] is None or len(data['titulo']) == 0:
         return jsonify({
             'sucesso': False,
             'mensagem': 'Informe o título do desafio!'
         })
 
-    if data['descricao'] is None:
+    if data['descricao'] is None or len(data['descricao']) == 0:
         return jsonify({
             'sucesso': False,
             'mensagem': 'Informe detalhes sobre o desafio!'
         })
+
+    # Seta a URL do trabalho
+    urlTrabalho = None
+    if data['url'] is not None and len(data['url']) > 0:
+        urlTrabalho = data['url']
 
     # Define o status do desafio
     statusDesafio = StatusDesafio.Cadastrado.value
@@ -164,6 +169,7 @@ def desafio_professor_salvar(current_user):
                           turmaId=professorTurma.turmaId,
                           disciplinaId=professorDisciplina.disciplinaId,
                           statusDesafio=statusDesafio,
+                          url=urlTrabalho,
                           nivelDificuldade=int(data['nivelDificuldade']))
 
     # Define a pontuação
@@ -184,7 +190,7 @@ def desafio_professor_salvar(current_user):
 
     return jsonify({
         'sucesso': True,
-        'mensagem': 'Desafio cadastrado com sucesso!'
+        'mensagem': 'Desafio cadastrado com sucesso! Len: ' + str(len(data['titulo']))
     })
 
 
@@ -211,6 +217,11 @@ def desafio_professor_alterar(current_user, idDesafio):
     if data['liberarDesafio']:
         statusDesafio = StatusDesafio.Publicado.value
 
+    # Seta a URL do trabalho
+    urlTrabalho = None
+    if data['url'] is not None:
+        urlTrabalho = data['url']
+
     # Busca o desafio que será alterado
     desafio = Desafio.query.filter_by(id=idDesafio).first()
 
@@ -221,6 +232,7 @@ def desafio_professor_alterar(current_user, idDesafio):
         desafio.descricao = data['descricao']
         desafio.statusDesafio = statusDesafio
         desafio.nivelDificuldade = int(data['nivelDificuldade'])
+        desafio.url = urlTrabalho
 
         # Busca a pontuação do desafio para poder alterar
         atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()

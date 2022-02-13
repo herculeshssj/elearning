@@ -5,6 +5,7 @@ from app.models import Desafio, DesafioAtributo, StatusDesafio, Acao, Atributo, 
 from app.models import Pessoa, Turma, StatusDesafioAluno
 from app.disciplina.models import Disciplina
 import uuid
+from datetime import datetime
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
 mod_desafio_professor = Blueprint('desafio_professor', __name__, url_prefix='/elearning')
@@ -150,6 +151,11 @@ def desafio_professor_salvar(current_user):
     if data['url'] is not None and len(data['url']) > 0:
         urlTrabalho = data['url']
 
+    # Seta a data de expiração do trabalho
+    dataExpiracao = None
+    if data['dataExpiracao'] is not None and len(data['dataExpiracao']) > 0:
+        dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
+
     # Define o status do desafio
     statusDesafio = StatusDesafio.Cadastrado.value
 
@@ -170,6 +176,7 @@ def desafio_professor_salvar(current_user):
                           disciplinaId=professorDisciplina.disciplinaId,
                           statusDesafio=statusDesafio,
                           url=urlTrabalho,
+                          dataExpiracao=dataExpiracao,
                           nivelDificuldade=int(data['nivelDificuldade']))
 
     # Define a pontuação
@@ -190,7 +197,7 @@ def desafio_professor_salvar(current_user):
 
     return jsonify({
         'sucesso': True,
-        'mensagem': 'Desafio cadastrado com sucesso! Len: ' + str(len(data['titulo']))
+        'mensagem': 'Desafio cadastrado com sucesso!'
     })
 
 
@@ -201,13 +208,13 @@ def desafio_professor_alterar(current_user, idDesafio):
     data = request.get_json()
 
     # Valida o preenchimento dos campos obrigatórios
-    if data['titulo'] is None:
+    if data['titulo'] is None or len(data['titulo']) == 0:
         return jsonify({
             'sucesso': False,
             'mensagem': 'Informe o título do desafio!'
         })
 
-    if data['descricao'] is None:
+    if data['descricao'] is None or len(data['descricao']) == 0:
         return jsonify({
             'sucesso': False,
             'mensagem': 'Informe detalhes sobre o desafio!'
@@ -219,8 +226,13 @@ def desafio_professor_alterar(current_user, idDesafio):
 
     # Seta a URL do trabalho
     urlTrabalho = None
-    if data['url'] is not None:
+    if data['url'] is not None and len(data['url']) > 0:
         urlTrabalho = data['url']
+
+    # Seta a data de expiração do trabalho
+    dataExpiracao = None
+    if data['dataExpiracao'] is not None and len(data['dataExpiracao']) > 0:
+        dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
 
     # Busca o desafio que será alterado
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -233,6 +245,7 @@ def desafio_professor_alterar(current_user, idDesafio):
         desafio.statusDesafio = statusDesafio
         desafio.nivelDificuldade = int(data['nivelDificuldade'])
         desafio.url = urlTrabalho
+        desafio.dataExpiracao = dataExpiracao
 
         # Busca a pontuação do desafio para poder alterar
         atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()

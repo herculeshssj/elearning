@@ -153,9 +153,11 @@ def desafio_professor_salvar(current_user):
         urlTrabalho = data['url']
 
     # Seta a data de expiração do trabalho
-    dataExpiracao = None
-    if data['dataExpiracao'] is not None and len(str(data['dataExpiracao'])) > 0:
+    dataExpiracao = data.get('dataExpiracao', None)
+    if dataExpiracao is not None and len(str(dataExpiracao)) > 0:
         dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
+    else:
+        dataExpiracao = None
 
     # Define o status do desafio
     statusDesafio = StatusDesafio.Cadastrado.value
@@ -208,19 +210,6 @@ def desafio_professor_alterar(current_user, idDesafio):
     # Salva o conteúdo do request
     data = request.get_json()
 
-    # Valida o preenchimento dos campos obrigatórios
-    if data['titulo'] is None or len(data['titulo']) == 0:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe o título do desafio!'
-        })
-
-    if data['descricao'] is None or len(data['descricao']) == 0:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Informe detalhes sobre o desafio!'
-        })
-
     # Define o status do desafio
     statusDesafio = StatusDesafio.Cadastrado.value
 
@@ -230,15 +219,31 @@ def desafio_professor_alterar(current_user, idDesafio):
     elif data['encerrarDesafio']:
         statusDesafio = StatusDesafio.Concluido.value
 
-    # Seta a URL do trabalho
-    urlTrabalho = None
-    if data['url'] is not None and len(data['url']) > 0:
-        urlTrabalho = data['url']
+    if not statusDesafio == StatusDesafio.Concluido.value:
+        # Valida o preenchimento dos campos obrigatórios
+        if data['titulo'] is None or len(data['titulo']) == 0:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Informe o título do desafio!'
+            })
 
-    # Seta a data de expiração do trabalho
-    dataExpiracao = None
-    if data['dataExpiracao'] is not None and len(str(data['dataExpiracao'])) > 0:
-        dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
+        if data['descricao'] is None or len(data['descricao']) == 0:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Informe detalhes sobre o desafio!'
+            })
+
+        # Seta a URL do trabalho
+        urlTrabalho = None
+        if data['url'] is not None and len(data['url']) > 0:
+            urlTrabalho = data['url']
+
+        # Seta a data de expiração do trabalho
+        dataExpiracao = data.get('dataExpiracao', None)
+        if dataExpiracao is not None and len(str(dataExpiracao)) > 0:
+            dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
+        else:
+            dataExpiracao = None
 
     # Busca o desafio que será alterado
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -246,25 +251,31 @@ def desafio_professor_alterar(current_user, idDesafio):
     # Seta os novos valores no desafio
     if desafio is not None:
 
-        desafio.titulo = data['titulo']
-        desafio.descricao = data['descricao']
         desafio.statusDesafio = statusDesafio
-        desafio.nivelDificuldade = int(data['nivelDificuldade'])
-        desafio.url = urlTrabalho
 
-        if dataExpiracao is not None:
-            desafio.dataExpiracao = dataExpiracao
+        if not desafio.statusDesafio == StatusDesafio.Concluido.value:
+            desafio.titulo = data['titulo']
+            desafio.descricao = data['descricao']
 
-        # Busca a pontuação do desafio para poder alterar
-        atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
-        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id,
-                                                          desafioId=desafio.id).first()
+            desafio.nivelDificuldade = int(data['nivelDificuldade'])
+            desafio.url = urlTrabalho
 
-        desafioAtributo.valorAtributo = str(data['pontuacao'])
+            if dataExpiracao is not None:
+                desafio.dataExpiracao = dataExpiracao
 
-        # Salva as alterações
+            # Busca a pontuação do desafio para poder alterar
+            atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id,
+                                                              desafioId=desafio.id).first()
+
+            desafioAtributo.valorAtributo = str(data['pontuacao'])
+
+            # Salva as alterações na pontuação
+            db.session.merge(desafioAtributo)
+
+        # Salva as alterações no desafio
         db.session.merge(desafio)
-        db.session.merge(desafioAtributo)
+        # Commita as alterações
         db.session.commit()
 
         # Registra a atividade do usuário

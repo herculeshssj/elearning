@@ -626,8 +626,6 @@ def concluir_desafio_professor(current_user, idDesafio):
         'sucesso': False,
         'mensagem': 'Desafio não encontrado!'
     })
-"""
-
 
 """
 # Alteração do status da tarefa pelo professor - desafio rejeitado pelo professor
@@ -664,4 +662,5 @@ def rejeitar_desafio_professor(current_user, idDesafio):
         'sucesso': False,
         'mensagem': 'Desafio não encontrado!'
     })
-
+    
+"""

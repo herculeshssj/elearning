@@ -231,7 +231,7 @@ def desafio_professor_alterar(current_user, idDesafio):
 
     # Seta a data de expiração do trabalho
     dataExpiracao = None
-    if data['dataExpiracao'] is not None and len(data['dataExpiracao']) > 0:
+    if data['dataExpiracao'] is not None and len(str(data['dataExpiracao'])) > 0:
         dataExpiracao = datetime.strptime(data['dataExpiracao'], "%Y-%m-%dT%H:%M:%SZ")
 
     # Busca o desafio que será alterado
@@ -245,7 +245,9 @@ def desafio_professor_alterar(current_user, idDesafio):
         desafio.statusDesafio = statusDesafio
         desafio.nivelDificuldade = int(data['nivelDificuldade'])
         desafio.url = urlTrabalho
-        desafio.dataExpiracao = dataExpiracao
+
+        if dataExpiracao is not None:
+            desafio.dataExpiracao = dataExpiracao
 
         # Busca a pontuação do desafio para poder alterar
         atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()

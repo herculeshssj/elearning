@@ -576,7 +576,7 @@ def buscar_todos_desafios_a_corrigir(current_user):
         'mensagem': 'Nenhum desafio encontrado!'
     })
 
-"""
+
 
 # Alteração do status da tarefa pelo professor - desafio concluído e pontuação ganha
 @app.route('/elearning/desafio/<idDesafio>/professor', methods=['PUT'])

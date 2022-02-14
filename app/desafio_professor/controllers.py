@@ -285,6 +285,13 @@ def desafio_professor_excluir(current_user, idDesafio):
     desafio = Desafio.query.filter_by(id=idDesafio).first()
 
     if desafio is not None:
+        # Verifica se o desafio encontra-se cadastrado para ser possível a exclusão do mesmo
+        if desafio.statusDesafio != 0:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Não é possível excluir desafios publicados!'
+            })
+
         # Localiza os atributos do desafio
         desafioAtributos = DesafioAtributo.query.filter_by(desafioId=desafio.id).all()
 

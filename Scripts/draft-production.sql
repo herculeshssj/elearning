@@ -29,6 +29,7 @@ alter table desafio add column nivel_dificuldade integer not null default 3;
 select * from desafio d ;
 select * from desafio_atributo da ;
 select * from atividade a order by a.data_hora desc;
+select count(*) from atividade a ;
 
 select * from pessoa p where p.id = 'dce14522-4789-4aa4-acce-f0028fa564fc';
 
@@ -43,3 +44,5 @@ select * from desafio d
 inner join desafio_atributo da on d.id = da.id_desafio 
 ;
 select * from atividade a order by a.data_hora desc;
+
+select * from desafio d where d.id = 'ce58ef99-189d-43e5-9d9b-5df37fd70d8c';

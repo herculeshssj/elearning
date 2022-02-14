@@ -627,7 +627,6 @@ def concluir_desafio_professor(current_user, idDesafio):
         'mensagem': 'Desafio não encontrado!'
     })
 
-"""
 # Alteração do status da tarefa pelo professor - desafio rejeitado pelo professor
 @app.route('/elearning/desafio/<idDesafio>/professor', methods=['DELETE'])
 @token_required

@@ -222,8 +222,13 @@ def desafio_professor_alterar(current_user, idDesafio):
         })
 
     # Define o status do desafio
+    statusDesafio = StatusDesafio.Cadastrado.value
+
+    # Define o status do desafio
     if data['liberarDesafio']:
         statusDesafio = StatusDesafio.Publicado.value
+    elif data['encerrarDesafio']:
+        statusDesafio = StatusDesafio.Concluido.value
 
     # Seta a URL do trabalho
     urlTrabalho = None
@@ -263,8 +268,16 @@ def desafio_professor_alterar(current_user, idDesafio):
         db.session.commit()
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+        if desafio.statusDesafio == StatusDesafio.Cadastrado.value:
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
                                     acao=Acao.AlterarDesafio.value, desafioId=desafio.id, observacao=None)
+        elif desafio.statusDesafio == StatusDesafio.Publicado.value:
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.PublicarDesafio.value, desafioId=desafio.id, observacao=None)
+        elif desafio.statusDesafio == StatusDesafio.Concluido.value:
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.ConcluirDesafio.value, desafioId=desafio.id, observacao=None)
+
 
         return jsonify({
             'sucesso': True,

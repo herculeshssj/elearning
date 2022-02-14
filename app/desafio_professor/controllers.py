@@ -24,8 +24,9 @@ Recursos
 @mod_desafio_professor.route('/desafio/professor', methods=['GET'])
 @token_required
 def desafio_professor_listar(current_user):
-    # Traz todos os desafios do professor de todas as suas turmas
-    desafios = Desafio.query.filter_by(professorId=current_user.id).all()
+    # Traz todos os desafios do professor de todas as suas turmas, removendo os desafios excluídos
+    desafios = db.session.query(Desafio).filter(Desafio.professorId == current_user.id,
+                                                Desafio.statusDesafio.notin_([StatusDesafio.Excluido.value])).all()
 
     resultado = []
     if desafios is not None:

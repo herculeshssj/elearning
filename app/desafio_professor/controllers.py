@@ -118,7 +118,7 @@ def desafio_professor_visualizar(current_user, idDesafio):
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafio encontrado!',
-            'usuario': data
+            'desafio': data
         })
 
     return jsonify({

@@ -14,11 +14,13 @@ db = SQLAlchemy(app)
 from app.disciplina.controllers import mod_disciplina
 from app.escola.controllers import mod_escola
 from app.desafio_professor.controllers import mod_desafio_professor
+from app.desafio_corrigir.controllers import mod_desafio_corrigir
 
 # Register blueprint(s)
 app.register_blueprint(mod_disciplina)
 app.register_blueprint(mod_escola)
 app.register_blueprint(mod_desafio_professor)
+app.register_blueprint(mod_desafio_corrigir)
 
 # Monitoring via Prometheus
 

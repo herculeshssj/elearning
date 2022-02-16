@@ -114,6 +114,8 @@ class PessoaDesafio(db.Model):
 class Conquista(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     atributoId = db.Column('id_atributo', db.String(36), db.ForeignKey('atributo.id'), nullable=False)
+    descricao = db.Column(db.String(100), nullable=False)
+    recorrente = db.Column(db.Boolean)
     valor = db.Column(db.String(20), nullable=False)
     ativo = db.Column(db.Boolean)
 

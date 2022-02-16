@@ -429,3 +429,63 @@ select * from professor_disciplina pd ;
 select * from desafio d ;
 
 select count(*) from atividade a ;
+
+/*************************************************************/
+
+
+
+alter table conquista add column descricao varchar(100) null;
+alter table conquista add column recorrente boolean default false;
+
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_PORTUGUES_NIVEL_1');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_PORTUGUES_NIVEL_2');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_PORTUGUES_NIVEL_3');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_PORTUGUES_NIVEL_4');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_PORTUGUES_NIVEL_5');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_MATEMATICA_NIVEL_1');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_MATEMATICA_NIVEL_2');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_MATEMATICA_NIVEL_3');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ESPECIALISTA_MATEMATICA_NIVEL_4');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'FOLGA_SEXTA');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'ABONO_FALTA');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'PONTO_MEDIA');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISPENSA_AVALIACAO');
+
+select * from atributo a where a.id not in ('5523aac1-7265-4760-ecd2-c1a5754a69a8','9b4cf85f-4bba-7590-5481-b973ef1e6e5b');
+select c.* from conquista c inner join atributo a on a.id = c.id_atributo 
+where a.id not in ('5523aac1-7265-4760-ecd2-c1a5754a69a8','9b4cf85f-4bba-7590-5481-b973ef1e6e5b');
+
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '470add97-5810-e9fb-7c84-c34884c2766e', '5000', true, 'Especialista em Língua Portuguesa - Nível I', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'cf4a6843-3b96-c7da-c637-d89e5c320bef', '15000', true, 'Especialista em Língua Portuguesa - Nível II', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '334a20e7-2510-a67d-4777-cf949dfd9991', '25000', true, 'Especialista em Língua Portuguesa - Nível III', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '75e5012f-a274-74ac-a37a-f2f806fae9e7', '50000', true, 'Especialista em Língua Portuguesa - Nível IV', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'cf4bea86-20f5-8570-5c22-b4ccd6f09944', '100000', true, 'Especialista em Língua Portuguesa - Nível V', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '1036964c-6527-f529-9734-682340f4c8e3', '10000', true, 'Especialista em Exatas - Nível I', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '03a5e1b3-8729-a798-21f4-e80b1c4ea109', '25000', true, 'Especialista em Exatas - Nível II', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'dcf78d66-dea8-e370-a5cc-923694268813', '50000', true, 'Especialista em Exatas - Nível III', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'cb084997-720b-b682-3f50-265fd40684ca', '100000', true, 'Especialista em Exatas - Nível IV', false);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'a06ef0d1-c795-2b90-1a2d-9dd4a8280168', '10000', true, 'Folga na sexta', true);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'b889bddb-3708-32f4-6773-03cfde614811', '25000', true, 'Abono de falta', true);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), 'bdd61476-f019-3a0d-438a-12887755a822', '50000', true, 'Ponto para média', true);
+INSERT INTO public.conquista (id, id_atributo, valor, ativo, descricao, recorrente) VALUES(generate_uuid(), '7056f808-c60a-458a-bdf9-5d172265a967', '100000', true, 'Dispensa de avaliação', true);
+
+/*
+Conquistas de exemplos:
+Especialista em Língua Portuguesa - Nível I - 5000
+Especialista em Língua Portuguesa - Nível II - 15000
+Especialista em Língua Portuguesa - Nível III - 25000
+Especialista em Língua Portuguesa - Nível IV - 50000
+Especialista em Língua Portuguesa - Nível V - 100000
+Especialista em Exatas - Nível I - 10000
+Especialista em Exatas - Nível II - 25000
+Especialista em Exatas - Nível III - 50000
+Especialista em Exatas - Nível IV - 100000
+Folga na sexta - 10000
+Abono de falta - 25000
+Ponto para média - 50000
+Dispensa de avaliação - 100000
+*/
+
+
+/*************************************************************/
+

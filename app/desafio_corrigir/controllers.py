@@ -37,7 +37,7 @@ def listar_desafios_a_corrigir(current_user):
             aluno = Pessoa.query.filter_by(id=pessoaDesafio.pessoaId).first()
 
             dados = {}
-            dados['idDesafio'] = desafio.id
+            dados['idDesafio'] = pessoaDesafio.id
             dados['tituloDesafio'] = desafio.titulo
             dados['nomeAluno'] = aluno.nome
 
@@ -60,7 +60,7 @@ def listar_desafios_a_corrigir(current_user):
 def visualizar_desafio_a_corrigir(current_user, idDesafio):
     # Traz o desafio a corrigir selecionado pelo professor
     result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
-        Desafio.id == idDesafio, 
+        PessoaDesafio.id == idDesafio, 
         PessoaDesafio.statusDesafioAluno==StatusDesafioAluno.Corrigir.value, 
         Desafio.professorId==current_user.id).first()
     
@@ -75,7 +75,7 @@ def visualizar_desafio_a_corrigir(current_user, idDesafio):
         desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
 
         dados = {}
-        dados['idDesafio'] = desafio.id
+        dados['idDesafio'] = pessoaDesafio.id
         dados['tituloDesafio'] = desafio.titulo
         dados['descricaoDesafio'] = desafio.descricao
         dados['urlTrabalho'] = desafio.url

@@ -58,7 +58,43 @@ def listar_desafios_a_corrigir(current_user):
 @mod_desafio_corrigir.route('/desafio/<idDesafio>/corrigir', methods=['GET'])
 @token_required
 def visualizar_desafio_a_corrigir(current_user, idDesafio):
-    pass
+    # Traz o desafio a corrigir selecionado pelo professor
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
+        Desafio.id == idDesafio, 
+        PessoaDesafio.statusDesafioAluno==StatusDesafioAluno.Corrigir.value, 
+        Desafio.professorId==current_user.id).first()
+    
+    if result is not None:
+        pessoaDesafio, desafio = result
+
+        # Traz os dados do aluno
+        aluno = Pessoa.query.filter_by(id=pessoaDesafio.pessoaId).first()
+
+        # Recupera a pontuação do desafio
+        atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+        dados = {}
+        dados['idDesafio'] = desafio.id
+        dados['tituloDesafio'] = desafio.titulo
+        dados['descricaoDesafio'] = desafio.descricao
+        dados['urlTrabalho'] = desafio.url
+        dados['urlResolucao'] = pessoaDesafio.url
+        dados['dataExpiracao'] = desafio.dataExpiracao
+        dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+        dados['nivelDificuldade'] = desafio.nivelDificuldade
+        dados['nomeAluno'] = aluno.nome
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio encontrado!',
+            'desafio': dados
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Nenhum desafio encontrado!'
+    })
 
 
 @mod_desafio_corrigir.route('/desafio/<idDesafio>/corrigir', methods=['PUT'])

@@ -1,12 +1,9 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, StatusDesafio, Acao, Atributo, ProfessorDisciplina, ProfessorTurma
-from app.models import Pessoa, Turma, StatusDesafioAluno
-from app.models import PessoaDesafio
-from app.disciplina.models import Disciplina
-import uuid
-from datetime import datetime
+from app.models import Desafio, DesafioAtributo, Acao, Atributo
+from app.models import Pessoa, StatusDesafioAluno
+from app.models import PessoaDesafio, PessoaAtributo
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
 mod_desafio_corrigir = Blueprint('desafio_corrigir', __name__, url_prefix='/elearning')
@@ -100,10 +97,82 @@ def visualizar_desafio_a_corrigir(current_user, idDesafio):
 @mod_desafio_corrigir.route('/desafio/<idDesafio>/corrigir', methods=['PUT'])
 @token_required
 def concluir_desafio_a_corrigir(current_user, idDesafio):
-    pass
+    # Busca o desafio a ser atualizado para validar os requisitos
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
+                                                             PessoaDesafio.id == idDesafio,
+                                                             PessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Corrigir.value,
+                                                             Desafio.professorId == current_user.id).first()
+
+    if result is not None:
+        pessoaDesafio, desafio = result
+
+        # Busca o desafio para alterar
+        alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
+
+        # Altera o desafio e salva as mudanças na base
+        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Concluido.value
+        db.session.merge(alterarDesafio)
+
+        
+        # Contabiliza a pontuação do aluno
+        
+        atributoPontuacaoAluno = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+        atributoPontuacaoDesafio = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+        pessoaAtributo = PessoaAtributo.query.filter_by(atributoId=atributoPontuacaoAluno.id, pessoaId=pessoaDesafio.pessoaId).first()
+        desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributoPontuacaoDesafio.id, desafioId=desafio.id).first()
+
+        pontuacaoAluno = int(pessoaAtributo.valorAtributo)
+        pontuacaoAluno = pontuacaoAluno + int(desafioAtributo.valorAtributo)
+
+        pessoaAtributo.valorAtributo = str(pontuacaoAluno)
+        db.session.merge(pessoaAtributo)
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio concluído com sucesso! Pontuação concedida ao aluno.'
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })
 
 
 @mod_desafio_corrigir.route('/desafio/<idDesafio>/corrigir', methods=['DELETE'])
 @token_required
 def rejeitar_desafio_a_corrigir(current_user, idDesafio):
-    pass
+    # Busca o desafio a ser atualizado para validar os requisitos
+    result = db.session.query(PessoaDesafio, Desafio).filter(Desafio.id == PessoaDesafio.desafioId,
+                                                             PessoaDesafio.id == idDesafio,
+                                                             PessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Corrigir.value,
+                                                             Desafio.professorId == current_user.id).first()
+
+    if result is not None:
+        pessoaDesafio, desafio = result
+
+        # Busca o desafio para alterar
+        alterarDesafio = PessoaDesafio.query.filter_by(id=pessoaDesafio.id).first()
+
+        # Altera o desafio e salva as mudanças na base
+        alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
+        db.session.merge(alterarDesafio)
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafio rejeitado! Nenhum ponto foi dado ao aluno.'
+        })
+
+    return jsonify({
+        'sucesso': False,
+        'mensagem': 'Desafio não encontrado!'
+    })

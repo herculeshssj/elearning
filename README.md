@@ -35,7 +35,7 @@ python -m pip install --upgrade pip
 Para executar o projeto, execute o seguinte comando:
 
 ```
-python app.py
+python run.py
 ```
 
 ### Implantando o projeto no servidor

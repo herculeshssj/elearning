@@ -15,7 +15,9 @@ import jwt
 # Decorator para validar o token do usuário
 from app.util.util_func import e_vazio
 
-
+"""
+Validação de token de sessão do usuário
+"""
 def token_required(f):
     @wraps(f)
     def decorator(*args, **kwargs):

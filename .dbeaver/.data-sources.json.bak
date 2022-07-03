@@ -81,6 +81,32 @@
 					"postgresql.dd.plain.string": "false",
 					"postgresql.dd.tag.string": "false"
 				},
+				"auth-model": "native"
+			}
+		},
+		"postgres-jdbc-17eb4bdb9f8-2154fc8208b15880": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "postgres - PostgreSQL - localhost",
+			"save-password": true,
+			"read-only": false,
+			"configuration": {
+				"host": "elearning-db",
+				"port": "5432",
+				"database": "postgres",
+				"url": "jdbc:postgresql://elearning-db:5432/postgres",
+				"home": "postgresql_client",
+				"type": "dev",
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false",
+					"@dbeaver-show-template-db@": "false",
+					"@dbeaver-show-unavailable-db@": "false",
+					"show-database-statistics": "true",
+					"@dbeaver-read-all-data-types-db@": "false",
+					"@dbeaver-use-prepared-statements-db@": "false",
+					"postgresql.dd.plain.string": "false",
+					"postgresql.dd.tag.string": "false"
+				},
 				"auth-model": "native",
 				"handlers": {}
 			}

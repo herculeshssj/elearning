@@ -7,39 +7,45 @@ da base de dados.
 """
 
 class Vinculo(enum.Enum):
-    Admin = 1
-    Professor = 2
-    Colaborador = 3
-    Aluno = 4
+    Admin = 'ADMIN'
+    Professor = 'PROFESSOR'
+    Colaborador = 'COLABORADOR'
+    Aluno = 'ALUNO'
 
 
 class StatusDesafio(enum.Enum):
-    Cadastrado = 0
-    Publicado = 1
-    Concluido = 2
-    Expirado = 3
-    Excluido = 4
+    Cadastrado = 'CADASTRADO'
+    Publicado = 'PUBLICADO'
+    Concluido = 'CONCLUIDO'
+    Expirado = 'EXPIRADO'
+    Excluido = 'EXCLUIDO'
 
 
 class StatusDesafioAluno(enum.Enum):
-    Aceito = 1
-    Corrigir = 2
-    Concluido = 3
-    Rejeitado = 4
+    Aceito = 'ACEITO'
+    Corrigir = 'CORRIGIR'
+    Concluido = 'CONCLUIDO'
+    Rejeitado = 'REJEITADO'
 
 
 class Acao(enum.Enum):
-    Login = 1
-    VisualizarDesafio = 2
-    AceitarDesafio = 3
-    CorrigirDesafio = 4
-    ConcluirDesafio = 5
-    RejeitarDesafio = 6
-    CadastrarDesafio = 7
-    AlterarDesafio = 8
-    ExcluirDesafio = 9
-    PublicarDesafio = 10
-    ExpirarDesafio = 11
+    Login = 'LOGIN'
+    Logout = 'LOGOUT'
+    VisualizarDesafio = 'VISUALIZAR_DESAFIO'
+    AceitarDesafio = 'ACEITAR_DESAFIO'
+    CorrigirDesafio = 'CORRIGIR_DESAFIO'
+    ConcluirDesafio = 'CONCLUIR_DESAFIO'
+    RejeitarDesafio = 'REJEITAR_DESAFIO'
+    CadastrarDesafio = 'CADASTRAR_DESAFIO'
+    AlterarDesafio = 'ALTERAR_DESAFIO'
+    ExcluirDesafio = 'EXCLUIR_DESAFIO'
+    PublicarDesafio = 'PUBLICAR_DESAFIO'
+    ExpirarDesafio = 'EXPIRAR_DESAFIO'
+
+
+class Escola(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    nome = db.Column(db.String(100), nullable=False)
 
 
 class Atividade(db.Model):
@@ -48,7 +54,7 @@ class Atividade(db.Model):
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     dataHora = db.Column('data_hora', db.DateTime, nullable=False)
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=True)
-    acao = db.Column(db.Integer, nullable=False)
+    acao = db.Column(db.String(20), nullable=False)
     observacao = db.Column('observacao', db.String(5000), nullable=True)
 
 
@@ -58,7 +64,7 @@ class Pessoa(db.Model):
     matricula = db.Column(db.String(50), nullable=True)
     escolaId = db.Column('id_escola', db.String(36), db.ForeignKey('escola.id'), nullable=False)
     senha = db.Column(db.String(96), nullable=False)
-    vinculo = db.Column(db.Integer, nullable=False)
+    vinculo = db.Column(db.String(12), nullable=False)
     ativo = db.Column(db.Boolean)
 
 
@@ -72,7 +78,7 @@ class Turma(db.Model):
 class Desafio(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     professorId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
-    statusDesafio = db.Column('status_desafio', db.Integer, nullable=False)
+    statusDesafio = db.Column('status_desafio', db.String(10), nullable=False)
     disciplinaId = db.Column('id_disciplina', db.String(36), db.ForeignKey('disciplina.id'), nullable=False)
     titulo = db.Column(db.String(100), nullable=False)
     descricao = db.Column(db.String(300), nullable=False)
@@ -111,7 +117,7 @@ class PessoaDesafio(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=False)
-    statusDesafioAluno = db.Column('status_desafio', db.Integer, nullable=False)
+    statusDesafioAluno = db.Column('status_desafio', db.String(10), nullable=False)
     url = db.Column(db.String(3000), nullable=True)
 
 

@@ -6,4 +6,4 @@ from app.models import Pessoa, StatusDesafioAluno
 from app.models import PessoaDesafio, PessoaAtributo
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
-mod_peso_medida = Blueprint('peso_medida', __name__, url_prefix='/pesos')
+mod_peso_medida = Blueprint('peso_medida', __name__, url_prefix='/elearning')

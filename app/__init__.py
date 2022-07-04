@@ -16,6 +16,8 @@ from app.escola.controllers import mod_escola
 from app.desafio_professor.controllers import mod_desafio_professor
 from app.desafio_corrigir.controllers import mod_desafio_corrigir
 from app.peso_medida.controllers import mod_peso_medida
+from app.usuario.controllers import mod_usuario
+from app.desafio.controllers import mod_desafio
 
 # Register blueprint(s)
 app.register_blueprint(mod_disciplina)
@@ -23,6 +25,8 @@ app.register_blueprint(mod_escola)
 app.register_blueprint(mod_desafio_professor)
 app.register_blueprint(mod_desafio_corrigir)
 app.register_blueprint(mod_peso_medida)
+app.register_blueprint(mod_usuario)
+app.register_blueprint(mod_desafio)
 
 # Monitoring via Prometheus
 

@@ -1,6 +1,6 @@
 from flask import jsonify, request, Blueprint
 from app import db
-from app.escola.models import Escola
+from app.models import Escola
 
 # Define the blueprint: 'escola', set its url prefix: app.url/auth
 mod_escola = Blueprint('escola', __name__, url_prefix='/elearning')

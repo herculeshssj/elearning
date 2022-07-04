@@ -1,16 +1,15 @@
 from flask import jsonify, request, Blueprint
 from app import db
-from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, Acao, Atributo
-from app.models import Pessoa, StatusDesafioAluno
-from app.models import PessoaDesafio, PessoaAtributo
+from app.controllers import *
+from app.models import *
+
 
 # Define the blueprint: 'usuario', set its url prefix: app.url/auth
 mod_usuario = Blueprint('usuario', __name__, url_prefix='/elearning')
 
 
 # Recupera as informações do usuário logado
-@app.route('/usuario', methods=['GET'])
+@mod_usuario.route('/usuario', methods=['GET'])
 @token_required
 def recupera_usuario(current_user):
     # Verifica se o usuário possui o atributo PONTUACAO_GERAL_ALUNO

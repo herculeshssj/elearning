@@ -93,6 +93,9 @@ def autenticar_usuario():
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "usuario"
+"""
 # Recupera as informações do usuário logado
 @app.route('/elearning/usuario', methods=['GET'])
 @token_required
@@ -145,6 +148,9 @@ def recupera_usuario(current_user):
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Recupera todos os desafios disponíveis para o aluno
 @app.route('/elearning/desafios', methods=['GET'])
 @token_required
@@ -210,6 +216,9 @@ def buscar_todos_desafios_disponiveis(current_user):
         })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Recupera todos os atributos do desafio selecionado
 @app.route('/elearning/desafio/<idDesafio>/atributos', methods=['GET'])
 @token_required
@@ -242,6 +251,9 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
         })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Recupera os detalhes do desafio
 @app.route('/elearning/desafio/<idDesafio>', methods=['GET'])
 @token_required
@@ -300,6 +312,9 @@ def buscar_desafio(current_user, idDesafio):
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Aceitação do desafio pelo aluno
 @app.route('/elearning/desafio/<idDesafio>/aluno', methods=['POST'])
 @token_required
@@ -338,6 +353,9 @@ def aceitar_desafio(current_user, idDesafio):
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Alteração do status da tarefa pelo aluno - desafio concluído
 @app.route('/elearning/desafio/<idDesafio>/aluno', methods=['PUT'])
 @token_required
@@ -379,6 +397,9 @@ def concluir_desafio(current_user, idDesafio):
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Alteração do status da tarefa pelo aluno - desafio rejeitado
 @app.route('/elearning/desafio/<idDesafio>/aluno', methods=['DELETE'])
 @token_required
@@ -420,6 +441,9 @@ def rejeitar_desafio(current_user, idDesafio):
     })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Recupera todos os desafios disponíveis para o aluno
 @app.route('/elearning/desafios/aluno', methods=['GET'])
 @token_required
@@ -479,6 +503,9 @@ def buscar_todos_desafios_aluno(current_user):
         })
 
 
+"""
+MOVER PARA O BLUEPRINT "desafios"
+"""
 # Recupera todos os desafios disponíveis para o aluno de acordo com o status informado
 @app.route('/elearning/desafios/aluno/<status>', methods=['GET'])
 @token_required

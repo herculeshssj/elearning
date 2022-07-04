@@ -1,6 +1,10 @@
 from app import db
 import enum
 
+"""
+Classes que representam as entidades e estão mapeadas com as tabelas
+da base de dados.
+"""
 
 class Vinculo(enum.Enum):
     Admin = 1

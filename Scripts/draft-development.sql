@@ -489,3 +489,24 @@ Dispensa de avaliação - 100000
 
 /*************************************************************/
 
+/* Disciplinas favoritas */
+
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA1');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA2');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA3');
+
+select * from atributo a ; -- da1624b3-31f3-ee5d-94ce-a531563cb0d8
+select * from pessoa_atributo pa ;
+select * from pessoa p ; -- 04b5c085-bca6-4fd5-afda-8a184af91acf
+select * from disciplina d ; -- fc60557c-0422-42d9-a770-7c870e760ad9
+
+insert into pessoa_atributo (id, id_atributo, id_pessoa, valor_atributo)
+values (generate_uuid(), 'da1624b3-31f3-ee5d-94ce-a531563cb0d8', '04b5c085-bca6-4fd5-afda-8a184af91acf', 'fc60557c-0422-42d9-a770-7c870e760ad9');
+insert into pessoa_atributo (id, id_atributo, id_pessoa, valor_atributo)
+values (generate_uuid(), 'e9148529-7064-a9b8-5a99-59a014b588f6', '04b5c085-bca6-4fd5-afda-8a184af91acf', '16062888-c923-425b-9aa2-6093474ea9e6');
+
+
+
+
+
+

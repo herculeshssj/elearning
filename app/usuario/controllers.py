@@ -34,6 +34,16 @@ def recupera_usuario(current_user):
         professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
         disciplina = Disciplina.query.filter_by(id=professorDisciplina.disciplinaId).first()
 
+    # Traz as disciplinas favoritas
+    disciplinas_favoritas = []
+    result = db.session.query(PessoaAtributo, Atributo).filter(PessoaAtributo.atributoId == Atributo.id,
+                                                                Atributo.nome.ilike("%DISCIPLINA_FAVORITA%")).all()
+    for singleresult in result:
+        pessoaAtributo, atributo = singleresult
+        # Adiciona as disciplinas favoritas no dicionário
+        disciplinas_favoritas.append(pessoaAtributo.valorAtributo)
+
+
     usuario = Pessoa.query.filter_by(id=current_user.id).first()
     if usuario is not None:
         data = {
@@ -46,7 +56,8 @@ def recupera_usuario(current_user):
             "turma": turma.nome if turma is not None else '',
             "vinculo": current_user.vinculo,
             "pontuacao": pontuacaoAluno,
-            "disciplina": disciplina.nome if disciplina is not None else ''
+            "disciplina": disciplina.nome if disciplina is not None else '',
+            "disciplinas_favoritas": disciplinas_favoritas
         }
         return jsonify({
             'sucesso': True,

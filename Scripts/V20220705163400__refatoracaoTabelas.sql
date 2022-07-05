@@ -19,10 +19,17 @@ truncate pessoa_desafio ;
 
 ALTER TABLE pessoa_desafio ALTER COLUMN status_desafio TYPE varchar(10) USING status_desafio::varchar;
 
+-- Inclusão de disciplinas favoritas
+INSERT INTO public.atributo
+(id, nome)
+VALUES('da1624b3-31f3-ee5d-94ce-a531563cb0d8', 'DISCIPLINA_FAVORITA1');
+INSERT INTO public.atributo
+(id, nome)
+VALUES('e9148529-7064-a9b8-5a99-59a014b588f6', 'DISCIPLINA_FAVORITA2');
+INSERT INTO public.atributo
+(id, nome)
+VALUES('d0f14bf5-d217-830c-3a82-97f9794296f3', 'DISCIPLINA_FAVORITA3');
+
+
 
 /* SQL definitivo */
-
-
-select * from pessoa p ;
-select * from desafio d ;
-select * from pessoa_desafio pd ;

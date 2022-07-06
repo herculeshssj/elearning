@@ -1,3 +1,4 @@
+import traceback
 from flask import jsonify, request, Blueprint
 from app import db
 from app.models import Escola
@@ -35,7 +36,8 @@ def buscar_todas_escolas():
                 'mensagem': 'Escolas não encontradas!'
             })
     except Exception as e:
+        traceback.print_exc()
         return jsonify({
-                'sucesso': False,
-                'mensagem': 'Erro: ' + e
-            })
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })

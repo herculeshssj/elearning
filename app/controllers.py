@@ -7,6 +7,7 @@ from app.util import *
 import datetime
 import uuid
 import jwt
+import traceback
 
 
 # Decorator para validar o token do usuário
@@ -50,6 +51,7 @@ def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao, observacao)
         db.session.add(atividade)
         db.session.commit()
     except Exception as e:
+        traceback.print_exc()
         db.session.rollback()
         print("Erro: ", e)
 
@@ -79,10 +81,11 @@ def autenticar_usuario():
                 'token': token
             })
     except Exception as e:
+        traceback.print_exc()
         return jsonify({
             'sucesso': False,
-            'mensagem': 'Erro: ' + e
-        })    
+            'mensagem': 'Erro: ' + e.__str__()
+        })   
 
     return jsonify({
         'sucesso': False,

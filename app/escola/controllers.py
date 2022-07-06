@@ -14,22 +14,28 @@ Retorna a lista de escolas cadastradas
 """
 @mod_escola.route('/escolas', methods=['GET'])
 def buscar_todas_escolas():
-    escolas = Escola.query.all()
-    resultado = []
-    if escolas is not None:
-        for escola in escolas:
-            dados = {}
-            dados['id'] = escola.id
-            dados['nome'] = escola.nome
-            resultado.append(dados)
+    try:
+        escolas = Escola.query.all()
+        resultado = []
+        if escolas is not None:
+            for escola in escolas:
+                dados = {}
+                dados['id'] = escola.id
+                dados['nome'] = escola.nome
+                resultado.append(dados)
 
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Escolas encontradas!',
+                'escolas': resultado
+            })
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Escolas não encontradas!'
+            })
+    except Exception as e:
         return jsonify({
-            'sucesso': True,
-            'mensagem': 'Escolas encontradas!',
-            'escolas': resultado
-        })
-    else:
-        return jsonify({
-            'sucesso': False,
-            'mensagem': 'Escolas não encontradas!'
-        })
+                'sucesso': False,
+                'mensagem': 'Erro: ' + e
+            })

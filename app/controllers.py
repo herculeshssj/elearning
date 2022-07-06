@@ -40,14 +40,18 @@ def token_required(f):
 
 # Registra a atividade do usuário na API
 def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao, observacao):
-    # Registrando o login do usuário
-    atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
-                          desafioId=desafioId,
-                          dataHora=datetime.datetime.utcnow(),
-                          acao=acao,
-                          observacao=observacao)
-    db.session.add(atividade)
-    db.session.commit()
+    try:
+        # Registrando o login do usuário
+        atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
+                            desafioId=desafioId,
+                            dataHora=datetime.datetime.utcnow(),
+                            acao=acao,
+                            observacao=observacao)
+        db.session.add(atividade)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print("Erro: ", e)
 
 
 # Efetua a autenticação do usuário
@@ -60,19 +64,25 @@ def autenticar_usuario():
             'mensagem': 'Escola, matrícula e/ou senha vazios!'
         })
 
-    usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId=auth['escola'], ativo=True).first()
-    if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
-        token = jwt.encode({'usuarioId': usuario.id, 'exp': datetime.datetime.utcnow() + datetime.timedelta(days=1)},
-                           app.config['SECRET_KEY'], "HS512")
+    try:
+        usuario = Pessoa.query.filter_by(matricula=auth['matricula'], escolaId=auth['escola'], ativo=True).first()
+        if usuario is not None and check_password_hash(usuario.senha, auth['senha']):
+            token = jwt.encode({'usuarioId': usuario.id, 'exp': datetime.datetime.utcnow() + datetime.timedelta(days=1)},
+                            app.config['SECRET_KEY'], "HS512")
 
-        # Registrando o login do usuário
-        registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, observacao=None)
+            # Registrando o login do usuário
+            registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, observacao=None)
 
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Autenticação bem sucedida!',
+                'token': token
+            })
+    except Exception as e:
         return jsonify({
-            'sucesso': True,
-            'mensagem': 'Autenticação bem sucedida!',
-            'token': token
-        })
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e
+        })    
 
     return jsonify({
         'sucesso': False,

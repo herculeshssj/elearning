@@ -1,9 +1,7 @@
 from flask import jsonify, request, Blueprint
 from app import db
-from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, StatusDesafio, Acao, Atributo, ProfessorDisciplina, ProfessorTurma
-from app.models import Pessoa, Turma, StatusDesafioAluno
-from app.disciplina.models import Disciplina
+from app.controllers import *
+from app.models import *
 import uuid
 from datetime import datetime
 

@@ -489,3 +489,59 @@ Dispensa de avaliação - 100000
 
 /*************************************************************/
 
+/* Disciplinas favoritas */
+
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA1');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA2');
+INSERT INTO public.atributo (id, nome) VALUES(generate_uuid(), 'DISCIPLINA_FAVORITA3');
+
+select * from atributo a ; -- da1624b3-31f3-ee5d-94ce-a531563cb0d8
+select * from pessoa_atributo pa ;
+select * from pessoa p ; -- 04b5c085-bca6-4fd5-afda-8a184af91acf
+select * from disciplina d ; -- fc60557c-0422-42d9-a770-7c870e760ad9
+
+insert into pessoa_atributo (id, id_atributo, id_pessoa, valor_atributo)
+values (generate_uuid(), 'da1624b3-31f3-ee5d-94ce-a531563cb0d8', '04b5c085-bca6-4fd5-afda-8a184af91acf', 'fc60557c-0422-42d9-a770-7c870e760ad9');
+insert into pessoa_atributo (id, id_atributo, id_pessoa, valor_atributo)
+values (generate_uuid(), 'e9148529-7064-a9b8-5a99-59a014b588f6', '04b5c085-bca6-4fd5-afda-8a184af91acf', '16062888-c923-425b-9aa2-6093474ea9e6');
+
+
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'História', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Geografia', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Biologia', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Literatura', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Filosofia', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Física', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+INSERT INTO public.disciplina
+(id, nome, id_escola)
+VALUES(generate_uuid(), 'Química', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
+
+
+
+-- Testes
+select * from pessoa p where p.id = '04b5c085-bca6-4fd5-afda-8a184af91acf';
+select * from disciplina d ;
+
+select * from pessoa_atributo pa
+inner join atributo a on a.id = pa.id_atributo 
+inner join pessoa p on p.id = pa.id_pessoa 
+left join disciplina d on d.id = pa.valor_atributo 
+where p.id = '04b5c085-bca6-4fd5-afda-8a184af91acf'
+and
+a.nome ilike '%disciplina%'
+;
+
+
+

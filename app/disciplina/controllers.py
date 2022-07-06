@@ -1,7 +1,7 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required
-from app.disciplina.models import Disciplina
+from app.models import Disciplina
 import uuid
 
 # Define the blueprint: 'disciplina', set its url prefix: app.url/auth

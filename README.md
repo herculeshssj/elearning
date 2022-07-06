@@ -30,6 +30,24 @@ Não esqueça de atualizar a versão do pip instalado no ambiente:
 python -m pip install --upgrade pip
 ```
 
+### Criação do container PostgreSQL
+
+```
+docker volume create elearning-db-data
+docker run --name elearning-db --restart=unless-stopped -e POSTGRES_PASSWORD="eL3*rn!ngE1e4rn$ng" -e POSTGRES_USER="elearning" -e POSTGRES_DB="elearning" -p 5432:5432 -v elearning-db-data:/var/lib/postgresql/data -d postgres:14
+```
+
+No seu arquivo /etc/hosts, inclua uma nova entrada apontando para o IP da sua máquina:
+
+```
+123.456.789.012 elearning-db
+```
+
+Localização do arquivo hosts:
+- Windows: C:\Windows\System32\drivers\etc
+- Linux: /etc
+
+
 ### Executando o projeto
 
 Para executar o projeto, execute o seguinte comando:

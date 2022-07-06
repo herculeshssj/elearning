@@ -1,5 +1,8 @@
 #!/bin/bash
 
+### ATENÇÃO
+### EXECUTAR COM O CONTAINER POSTGRESQL PARADO!!!
+
 echo "Inicializando o túnel SSH..."
 ssh ubuntu@herculeshssj-vm-03 -p 22 -N -L 5432:10.0.0.104:5432 &
 echo $! > /tmp/backup_elearning.pid

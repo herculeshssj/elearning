@@ -119,6 +119,7 @@ def recupera_usuario(current_user):
         # Traz as disciplinas favoritas
         disciplinas_favoritas = []
         result = db.session.query(PessoaAtributo, Atributo).filter(PessoaAtributo.atributoId == Atributo.id,
+                                                                    PessoaAtributo.pessoaId == current_user.id,
                                                                     Atributo.nome.ilike("%DISCIPLINA_FAVORITA%")).all()
         for singleresult in result:
             pessoaAtributo, atributo = singleresult

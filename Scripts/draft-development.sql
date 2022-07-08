@@ -532,16 +532,21 @@ VALUES(generate_uuid(), 'Química', '6f9f2771-43f7-414d-a5cf-b67eb7eec2b7');
 
 -- Testes
 select * from pessoa p where p.id = '04b5c085-bca6-4fd5-afda-8a184af91acf';
+
 select * from disciplina d ;
 
 select * from pessoa_atributo pa
 inner join atributo a on a.id = pa.id_atributo 
 inner join pessoa p on p.id = pa.id_pessoa 
 left join disciplina d on d.id = pa.valor_atributo 
-where p.id = '04b5c085-bca6-4fd5-afda-8a184af91acf'
+where p.matricula = '33333'
 and
 a.nome ilike '%disciplina%'
 ;
+
+delete from pessoa_atributo where id in ('70eb5ae2-ed87-4284-a91b-a25777b59e85',
+'7eb748ca-2dc3-4683-aa4b-ede94f860bf2',
+'3a0fd170-f3e4-4871-bf77-0f26f5ac8c82');
 
 
 

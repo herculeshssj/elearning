@@ -140,7 +140,8 @@ def recupera_usuario(current_user):
                 "vinculo": current_user.vinculo,
                 "pontuacao": pontuacaoAluno,
                 "disciplina": disciplina.nome if disciplina is not None else '',
-                "disciplinas_favoritas": disciplinas_favoritas
+                "disciplinas_favoritas": disciplinas_favoritas,
+                "notificacao": 0
             }
             return jsonify({
                 'sucesso': True,

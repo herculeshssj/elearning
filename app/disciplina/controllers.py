@@ -9,11 +9,18 @@ mod_disciplina = Blueprint('disciplina', __name__, url_prefix='/elearning')
 
 """
 Métodos REST para gerenciamento das disciplinas
+
+Recursos
+- GET - /disciplina -> lista todas as disciplinas disponíveis na escola do usuário
+- GET - /disciplina/<idDisciplina> -> visualiza a disciplina informada
+- POST - /disciplina -> salva os dados da disciplina
+- PUT - /disciplina/<idDisciplina> -> altera os dados da disciplina
+- DELETE - /disciplina/<idDisciplina> -> exclui a disciplina informada
 """
 
 
 # Retorna todas as disciplinas da escola - método GET
-@mod_disciplina.route('/disciplinas', methods=['GET'])
+@mod_disciplina.route('/disciplina', methods=['GET'])
 @token_required
 def disciplina_listar(current_user):
     disciplinas = Disciplina.query.filter_by(escolaId=current_user.escolaId).all()

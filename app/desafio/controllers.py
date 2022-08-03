@@ -14,7 +14,7 @@ mod_desafio = Blueprint('desafio', __name__, url_prefix='/elearning')
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Recupera todos os desafios disponíveis para o aluno
-@mod_desafio.route('/elearning/desafios', methods=['GET'])
+@mod_desafio.route('/desafios', methods=['GET'])
 @token_required
 def buscar_todos_desafios_disponiveis(current_user):
     # Traz todos os desafios publicados por todos os professores para todas as turmas
@@ -82,7 +82,7 @@ def buscar_todos_desafios_disponiveis(current_user):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Recupera todos os atributos do desafio selecionado
-@mod_desafio.route('/elearning/desafio/<idDesafio>/atributos', methods=['GET'])
+@mod_desafio.route('/desafio/<idDesafio>/atributos', methods=['GET'])
 @token_required
 def buscar_todos_desafio_atributos(current_user, idDesafio):
     desafiosAtributos = DesafioAtributo.query.filter_by(desafioId=idDesafio).all()
@@ -117,7 +117,7 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Recupera os detalhes do desafio
-@mod_desafio.route('/elearning/desafio/<idDesafio>', methods=['GET'])
+@mod_desafio.route('/desafio/<idDesafio>', methods=['GET'])
 @token_required
 def buscar_desafio(current_user, idDesafio):
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -178,7 +178,7 @@ def buscar_desafio(current_user, idDesafio):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Aceitação do desafio pelo aluno
-@mod_desafio.route('/elearning/desafio/<idDesafio>/aluno', methods=['POST'])
+@mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['POST'])
 @token_required
 def aceitar_desafio(current_user, idDesafio):
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -219,7 +219,7 @@ def aceitar_desafio(current_user, idDesafio):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Alteração do status da tarefa pelo aluno - desafio concluído
-@mod_desafio.route('/elearning/desafio/<idDesafio>/aluno', methods=['PUT'])
+@mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['PUT'])
 @token_required
 def concluir_desafio(current_user, idDesafio):
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -263,7 +263,7 @@ def concluir_desafio(current_user, idDesafio):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Alteração do status da tarefa pelo aluno - desafio rejeitado
-@mod_desafio.route('/elearning/desafio/<idDesafio>/aluno', methods=['DELETE'])
+@mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['DELETE'])
 @token_required
 def rejeitar_desafio(current_user, idDesafio):
     desafio = Desafio.query.filter_by(id=idDesafio).first()
@@ -307,7 +307,7 @@ def rejeitar_desafio(current_user, idDesafio):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Recupera todos os desafios disponíveis para o aluno
-@mod_desafio.route('/elearning/desafios/aluno', methods=['GET'])
+@mod_desafio.route('/desafios/aluno', methods=['GET'])
 @token_required
 def buscar_todos_desafios_aluno(current_user):
     # Traz todos os desafios aceitos pelo aluno
@@ -369,7 +369,7 @@ def buscar_todos_desafios_aluno(current_user):
 MOVER PARA O BLUEPRINT "desafios"
 """
 # Recupera todos os desafios disponíveis para o aluno de acordo com o status informado
-@mod_desafio.route('/elearning/desafios/aluno/<status>', methods=['GET'])
+@mod_desafio.route('/desafios/aluno/<status>', methods=['GET'])
 @token_required
 def buscar_todos_desafios_aluno_por_status(current_user, status):
 

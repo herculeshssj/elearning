@@ -18,6 +18,14 @@ Logo em seguida, ative o ambiente com o seguinte comando:
 ./venv/Scripts/activate
 ```
 
+No Linux, ative o ambiente com o seguinte comando:
+
+```
+./venv/bin/activate
+```
+
+Obs: não esqueça de conferir se o arquivo _*activate*_ está com permissão de execução.
+
 Uma vez ativado o ambiente, instale as dependências do projeto com o seguinte comando:
 
 ```

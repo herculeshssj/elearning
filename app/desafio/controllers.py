@@ -1,18 +1,15 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, Acao, Atributo
-from app.models import Pessoa, StatusDesafioAluno
-from app.models import PessoaDesafio, PessoaAtributo
+from app.models import Desafio, DesafioAtributo, Acao, Atributo, StatusDesafio
+from app.models import Pessoa, StatusDesafioAluno, Disciplina, Turma
+from app.models import PessoaDesafio
+import uuid
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
 mod_desafio = Blueprint('desafio', __name__, url_prefix='/elearning')
 
 
-
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Recupera todos os desafios disponíveis para o aluno
 @mod_desafio.route('/desafios', methods=['GET'])
 @token_required
@@ -78,9 +75,6 @@ def buscar_todos_desafios_disponiveis(current_user):
         })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Recupera todos os atributos do desafio selecionado
 @mod_desafio.route('/desafio/<idDesafio>/atributos', methods=['GET'])
 @token_required
@@ -113,9 +107,6 @@ def buscar_todos_desafio_atributos(current_user, idDesafio):
         })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Recupera os detalhes do desafio
 @mod_desafio.route('/desafio/<idDesafio>', methods=['GET'])
 @token_required
@@ -174,9 +165,6 @@ def buscar_desafio(current_user, idDesafio):
     })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Aceitação do desafio pelo aluno
 @mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['POST'])
 @token_required
@@ -215,9 +203,6 @@ def aceitar_desafio(current_user, idDesafio):
     })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Alteração do status da tarefa pelo aluno - desafio concluído
 @mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['PUT'])
 @token_required
@@ -259,9 +244,6 @@ def concluir_desafio(current_user, idDesafio):
     })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Alteração do status da tarefa pelo aluno - desafio rejeitado
 @mod_desafio.route('/desafio/<idDesafio>/aluno', methods=['DELETE'])
 @token_required
@@ -303,9 +285,6 @@ def rejeitar_desafio(current_user, idDesafio):
     })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Recupera todos os desafios disponíveis para o aluno
 @mod_desafio.route('/desafios/aluno', methods=['GET'])
 @token_required
@@ -365,9 +344,6 @@ def buscar_todos_desafios_aluno(current_user):
         })
 
 
-"""
-MOVER PARA O BLUEPRINT "desafios"
-"""
 # Recupera todos os desafios disponíveis para o aluno de acordo com o status informado
 @mod_desafio.route('/desafios/aluno/<status>', methods=['GET'])
 @token_required

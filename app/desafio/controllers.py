@@ -1,9 +1,9 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, Acao, Atributo
-from app.models import Pessoa, StatusDesafioAluno, StatusDesafio, Turma, Disciplina
-from app.models import PessoaDesafio, PessoaAtributo
+from app.models import Desafio, DesafioAtributo, Acao, Atributo, StatusDesafio
+from app.models import Pessoa, StatusDesafioAluno, Disciplina, Turma
+from app.models import PessoaDesafio
 import uuid
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth

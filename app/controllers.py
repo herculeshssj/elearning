@@ -1,5 +1,6 @@
 from flask import json, jsonify, make_response, request
 from werkzeug.security import check_password_hash
+from flask_cors import cross_origin
 from functools import wraps
 from app.models import Acao, Pessoa, Atividade
 from app import app, db
@@ -62,6 +63,7 @@ def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao, observacao)
 
 
 # Efetua a autenticação do usuário
+@cross_origin()
 @app.route('/elearning/autentica', methods=['POST'])
 def autenticar_usuario():
     auth = request.get_json()

@@ -15,6 +15,10 @@
 				"configurationType": "MANUAL",
 				"home": "postgresql_client",
 				"type": "dev",
+				"properties": {
+					"connectTimeout": "20",
+					"loginTimeout": "20"
+				},
 				"provider-properties": {
 					"@dbeaver-show-non-default-db@": "false",
 					"@dbeaver-show-template-db@": "false",
@@ -37,7 +41,7 @@
 							"port": 22,
 							"authType": "PUBLIC_KEY",
 							"keyPath": "id_rsa",
-							"implementation": "jsch",
+							"implementation": "sshj",
 							"bypassHostVerification": false,
 							"localHost": "",
 							"remoteHost": ""
@@ -73,35 +77,6 @@
 				"auth-model": "native"
 			}
 		},
-		"postgres-jdbc-1847156503b-39c88cfdf1b5e3db": {
-			"provider": "postgresql",
-			"driver": "postgres-jdbc",
-			"name": "elearning - PostgreSQL - Oracle Cloud via PuTTy",
-			"save-password": true,
-			"read-only": false,
-			"configuration": {
-				"host": "127.0.0.1",
-				"port": "15432",
-				"database": "elearning",
-				"url": "jdbc:postgresql://127.0.0.1:15432/elearning",
-				"configurationType": "MANUAL",
-				"home": "postgresql_client",
-				"type": "dev",
-				"provider-properties": {
-					"@dbeaver-show-non-default-db@": "false",
-					"@dbeaver-show-template-db@": "false",
-					"@dbeaver-show-unavailable-db@": "false",
-					"show-database-statistics": "true",
-					"@dbeaver-read-all-data-types-db@": "false",
-					"@dbeaver-use-prepared-statements-db@": "false",
-					"postgresql.dd.plain.string": "false",
-					"postgresql.dd.tag.string": "false",
-					"read-keys-with-columns": "false"
-				},
-				"auth-model": "native",
-				"handlers": {}
-			}
-		},
 		"postgres-jdbc-184715e0f51-43cf688d1f7703a3": {
 			"provider": "postgresql",
 			"driver": "postgres-jdbc",
@@ -127,8 +102,7 @@
 					"postgresql.dd.tag.string": "false",
 					"read-keys-with-columns": "false"
 				},
-				"auth-model": "native",
-				"handlers": {}
+				"auth-model": "native"
 			}
 		}
 	},

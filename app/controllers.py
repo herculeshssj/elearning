@@ -70,8 +70,7 @@ def autenticar_usuario():
     if not auth or not auth['matricula'] or not auth['senha'] or not auth['escola']:
         return jsonify({
             'sucesso': False,
-            #'mensagem': 'Escola, matrícula e/ou senha vazios! Esco' + 
-            'mensagem': 'Escola: ' + auth['escola'] + '; Matricula: ' + auth['matricula'] + '; Senha: ' + auth['senha']
+            'mensagem': 'Escola, matrícula e/ou senha vazios!'
         })
 
     try:

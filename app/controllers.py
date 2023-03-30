@@ -64,7 +64,7 @@ def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao
 
 
 # Efetua a autenticação do usuário
-@cross_origin()
+# @cross_origin()
 @app.route('/elearning/autentica', methods=['POST'])
 def autenticar_usuario():
     auth = request.get_json()

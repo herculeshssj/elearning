@@ -351,10 +351,10 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
 
     # Verifica qual status foi informado
     switcher = {
-        'aceito': 1,
-        'corrigir': 2,
-        'concluido': 3,
-        'rejeitado': 4
+        1: StatusDesafioAluno.Aceito.value,
+        2: StatusDesafioAluno.Corrigir.value,
+        3: StatusDesafioAluno.Concluido.value,
+        4: StatusDesafioAluno.Rejeitado.value
     }
     statusDesafioAlunoSelecionado = switcher.get(status, 0)
 

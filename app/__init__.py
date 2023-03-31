@@ -20,6 +20,7 @@ from app.desafio_corrigir.controllers import mod_desafio_corrigir
 from app.peso_medida.controllers import mod_peso_medida
 from app.usuario.controllers import mod_usuario
 from app.desafio.controllers import mod_desafio
+from app.conquista.controllers import mod_conquista
 
 # Register blueprint(s)
 app.register_blueprint(mod_disciplina)
@@ -29,6 +30,7 @@ app.register_blueprint(mod_desafio_corrigir)
 app.register_blueprint(mod_peso_medida)
 app.register_blueprint(mod_usuario)
 app.register_blueprint(mod_desafio)
+app.register_blueprint(mod_conquista)
 
 # Monitoring via Prometheus
 

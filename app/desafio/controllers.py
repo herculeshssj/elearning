@@ -356,7 +356,7 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
         'CONCLUIDO': StatusDesafioAluno.Concluido.value,
         'REJEITADO': StatusDesafioAluno.Rejeitado.value
     }
-    statusDesafioAlunoSelecionado = switcher.get(status, 0)
+    statusDesafioAlunoSelecionado = switcher.get(status, StatusDesafioAluno.Aceito.value)
     print(status)
     print(statusDesafioAlunoSelecionado)
 

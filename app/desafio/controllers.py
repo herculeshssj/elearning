@@ -357,9 +357,7 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
         'REJEITADO': StatusDesafioAluno.Rejeitado.value
     }
     statusDesafioAlunoSelecionado = switcher.get(status, StatusDesafioAluno.Aceito.value)
-    print(status)
-    print(statusDesafioAlunoSelecionado)
-
+    
     # Traz todos os desafios aceitos pelo aluno
     desafiosAceitos = PessoaDesafio.query.filter_by(pessoaId=current_user.id, statusDesafioAluno=statusDesafioAlunoSelecionado).all()
 

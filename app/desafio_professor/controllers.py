@@ -16,6 +16,7 @@ Recursos
 - POST - /desafio/professor
 - PUT - /desafio/<idDesafio>/professor
 - DELETE - /desafio/<idDesafio>/professor
+- GET - /desafio/professor/<status>
 """
 
 
@@ -25,6 +26,72 @@ def desafio_professor_listar(current_user):
     # Traz todos os desafios do professor de todas as suas turmas, removendo os desafios excluídos
     desafios = db.session.query(Desafio).filter(Desafio.professorId == current_user.id,
                                                 Desafio.statusDesafio.notin_([StatusDesafio.Excluido.value])).all()
+
+    resultado = []
+    if desafios is not None:
+        for desafio in desafios:
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
+            dados['url'] = desafio.url
+            dados['dataExpiracao'] = desafio.dataExpiracao
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafio'], reverse=False)
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+    
+
+@mod_desafio_professor.route('/desafio/professor/<status>', methods=['GET'])
+@token_required
+def desafio_professor_listar_por_status(current_user, status):
+    # Verifica qual status foi informado
+    switcher = {
+        'CADASTRADO' : StatusDesafio.Cadastrado.value,
+        'PUBLICADO' : StatusDesafio.Publicado.value,
+        'CONCLUIDO' : StatusDesafio.Concluido.value,
+        'EXPIRADO' : StatusDesafio.Expirado.value,
+        'EXCLUIDO' : StatusDesafio.Excluido.value
+    }
+
+    statusDesafioSelecionado = switcher.get(status, StatusDesafio.Cadastrado.value)
+
+
+    # Traz todos os desafios do professor de todas as suas turmas filtrando por status
+    desafios = db.session.query(Desafio).filter(Desafio.professorId == current_user.id,
+                                                Desafio.statusDesafio == statusDesafioSelecionado).all()
 
     resultado = []
     if desafios is not None:

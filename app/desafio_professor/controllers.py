@@ -375,7 +375,7 @@ def desafio_professor_excluir(current_user, idDesafio):
 
     if desafio is not None:
         # Verifica se o desafio encontra-se cadastrado para ser possível a exclusão do mesmo
-        if desafio.statusDesafio != 0:
+        if desafio.statusDesafio != StatusDesafio.Cadastrado.value:
             return jsonify({
                 'sucesso': False,
                 'mensagem': 'Não é possível excluir desafios publicados!'

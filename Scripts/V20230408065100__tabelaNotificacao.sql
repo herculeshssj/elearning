@@ -8,3 +8,5 @@ create table notificacao (
 );
 
 alter table notificacao add constraint fk_notificacao_pessoa foreign key(id_pessoa) references pessoa(id);
+
+ALTER TABLE public.atividade ALTER COLUMN acao TYPE varchar(30) USING acao::varchar;

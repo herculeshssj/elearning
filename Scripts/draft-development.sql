@@ -586,3 +586,8 @@ select * from notificacao n ;
 select * from pessoa_desafio pd ;
 
 
+select distinct acao from atividade a ;
+select * from atividade a order by a.data_hora desc;
+
+
+ALTER TABLE public.atividade ALTER COLUMN acao TYPE varchar(30) USING acao::varchar;

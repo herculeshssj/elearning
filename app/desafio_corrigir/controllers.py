@@ -3,7 +3,8 @@ from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Desafio, DesafioAtributo, Acao, Atributo
 from app.models import Pessoa, StatusDesafioAluno
-from app.models import PessoaDesafio, PessoaAtributo
+from app.models import PessoaDesafio, PessoaAtributo, Notificacao
+import uuid, datetime
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
 mod_desafio_corrigir = Blueprint('desafio_corrigir', __name__, url_prefix='/elearning')
@@ -82,6 +83,10 @@ def visualizar_desafio_a_corrigir(current_user, idDesafio):
         dados['nivelDificuldade'] = desafio.nivelDificuldade
         dados['nomeAluno'] = aluno.nome
 
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                    acao=Acao.VisualizarDesafio.value, desafioId=desafio.id, observacao=None)
+
         return jsonify({
             'sucesso': True,
             'mensagem': 'Desafio encontrado!',
@@ -126,6 +131,21 @@ def concluir_desafio_a_corrigir(current_user, idDesafio):
 
         pessoaAtributo.valorAtributo = str(pontuacaoAluno)
         db.session.merge(pessoaAtributo)
+
+        # Registra a notificação 
+        pessoaAluno = Pessoa.query.filter_by(id=pessoaDesafio.pessoaId).first()
+        pessoaProfessor = Pessoa.query.filter_by(id=current_user.id).first()
+        mensagemNotificacao = "Parabéns " + pessoaAluno.nome + ", professor(a) " + pessoaProfessor.nome + " aceitou seu desafio! Você ganhou " + desafioAtributo.valorAtributo +" de pontuação!"
+        notificacao = Notificacao(id=str(uuid.uuid4()), 
+                                  mensagem = mensagemNotificacao, 
+                                  dataHora = datetime.datetime.utcnow(),
+                                  visualizado = False,
+                                  pessoaId = pessoaAluno.id)
+        
+        # Salva a notificação na base
+        db.session.add(notificacao)
+
+        # Salva todas as mudanças na base
         db.session.commit()
 
         # Registra a atividade do usuário
@@ -161,6 +181,21 @@ def rejeitar_desafio_a_corrigir(current_user, idDesafio):
         # Altera o desafio e salva as mudanças na base
         alterarDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
         db.session.merge(alterarDesafio)
+
+        # Registra a notificação 
+        pessoaAluno = Pessoa.query.filter_by(id=pessoaDesafio.pessoaId).first()
+        pessoaProfessor = Pessoa.query.filter_by(id=current_user.id).first()
+        mensagemNotificacao = pessoaAluno.nome + ", infelizmente o professor(a) " + pessoaProfessor.nome + " rejeitou seu desafio! Nenhuma pontuação foi concedida!"
+        notificacao = Notificacao(id=str(uuid.uuid4()), 
+                                  mensagem = mensagemNotificacao, 
+                                  dataHora = datetime.datetime.utcnow(),
+                                  visualizado = False,
+                                  pessoaId = pessoaAluno.id)
+        
+        # Salva a notificação na base
+        db.session.add(notificacao)
+
+
         db.session.commit()
 
         # Registra a atividade do usuário

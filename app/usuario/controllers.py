@@ -127,6 +127,9 @@ def recupera_usuario(current_user):
             disciplinas_favoritas.append(pessoaAtributo.valorAtributo)
 
 
+        # Traz as notificações do usuário
+        quantNotificacoes = Notificacao.query.filter_by(pessoaId=current_user.id, visualizado=False).count()
+
         usuario = Pessoa.query.filter_by(id=current_user.id).first()
         if usuario is not None:
             data = {
@@ -141,7 +144,7 @@ def recupera_usuario(current_user):
                 "pontuacao": pontuacaoAluno,
                 "disciplina": disciplina.nome if disciplina is not None else '',
                 "disciplinas_favoritas": disciplinas_favoritas,
-                "notificacao": 0
+                "notificacao": quantNotificacoes
             }
             return jsonify({
                 'sucesso': True,

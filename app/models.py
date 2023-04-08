@@ -41,6 +41,7 @@ class Acao(enum.Enum):
     ExcluirDesafio = 'EXCLUIR_DESAFIO'
     PublicarDesafio = 'PUBLICAR_DESAFIO'
     ExpirarDesafio = 'EXPIRAR_DESAFIO'
+    VisualizarNotificacao = 'VISUALIZAR_NOTIFICACAO'
 
 
 class Escola(db.Model):
@@ -162,3 +163,11 @@ class ProfessorDisciplina(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     professorId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     disciplinaId = db.Column('id_disciplina', db.String(36), db.ForeignKey('disciplina.id'), nullable=False)
+
+
+class Notificacao(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
+    mensagem = db.Column(db.String(10000), nullable=False)
+    dataHora = db.Column('data_hora', db.DateTime, nullable=False)
+    visualizado = db.Column(db.Boolean)

@@ -550,3 +550,39 @@ delete from pessoa_atributo where id in ('70eb5ae2-ed87-4284-a91b-a25777b59e85',
 
 
 
+/* Notificação */
+
+-- O que é importante da notificação é apenas a mensagem em si, não vale muito a pena linkar com outros recursos do 
+-- app.
+
+-- id
+-- mensagem
+-- dataHora
+-- pessoaId
+-- visualizado
+
+-- Sempre irei mostrar as notificações dos últimos 7 dias, para não ficar muita coisa. Se eu perceber que é muita coisa,
+-- eu altero para mostrar no máximo 99 notificações.
+
+-- No App haverá a opção de visualizar todos, marcando todas as notificações pendentes como vistas.
+-- A cada notificação visualizada, é marcada como visualizada, e um registro de atividade é criado.
+
+
+create table notificacao (
+	id varchar(36) default generate_uuid(),
+	mensagem text;
+	data_hora timestamp,
+	id_pessoa varchar(36),
+	visualizado boolean default false
+);
+
+alter table notificacao add constraint fk_notificacao_pessoa foreign key(id_pessoa) references pessoa(id);
+
+
+drop table notificacao;
+
+
+select * from notificacao n ;
+select * from pessoa_desafio pd ;
+
+

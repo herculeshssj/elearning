@@ -166,7 +166,7 @@ class ProfessorDisciplina(db.Model):
 
 
 class Notificacao(db.Model):
-    id = db.Colum(db.String(36), primary_key=True)
+    id = db.Column(db.String(36), primary_key=True)
     pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
     mensagem = db.Column(db.String(10000), nullable=False)
     dataHora = db.Column('data_hora', db.DateTime, nullable=False)

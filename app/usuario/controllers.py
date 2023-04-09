@@ -163,3 +163,32 @@ def recupera_usuario(current_user):
             'sucesso': False,
             'mensagem': 'Erro: ' + e.__str__()
         })
+ 
+    
+"""
+Retorna a quantidade de notificações pendentes que o usuário possui.
+"""
+@mod_usuario.route('/usuario/notificacao', methods=['GET'])
+@token_required
+def buscar_quantidade_notificacoes_usuario(current_user):
+    try:
+
+        # Traz as notificações do usuário
+        quantNotificacoes = Notificacao.query.filter_by(pessoaId=current_user.id, visualizado=False).count()
+
+        data = {
+            "quantidade": quantNotificacoes
+        }
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Notificações encontradas!',
+            'notificacoes': data
+        })
+        
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })    

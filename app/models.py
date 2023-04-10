@@ -42,6 +42,15 @@ class Acao(enum.Enum):
     PublicarDesafio = 'PUBLICAR_DESAFIO'
     ExpirarDesafio = 'EXPIRAR_DESAFIO'
     VisualizarNotificacao = 'VISUALIZAR_NOTIFICACAO'
+    VisualizarConquistas = 'VISUALIZAR_CONQUISTAS'
+    ConquistaAdicionar = 'CONQUISTA_ADICIONAR'
+    ConquistaAlterar = 'CONQUISTA_ALTERAR'
+    ConquistaRemover = 'CONQUISTA_REMOVER'
+    VisualizarCarrinho = 'VISUALIZAR_CARRINHO'
+    EfetuarCompra = 'EFETUAR_COMPRA'
+    LimparCarrinho = 'LIMPAR_CARRINHO'
+    VisualizarHistorico = 'VISUALIZAR_HISTORICO'
+
 
 
 class Escola(db.Model):

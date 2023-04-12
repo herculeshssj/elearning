@@ -46,11 +46,12 @@ def token_required(f):
 
 
 # Registra a atividade do usuário na API
-def registrar_atividade_usuario(escolaId, pessoaId, desafioId, acao, observacao):
+def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao):
     try:
         # Registrando o login do usuário
         atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
                             desafioId=desafioId,
+                            conquistaId=conquistaId,
                             dataHora=datetime.datetime.utcnow(),
                             acao=acao,
                             observacao=observacao)

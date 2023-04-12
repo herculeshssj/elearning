@@ -4,8 +4,8 @@ from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Desafio, DesafioAtributo, Acao, Atributo
 from app.models import Pessoa, StatusDesafioAluno
 from app.models import PessoaDesafio, PessoaAtributo
-from app.models import Conquista
-import traceback
+from app.models import Conquista, Carrinho, HistoricoCompra
+import traceback, uuid
 
 # Define the blueprint: 'conquista', set its url prefix: app.url/auth
 mod_conquista = Blueprint('conquista', __name__, url_prefix='/elearning')
@@ -101,7 +101,63 @@ POST - /conquista/<idConquista>/carrinho
 @mod_conquista.route('/conquista/<idConquista>/carrinho', methods=['POST'])
 @token_required
 def adicionar_item_carrinho_compras(current_user, idConquista):
-    pass
+    try:
+        
+        # Busca a conquista
+        conquista = Conquista.query.filter_by(id=idConquista).first()
+
+        if conquista is not None:
+            # Verifica se a conquista não recorrente está presente no carrinho
+            conquistasExistentes = Carrinho.query.filter_by(conquistaId=idConquista).all()
+            if conquistasExistentes and conquista.recorrente == False:
+                return jsonify({
+                    'sucesso': False,
+                    'mensagem': 'Conquista já foi adicionada no carrinho!'
+                })
+            
+            # Caso a conquista seja recorrente, soma-se a quantidade caso a conquista esteja presente no carrinho
+            quantidadeItens = 1
+            if conquista.recorrente == True:
+                conquistaExistente = Carrinho.query.filter_by(conquistaId=idConquista).first()
+                if conquistaExistente is not None:
+                    # Soma a quantidade a salva no carrinho                    
+                    conquistaExistente.quantidade += 1
+                    db.session.merge(conquistaExistente)
+                else:
+                    # Adiciona a conquista no carrinho
+                    carrinho = Carrinho(id=str(uuid.uuid4()), conquistaId=conquista.id, quantidade=quantidadeItens, pessoaId=current_user.id)
+                    db.session.add(carrinho)    
+
+            else:            
+                # Adiciona a conquista no carrinho
+                carrinho = Carrinho(id=str(uuid.uuid4()), conquistaId=conquista.id, quantidade=quantidadeItens, pessoaId=current_user.id)
+                db.session.add(carrinho)
+
+            # Salva as alterações na base
+            db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.ConquistaAdicionar.value, desafioId=None, conquistaId=idConquista, observacao=None)
+            
+            return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Conquista adicionada no carrinho!'
+                })
+            
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Conquista não encontrada!'
+            })        
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

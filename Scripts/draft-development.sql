@@ -586,8 +586,23 @@ select * from notificacao n ;
 select * from pessoa_desafio pd ;
 
 
+
 select distinct acao from atividade a ;
 select * from atividade a order by a.data_hora desc;
 
 
 ALTER TABLE public.atividade ALTER COLUMN acao TYPE varchar(30) USING acao::varchar;
+
+/***** Conquistas *****/
+select * from conquista;
+select * from carrinho c ;
+select * from historico_compra hc ;
+select * from atividade a where acao ilike '%conquista%' or acao ilike '%carrinho%' order by data_hora desc;
+
+
+-- Inclusão de um campo de detalhes da conquista para o aluno poder obter mais informações
+alter table conquista add column detalhes text null;
+
+-- Inclusão da coluna id_conquista na tabela atividade
+alter table atividade add column id_conquista varchar(36) null;
+alter table atividade add constraint fk_conquista_atividade foreign key(id_conquista) references conquista(id);

@@ -46,7 +46,36 @@ DELETE - /conquistas/carrinho
 @mod_conquista.route('/conquistas/carrinho', methods=['DELETE'])
 @token_required
 def excluir_todos_itens_carrinho_compras(current_user):
-    pass
+    try:
+
+        # Busca todos os itens do carrinho do usuário
+        itensCarrinho = Carrinho.query.filter_by(pessoaId=current_user.id).all()
+
+        if itensCarrinho is not None:
+            # Itera a listagem excluindo todos os itens do carrinho
+            for item in itensCarrinho:
+                itemCarrinho = Carrinho.query.filter_by(id=item.id).first()
+                db.session.delete(itemCarrinho)
+
+        # Ao final, salva as mudanças na base
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.LimparCarrinho.value, desafioId=None, conquistaId=None, observacao=None)
+            
+        return jsonify({
+                'sucesso': True,
+                'mensagem': 'Carrinho limpo!'
+            })       
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

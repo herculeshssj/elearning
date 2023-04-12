@@ -97,7 +97,40 @@ GET - /conquistas/carrinho
 @mod_conquista.route('/conquistas/carrinho', methods=['GET'])
 @token_required
 def buscar_todos_itens_carrinho_compras(current_user):
-    pass
+    try:
+        itensCarrinho = Carrinho.query.filter_by(pessoaId=current_user.id).all()
+        resultado = []
+        if itensCarrinho is not None:
+            for itemCarrinho in itensCarrinho:
+
+                # Recupera os detalhes da conquista
+                conquista = Conquista.query.filter_by(id=itemCarrinho.conquistaId).first()
+
+                dados = {}
+                dados['id'] = itemCarrinho.id
+                dados['conquistaId'] = conquista.id
+                dados['conquista'] = conquista.descricao
+                dados['valor'] = conquista.valor
+                dados['quantidade'] = itemCarrinho.quantidade
+                
+                resultado.append(dados)
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Itens encontradas!',
+                'carrinho': resultado
+            })
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Carrinho está vazio!'
+            })
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

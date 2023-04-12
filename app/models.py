@@ -66,6 +66,7 @@ class Atividade(db.Model):
     desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=True)
     acao = db.Column(db.String(20), nullable=False)
     observacao = db.Column('observacao', db.String(5000), nullable=True)
+    conquistaId = db.Column('id_conquista', db.String(36), db.ForeignKey('conquista.id'), nullable=True)
 
 
 class Disciplina(db.Model):
@@ -141,6 +142,7 @@ class Conquista(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     atributoId = db.Column('id_atributo', db.String(36), db.ForeignKey('atributo.id'), nullable=False)
     descricao = db.Column(db.String(100), nullable=False)
+    detalhes = db.Column(db.String(1000), nullable=True)
     recorrente = db.Column(db.Boolean)
     valor = db.Column(db.String(20), nullable=False)
     ativo = db.Column(db.Boolean)

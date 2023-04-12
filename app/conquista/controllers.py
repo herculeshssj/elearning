@@ -115,16 +115,16 @@ def buscar_todos_itens_carrinho_compras(current_user):
                 
                 resultado.append(dados)
 
-            return jsonify({
-                'sucesso': True,
-                'mensagem': 'Itens encontradas!',
-                'carrinho': resultado
-            })
-        else:
-            return jsonify({
-                'sucesso': False,
-                'mensagem': 'Carrinho está vazio!'
-            })
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.VisualizarCarrinho.value, desafioId=None, conquistaId=None, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Itens encontradas!',
+            'carrinho': resultado
+        })
+        
     except Exception as e:
         traceback.print_exc()
         return jsonify({
@@ -141,7 +141,39 @@ DELETE - /conquista/<idConquista>/carrinho
 @mod_conquista.route('/conquista/<idConquista>/carrinho', methods=['DELETE'])
 @token_required
 def remover_item_carrinho_compras(current_user, idConquista):
-    pass
+    try:
+
+        # Busca o item do carrinho
+        itemCarrinho = Carrinho.query.filter_by(conquistaId=idConquista).first()
+
+        if itemCarrinho is not None:
+            # Realiza a exclusão do item do carrinho            
+            db.session.delete(itemCarrinho)
+
+            # Ao final, salva as mudanças na base
+            db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.ConquistaRemover, desafioId=None, conquistaId=idConquista, observacao=None)
+            
+            return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Item excluído do carrinho!'
+                })
+        else:
+            return jsonify({
+                    'sucesso': False,
+                    'mensagem': 'Item não encontrado!'
+                })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

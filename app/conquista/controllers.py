@@ -26,6 +26,70 @@ DELETE - /conquistas/carrinho -> exclui todos os itens do carrinho
 GET - /conquista/historico -> lista o histórico de compras do usuário logado
 """
 
+"""
+Efetua a aquisição das conquistas contidas no carrinho de compras
+
+POST - /conquistas/carrinho
+"""
+@mod_conquista.route('/conquistas/carrinho', methods=['POST'])
+@token_required
+def efetuar_compras_itens_carrinho_compras(current_user):
+    try:
+
+        ###### Verifica se o aluno possui pontuação suficiente para efetuar a compra
+        atributoPontuacaoAluno = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+        pessoaAtributo = PessoaAtributo.query.filter_by(atributoId=atributoPontuacaoAluno.id, pessoaId=current_user.id).first()
+        pontuacaoAluno = int(pessoaAtributo.valorAtributo)
+
+        # Itera o carrinho de compras para determinar a quantidade total de pontos
+        pontuacaoCarrinho = 0
+        itensCarrinho = Carrinho.query.filter_by(pessoaId=current_user.id).all()
+        if itensCarrinho is not None:
+            for itemCarrinho in itensCarrinho:
+                conquista = Conquista.query.filter_by(id=itemCarrinho.conquistaId).first()
+                if conquista is not None:
+                    pontuacaoCarrinho = pontuacaoCarrinho + int(conquista.valor)
+        
+        # Verifica as pontuação e retorna mensagem de erro em caso de pontuação insuficiente
+        if pontuacaoCarrinho <= pontuacaoAluno:
+
+            ### Itera a lista de itens do carrinho, registrando no histórico de compra as conquistas adquiridas.
+            ### Conquistas não recorrentes que já foram adquiridas não são registradas no histórico.
+
+
+
+            ### Debita da pontuação do aluno os itens que efetivamente foram registrados no histórico. 
+
+
+
+            ### Por fim, limpa o carrinho de compras do aluno
+
+
+
+            ### Salvando todas as alterações
+
+            # Registra a atividade
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.EfetuarCompra.value, desafioId=None, conquistaId=None, observacao=None)
+
+            return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Conquistas adquiridas com sucesso!'
+                })
+        else:
+            return jsonify({
+                    'sucesso': False,
+                    'mensagem': 'Pontuação insuficiente para efetuar a compra!'
+                })
+    
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
+
 
 """
 Lista o histórico de compras de conquistas
@@ -76,17 +140,6 @@ def excluir_todos_itens_carrinho_compras(current_user):
             'sucesso': False,
             'mensagem': 'Erro: ' + e.__str__()
         })
-
-
-"""
-Efetua a aquisição das conquistas contidas no carrinho de compras
-
-POST - /conquistas/carrinho
-"""
-@mod_conquista.route('/conquistas/carrinho', methods=['POST'])
-@token_required
-def efetuar_compras_itens_carrinho_compras(current_user):
-    pass
 
 
 """

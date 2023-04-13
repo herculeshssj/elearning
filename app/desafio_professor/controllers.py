@@ -179,7 +179,7 @@ def desafio_professor_visualizar(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id,
-                                    acao=Acao.VisualizarDesafio.value, observacao=None)
+                                    conquistaId=None, acao=Acao.VisualizarDesafio.value, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -260,7 +260,7 @@ def desafio_professor_salvar(current_user):
     db.session.commit()
 
     # Registra a atividade do usuário
-    registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+    registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                 acao=Acao.CadastrarDesafio.value, desafioId=desafioId, observacao=None)
 
     return jsonify({
@@ -345,13 +345,13 @@ def desafio_professor_alterar(current_user, idDesafio):
 
         # Registra a atividade do usuário
         if desafio.statusDesafio == StatusDesafio.Cadastrado.value:
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                     acao=Acao.AlterarDesafio.value, desafioId=desafio.id, observacao=None)
         elif desafio.statusDesafio == StatusDesafio.Publicado.value:
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.PublicarDesafio.value, desafioId=desafio.id, observacao=None)
         elif desafio.statusDesafio == StatusDesafio.Concluido.value:
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.ConcluirDesafio.value, desafioId=desafio.id, observacao=None)
 
 
@@ -393,7 +393,7 @@ def desafio_professor_excluir(current_user, idDesafio):
         db.session.commit()
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                     acao=Acao.ExcluirDesafio.value, desafioId=desafio.id, observacao=None)
 
         return jsonify({

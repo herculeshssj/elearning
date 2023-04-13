@@ -151,7 +151,8 @@ def buscar_desafio(current_user, idDesafio):
         }
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, acao=Acao.VisualizarDesafio.value, observacao=None)
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, 
+                                    conquistaId=None, acao=Acao.VisualizarDesafio.value, observacao=None)
 
         return jsonify({
             'sucesso': True,
@@ -183,7 +184,7 @@ def aceitar_desafio(current_user, idDesafio):
             db.session.commit()
 
             # Registra a atividade do usuário
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.AceitarDesafio.value, desafioId=idDesafio, observacao=None)
 
             return jsonify({
@@ -224,7 +225,7 @@ def concluir_desafio(current_user, idDesafio):
             db.session.commit()
 
             # Registra a atividade do usuário
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
             return jsonify({
@@ -265,7 +266,7 @@ def rejeitar_desafio(current_user, idDesafio):
             db.session.commit()
 
             # Registra a atividade do usuário
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
             return jsonify({

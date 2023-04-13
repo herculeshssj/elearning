@@ -84,7 +84,7 @@ def visualizar_desafio_a_corrigir(current_user, idDesafio):
         dados['nomeAluno'] = aluno.nome
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                     acao=Acao.VisualizarDesafio.value, desafioId=desafio.id, observacao=None)
 
         return jsonify({
@@ -149,7 +149,7 @@ def concluir_desafio_a_corrigir(current_user, idDesafio):
         db.session.commit()
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                     acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
         return jsonify({
@@ -199,7 +199,7 @@ def rejeitar_desafio_a_corrigir(current_user, idDesafio):
         db.session.commit()
 
         # Registra a atividade do usuário
-        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                     acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
 
         return jsonify({

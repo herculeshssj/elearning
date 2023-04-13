@@ -81,7 +81,7 @@ def autenticar_usuario():
                             app.config['SECRET_KEY'], "HS512")
 
             # Registrando o login do usuário
-            registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, observacao=None)
+            registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, conquistaId=None, observacao=None)
 
             return jsonify({
                 'sucesso': True,

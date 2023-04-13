@@ -73,7 +73,8 @@ def visualizar_notificacao(current_user, idNotificacao):
             }
 
             # Registra a atividade do usuário
-            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=None, acao=Acao.VisualizarNotificacao.value, observacao=None)
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=None, 
+                                        conquistaId=None, acao=Acao.VisualizarNotificacao.value, observacao=None)
 
             # Salva a informação que a notificação já foi visualizada
             notificacao.visualizado = True

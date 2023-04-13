@@ -5,7 +5,7 @@ from app.models import Desafio, DesafioAtributo, Acao, Atributo
 from app.models import Pessoa, StatusDesafioAluno
 from app.models import PessoaDesafio, PessoaAtributo
 from app.models import Conquista, Carrinho, HistoricoCompra
-import traceback, uuid
+import traceback, uuid, datetime
 
 # Define the blueprint: 'conquista', set its url prefix: app.url/auth
 mod_conquista = Blueprint('conquista', __name__, url_prefix='/elearning')
@@ -48,25 +48,50 @@ def efetuar_compras_itens_carrinho_compras(current_user):
             for itemCarrinho in itensCarrinho:
                 conquista = Conquista.query.filter_by(id=itemCarrinho.conquistaId).first()
                 if conquista is not None:
-                    pontuacaoCarrinho = pontuacaoCarrinho + int(conquista.valor)
+                    pontuacaoCarrinho = pontuacaoCarrinho + (int(conquista.valor) * itemCarrinho.quantidade)
         
         # Verifica as pontuação e retorna mensagem de erro em caso de pontuação insuficiente
         if pontuacaoCarrinho <= pontuacaoAluno:
 
             ### Itera a lista de itens do carrinho, registrando no histórico de compra as conquistas adquiridas.
             ### Conquistas não recorrentes que já foram adquiridas não são registradas no histórico.
+            historico = None
+            pontuacaoADebitar = 0
+            for itemCarrinho in itensCarrinho:
+                conquista = Conquista.query.filter_by(id=itemCarrinho.conquistaId).first()
+                # Verifica se a conquista é recorrente, e se já está presente no histórico de compras
+                if conquista is not None and conquista.recorrente == False:                    
+                    historicoCompra = HistoricoCompra.query.filter_by(conquistaId=conquista.id, pessoaId=current_user.id).first()
+                    if historicoCompra is not None:
+                        # Segue para o próximo item do carrinho de compras
+                        continue
+                    else:
+                        historico = HistoricoCompra(id=str(uuid.uuid4()), conquistaId=conquista.id, quantidade=itemCarrinho.quantidade, 
+                                                    valor=conquista.valor, dataCompra=datetime.datetime.utcnow(), pessoaId=current_user.id)
+                        pontuacaoADebitar = pontuacaoADebitar + int(conquista.valor)
+                
+                # Cria a instância de HistoricoCompra para itens recorrentes
+                if historico is None:
+                    historico = HistoricoCompra(id=str(uuid.uuid4()), conquistaId=conquista.id, quantidade=itemCarrinho.quantidade, 
+                                                    valor=conquista.valor, dataCompra=datetime.datetime.utcnow(), pessoaId=current_user.id)
+                    pontuacaoADebitar = pontuacaoADebitar + (int(conquista.valor) * itemCarrinho.quantidade)
 
-
+                # Salva o histórico
+                db.session.add(historico)
 
             ### Debita da pontuação do aluno os itens que efetivamente foram registrados no histórico. 
+            pessoaAtributo.valorAtributo = int(pessoaAtributo.valorAtributo) - pontuacaoADebitar
 
-
+            # Salva a pontuação do aluno
+            db.session.merge(pessoaAtributo)
 
             ### Por fim, limpa o carrinho de compras do aluno
-
-
+            for item in itensCarrinho:
+                itemCarrinho = Carrinho.query.filter_by(id=item.id).first()
+                db.session.delete(itemCarrinho)
 
             ### Salvando todas as alterações
+            db.session.commit()
 
             # Registra a atividade
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
@@ -99,7 +124,42 @@ GET - /conquistas/historico
 @mod_conquista.route('/conquistas/historico', methods=['GET'])
 @token_required
 def buscar_historico_conquistas(current_user):
-    pass
+    try:
+        historicoCompras = HistoricoCompra.query.filter_by(pessoaId=current_user.id).all()
+        resultado = []
+        if historicoCompras is not None:
+            for historico in historicoCompras:
+
+                # Recupera os detalhes da conquista
+                conquista = Conquista.query.filter_by(id=historico.conquistaId).first()
+
+                dados = {}
+                dados['id'] = historico.id
+                dados['conquistaId'] = conquista.id
+                dados['conquista'] = conquista.descricao
+                dados['recorrente'] = conquista.recorrente
+                dados['valor'] = historico.valor
+                dados['quantidade'] = historico.quantidade
+                dados['dataCompra'] = historico.dataCompra
+                
+                resultado.append(dados)
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
+                                        acao=Acao.VisualizarHistorico.value , desafioId=None, conquistaId=None, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Itens encontradas!',
+            'historico': sorted(resultado, key=lambda d: d['dataCompra'], reverse=True)
+        })
+        
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """
@@ -163,6 +223,7 @@ def buscar_todos_itens_carrinho_compras(current_user):
                 dados['id'] = itemCarrinho.id
                 dados['conquistaId'] = conquista.id
                 dados['conquista'] = conquista.descricao
+                dados['recorrente'] = conquista.recorrente
                 dados['valor'] = conquista.valor
                 dados['quantidade'] = itemCarrinho.quantidade
                 

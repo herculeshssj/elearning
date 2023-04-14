@@ -9,7 +9,7 @@ import datetime
 import uuid
 import jwt
 import traceback
-
+import time
 
 # Decorator para validar o token do usuário
 from app.util.util_func import e_vazio
@@ -99,3 +99,36 @@ def autenticar_usuario():
         'sucesso': False,
         'mensagem': 'Matrícula e/ou senha incorretos!'
     })
+
+
+@app.route('/elearning/autentica/metabase', methods=['POST'])
+def autenticar_usuario_metabase():
+    auth = request.get_json()
+    usuario = auth['username']
+    metabase_secret_key = auth['metabase_key']
+
+    try:
+
+        payload = {
+            "resource": {"question": 294},
+            "params": {
+                "usuario": usuario
+            },
+            "exp": round(time.time()) + (60 * 10) # 10 minute expiration
+        }
+        token = jwt.encode(payload, metabase_secret_key, algorithm="HS256")
+
+        print(payload)
+
+        return jsonify({
+                'sucesso': True,
+                'mensagem': 'Token gerado!',
+                'token': token
+            })
+        
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })   

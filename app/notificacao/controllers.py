@@ -3,6 +3,7 @@ from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Notificacao, Acao
+from datetime import datetime, timedelta
 
 # Define the blueprint: 'notificacao', set its url prefix: app.url/auth
 mod_notificacao = Blueprint('notificacao', __name__, url_prefix='/elearning')
@@ -23,7 +24,10 @@ Retorna todas as notificações do usuário
 def buscar_todas_notificacoes(current_user):
     try:
 
-        notificacoes = Notificacao.query.filter_by(pessoaId=current_user.id).all()
+        # Traz as notificações do usuário dos últimos 7 dias\
+        last_seven_days = datetime.today() - timedelta(days=7)
+        notificacoes = Notificacao.query.filter(Notificacao.pessoaId == current_user.id, 
+                                                Notificacao.dataHora >= last_seven_days).all()        
         resultado = []
         
         if notificacoes is not None:

@@ -4,6 +4,7 @@ from app import db
 from app.controllers import *
 from app.models import *
 from app.usuario.models import *
+from datetime import datetime, timedelta
 
 
 # Define the blueprint: 'usuario', set its url prefix: app.url/auth
@@ -128,7 +129,10 @@ def recupera_usuario(current_user):
 
 
         # Traz as notificações do usuário
-        quantNotificacoes = Notificacao.query.filter_by(pessoaId=current_user.id, visualizado=False).count()
+        last_seven_days = datetime.today() - timedelta(days=7)
+        quantNotificacoes = Notificacao.query.filter(Notificacao.pessoaId == current_user.id, 
+                                                     Notificacao.dataHora >= last_seven_days,
+                                                     Notificacao.visualizado == False).count()
 
         usuario = Pessoa.query.filter_by(id=current_user.id).first()
         if usuario is not None:

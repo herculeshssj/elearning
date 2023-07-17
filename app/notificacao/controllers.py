@@ -24,10 +24,11 @@ Retorna todas as notificações do usuário
 def buscar_todas_notificacoes(current_user):
     try:
 
-        # Traz as notificações do usuário dos últimos 7 dias\
-        last_seven_days = datetime.today() - timedelta(days=7)
+        # Traz as notificações do usuário dos últimos 7 dias
+        last_seven_days = datetime.today() - timedelta(days=180)
         notificacoes = Notificacao.query.filter(Notificacao.pessoaId == current_user.id, 
-                                                Notificacao.dataHora >= last_seven_days).all()        
+                                                Notificacao.dataHora >= last_seven_days).order_by(Notificacao.visualizado.asc(), 
+                                                                                                  Notificacao.dataHora.desc()).all()
         resultado = []
         
         if notificacoes is not None:

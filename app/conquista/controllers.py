@@ -312,11 +312,11 @@ def adicionar_item_carrinho_compras(current_user, idConquista):
     try:
         
         # Busca a conquista
-        conquista = Conquista.query.filter_by(id=idConquista, pessoaId=current_user.id).first()
+        conquista = Conquista.query.filter_by(id=idConquista).first()
 
         if conquista is not None:
             # Verifica se a conquista não recorrente está presente no carrinho
-            conquistasExistentes = Carrinho.query.filter_by(conquistaId=idConquista).all()
+            conquistasExistentes = Carrinho.query.filter_by(conquistaId=idConquista, pessoaId=current_user.id).all()
             if conquistasExistentes and conquista.recorrente == False:
                 return jsonify({
                     'sucesso': False,

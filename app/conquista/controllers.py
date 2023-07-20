@@ -312,7 +312,7 @@ def adicionar_item_carrinho_compras(current_user, idConquista):
     try:
         
         # Busca a conquista
-        conquista = Conquista.query.filter_by(id=idConquista).first()
+        conquista = Conquista.query.filter_by(id=idConquista, pessoaId=current_user.id).first()
 
         if conquista is not None:
             # Verifica se a conquista não recorrente está presente no carrinho
@@ -326,7 +326,7 @@ def adicionar_item_carrinho_compras(current_user, idConquista):
             # Caso a conquista seja recorrente, soma-se a quantidade caso a conquista esteja presente no carrinho
             quantidadeItens = 1
             if conquista.recorrente == True:
-                conquistaExistente = Carrinho.query.filter_by(conquistaId=idConquista).first()
+                conquistaExistente = Carrinho.query.filter_by(conquistaId=idConquista, pessoaId=current_user.id).first()
                 if conquistaExistente is not None:
                     # Soma a quantidade a salva no carrinho                    
                     conquistaExistente.quantidade += 1

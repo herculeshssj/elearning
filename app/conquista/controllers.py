@@ -23,7 +23,7 @@ GET - /conquistas/carrinho -> lista todas as conquistas contidas no carrinho de 
 POST - /conquistas/carrinho -> efetua a compra de todas as conquistas contidas no carrinho
 DELETE - /conquistas/carrinho -> exclui todos os itens do carrinho
 
-GET - /conquista/historico -> lista o histórico de compras do usuário logado
+GET - /conquistas/historico -> lista o histórico de compras do usuário logado
 """
 
 """

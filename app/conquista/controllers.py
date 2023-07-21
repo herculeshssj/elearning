@@ -258,7 +258,7 @@ def remover_item_carrinho_compras(current_user, idConquista):
     try:
 
         # Busca o item do carrinho
-        itemCarrinho = Carrinho.query.filter_by(conquistaId=idConquista).first()
+        itemCarrinho = Carrinho.query.filter_by(conquistaId=idConquista, pessoaId=current_user.id).first()
 
         if itemCarrinho is not None:
             # Realiza a exclusão do item do carrinho            

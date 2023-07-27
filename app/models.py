@@ -56,6 +56,14 @@ class Acao(enum.Enum):
     EfetuarCompra = 'EFETUAR_COMPRA'
     LimparCarrinho = 'LIMPAR_CARRINHO'
     VisualizarHistorico = 'VISUALIZAR_HISTORICO'
+    VisualizarBatalha = 'VISUALIZAR_BATALHA'
+    VenceuBatalha = 'VENCEU_BATALHA'
+    PerdeuBatalha = 'PERDEU_BATALHA'
+    CadastrarBatalha = 'CADASTRAR_BATALHA'
+    AlterarBatalha = 'ALTERAR_BATALHA'
+    ExcluirBatalha = 'EXCLUIR_BATALHA'
+    AdicionarDesafioBatalha = 'ADICIONAR_DESAFIO_BATALHA'
+    RemoverDesafioBatalha = 'REMOVER_DESAFIO_BATALHA'
 
 
 
@@ -73,6 +81,7 @@ class Atividade(db.Model):
     acao = db.Column(db.String(20), nullable=False)
     observacao = db.Column('observacao', db.String(5000), nullable=True)
     conquistaId = db.Column('id_conquista', db.String(36), db.ForeignKey('conquista.id'), nullable=True)
+    batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=True)
 
 
 class Disciplina(db.Model):

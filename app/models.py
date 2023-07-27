@@ -28,6 +28,12 @@ class StatusDesafioAluno(enum.Enum):
     Rejeitado = 'REJEITADO'
 
 
+class StatusBatalha(enum.Enum):
+    Cadastrado = 'CADASTRADO'
+    Ativo = 'ATIVO'
+    Encerrado = 'ENCERRADO'
+
+
 class Acao(enum.Enum):
     Login = 'LOGIN'
     Logout = 'LOGOUT'
@@ -182,3 +188,21 @@ class Notificacao(db.Model):
     mensagem = db.Column(db.String(10000), nullable=False)
     dataHora = db.Column('data_hora', db.DateTime, nullable=False)
     visualizado = db.Column(db.Boolean)
+
+
+class Batalha(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    descricao = db.Column(db.String(100), nullable=False)
+    statusBatalha = db.Column('status_batalha', db.String(15), nullable=False)
+
+
+class BatalhaDesafio(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=False)
+    desafioId = db.Column('id_desafio', db.String(36), db.ForeignKey('desafio.id'), nullable=False)
+
+
+class BatalhaConquista(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=False)
+    conquistaId = db.Column('id_conquista', db.String(36), db.ForeignKey('conquista.id'), nullable=False)

@@ -45,8 +45,12 @@ def token_required(f):
     return decorator
 
 
-# Registra a atividade do usuário na API
+# Registra a atividade do usuário na API sem a informação de batalha
 def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao):
+    registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao, batalhaId=None)
+
+# Registra a atividade do usuário na API
+def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao, batalhaId=None):
     try:
         # Registrando o login do usuário
         atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
@@ -54,7 +58,8 @@ def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao
                             conquistaId=conquistaId,
                             dataHora=datetime.datetime.utcnow(),
                             acao=acao,
-                            observacao=observacao)
+                            observacao=observacao,
+                            batalhaId=batalhaId)
         db.session.add(atividade)
         db.session.commit()
     except Exception as e:

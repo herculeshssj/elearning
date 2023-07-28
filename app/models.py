@@ -32,6 +32,9 @@ class StatusBatalha(enum.Enum):
     Cadastrado = 'CADASTRADO'
     Ativo = 'ATIVO'
     Encerrado = 'ENCERRADO'
+    Aceito = 'ACEITO'
+    Vencida = 'VENCEU'
+    Perdida = 'PERDEU'
 
 
 class Acao(enum.Enum):
@@ -57,6 +60,7 @@ class Acao(enum.Enum):
     LimparCarrinho = 'LIMPAR_CARRINHO'
     VisualizarHistorico = 'VISUALIZAR_HISTORICO'
     VisualizarBatalha = 'VISUALIZAR_BATALHA'
+    AceitarBatalha = 'ACEITAR_BATALHA'
     VenceuBatalha = 'VENCEU_BATALHA'
     PerdeuBatalha = 'PERDEU_BATALHA'
     CadastrarBatalha = 'CADASTRAR_BATALHA'
@@ -215,3 +219,10 @@ class BatalhaConquista(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=False)
     conquistaId = db.Column('id_conquista', db.String(36), db.ForeignKey('conquista.id'), nullable=False)
+
+
+class BatalhaAluno(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=False)
+    pessoaId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
+    statusBatalha = db.Column('status_batalha', db.String(15), nullable=False)

@@ -49,30 +49,84 @@ AdicionarDesafioBatalha
 RemoverDesafioBatalha
 """
 
-def listar_batalhas():
+
+"""
+GET - /batalhas - lista todas as batalhas
+"""
+@mod_batalha.route('/batalhas', methods=['GET'])
+@token_required
+def listar_batalhas(current_user):
     pass
 
-def listar_batalhas_ativas():
+
+"""
+GET - /batalhas/cadastrado - lista todas as batalhas cadastradas
+"""
+@mod_batalha.route('/batalhas/cadastrado', methods=['GET'])
+@token_required
+def listar_batalhas_ativas(current_user):
     pass
 
-def listar_batalhas_cadastradas():
+
+"""
+GET - /batalhas/ativo - lista todas as batalhas ativas
+"""
+@mod_batalha.route('/batalhas/ativo', methods=['GET'])
+@token_required
+def listar_batalhas_cadastradas(current_user):
     pass
 
-def listar_batalhas_encerradas():
+
+"""
+GET - /batalhas/encerrado - lista todas as batalhas encerradas
+"""
+@mod_batalha.route('/batalhas/encerrado', methods=['GET'])
+@token_required
+def listar_batalhas_encerradas(current_user):
     pass
 
-def cadastrar_batalha():
+
+"""
+POST - /batalha - cadastra uma batalha
+"""
+@mod_batalha.route('/batalha', methods=['POST'])
+@token_required
+def cadastrar_batalha(current_user):
     pass
 
-def alterar_batalha():
+
+"""
+PUT - /batalha/<id> - altera uma batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>', methods=['PUT'])
+@token_required
+def alterar_batalha(current_user, idBatalha):
     pass
 
-def excluir_batalha():
+
+"""
+DELETE - /batalha/<id> - exclui uma batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>', methods=['DELETE'])
+@token_required
+def excluir_batalha(current_user, idBatalha):
     pass
 
-def adicionar_desafio_a_batalha():
+
+"""
+POST - /batalha/<id>/desafio - adiciona um desafio a uma batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>/desafio', methods=['POST'])
+@token_required
+def adicionar_desafio_a_batalha(current_user, idBatalha):
     pass
 
-def remover_desafio_de_batalha():
+
+"""
+DELETE - /batalha/<id>/desafio/<id> - remove um desafio de uma batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>/desafio/<idDesafio>', methods=['DELETE'])
+@token_required
+def remover_desafio_de_batalha(current_user, idBatalha, idDesafio):
     pass
 

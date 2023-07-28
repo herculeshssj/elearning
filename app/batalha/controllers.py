@@ -14,9 +14,7 @@ mod_batalha = Blueprint('batalha', __name__, url_prefix='/elearning')
 Métodos REST para gerenciamento das batalhas
 
 GET - /batalhas - lista todas as batalhas
-GET - /batalhas/cadastrado - lista todas as batalhas cadastradas
-GET - /batalhas/ativo - lista todas as batalhas ativas
-GET - /batalhas/encerrado - lista todas as batalhas encerradas
+GET - /batalhas/status/<statusBatalha> - lista as batalhas de acordo com o estado selecionado
 
 POST - /batalha - cadastra uma batalha
 PUT - /batalha/<id> - altera uma batalha
@@ -51,29 +49,11 @@ def listar_batalhas(current_user):
 
 
 """
-GET - /batalhas/cadastrado - lista todas as batalhas cadastradas
+GET - /batalhas/status/<statusBatalha> - lista todas as batalhas a partir do seu status
 """
-@mod_batalha.route('/batalhas/cadastrado', methods=['GET'])
+@mod_batalha.route('/batalhas/status/<statusBatalha>', methods=['GET'])
 @token_required
-def listar_batalhas_ativas(current_user):
-    pass
-
-
-"""
-GET - /batalhas/ativo - lista todas as batalhas ativas
-"""
-@mod_batalha.route('/batalhas/ativo', methods=['GET'])
-@token_required
-def listar_batalhas_cadastradas(current_user):
-    pass
-
-
-"""
-GET - /batalhas/encerrado - lista todas as batalhas encerradas
-"""
-@mod_batalha.route('/batalhas/encerrado', methods=['GET'])
-@token_required
-def listar_batalhas_encerradas(current_user):
+def listar_batalhas(current_user, statusBatalha):
     pass
 
 

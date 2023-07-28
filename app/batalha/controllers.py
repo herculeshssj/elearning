@@ -48,3 +48,31 @@ ExcluirBatalha
 AdicionarDesafioBatalha
 RemoverDesafioBatalha
 """
+
+def listar_batalhas():
+    pass
+
+def listar_batalhas_ativas():
+    pass
+
+def listar_batalhas_cadastradas():
+    pass
+
+def listar_batalhas_encerradas():
+    pass
+
+def cadastrar_batalha():
+    pass
+
+def alterar_batalha():
+    pass
+
+def excluir_batalha():
+    pass
+
+def adicionar_desafio_a_batalha():
+    pass
+
+def remover_desafio_de_batalha():
+    pass
+

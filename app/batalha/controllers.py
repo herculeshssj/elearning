@@ -38,15 +38,6 @@ Quando um aluno possui um desafio que foi rejeitado pelo professor,
 automaticamente o aluno perdeu a batalha, e a atividade PerdeuBatalha
 é registrado no histórico de atividades e uma notificação é enviada
 para o aluno.
-
-VisualizarBatalha
-VenceuBatalha
-PerdeuBatalha
-CadastrarBatalha
-AlterarBatalha
-ExcluirBatalha
-AdicionarDesafioBatalha
-RemoverDesafioBatalha
 """
 
 

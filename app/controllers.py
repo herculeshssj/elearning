@@ -109,7 +109,7 @@ def autenticar_usuario():
 @app.route('/elearning/autentica/metabase', methods=['POST'])
 def autenticar_usuario_metabase():
     auth = request.get_json()
-    usuario = auth['username']
+    #usuario = auth['username']
     metabase_secret_key = auth['metabase_key']
     object_type = auth['object_type']
     object_id = auth['object_id']

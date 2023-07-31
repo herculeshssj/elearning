@@ -111,16 +111,26 @@ def autenticar_usuario_metabase():
     auth = request.get_json()
     usuario = auth['username']
     metabase_secret_key = auth['metabase_key']
+    object_type = auth['object_type']
+    object_id = auth['object_id']
 
     try:
 
-        payload = {
-            "resource": {"question": 294},
-            "params": {
-                "usuario": usuario
-            },
-            "exp": round(time.time()) + (60 * 10) # 10 minute expiration
-        }
+        if (object_type == 'question'):
+            payload = {
+                "resource": {"question": object_id},
+                "params": {                     
+                },
+                "exp": round(time.time()) + (60 * 10) # 10 minute expiration
+            }
+        else:
+            payload = {
+                "resource": {"dashboard": object_id},
+                "params": {                    
+                },
+                "exp": round(time.time()) + (60 * 10) # 10 minute expiration
+            }
+
         token = jwt.encode(payload, metabase_secret_key, algorithm="HS256")
 
         print(payload)

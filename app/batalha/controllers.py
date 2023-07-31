@@ -8,7 +8,7 @@ from app.models import Conquista, Carrinho, HistoricoCompra
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha', set its url prefix: app.url/auth
-mod_batalha = Blueprint('batalha', __name__, url_prefix='/elearning')
+# mod_batalha = Blueprint('batalha', __name__, url_prefix='/elearning')
 
 """
 Métodos REST para gerenciamento das batalhas

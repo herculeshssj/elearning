@@ -85,7 +85,7 @@ class Atividade(db.Model):
     acao = db.Column(db.String(20), nullable=False)
     observacao = db.Column('observacao', db.String(5000), nullable=True)
     conquistaId = db.Column('id_conquista', db.String(36), db.ForeignKey('conquista.id'), nullable=True)
-    batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=True)
+    # batalhaId = db.Column('id_batalha', db.String(36), db.ForeignKey('batalha.id'), nullable=True)
 
 
 class Disciplina(db.Model):

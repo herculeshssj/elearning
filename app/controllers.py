@@ -45,12 +45,8 @@ def token_required(f):
     return decorator
 
 
-# Registra a atividade do usuário na API sem a informação de batalha
-def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao):
-    registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao, batalhaId=None)
-
 # Registra a atividade do usuário na API
-def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao, batalhaId=None):
+def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao):
     try:
         # Registrando o login do usuário
         atividade = Atividade(id=str(uuid.uuid4()), escolaId=escolaId, pessoaId=pessoaId,
@@ -58,8 +54,7 @@ def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao
                             conquistaId=conquistaId,
                             dataHora=datetime.datetime.utcnow(),
                             acao=acao,
-                            observacao=observacao,
-                            batalhaId=batalhaId)
+                            observacao=observacao)
         db.session.add(atividade)
         db.session.commit()
     except Exception as e:
@@ -109,18 +104,28 @@ def autenticar_usuario():
 @app.route('/elearning/autentica/metabase', methods=['POST'])
 def autenticar_usuario_metabase():
     auth = request.get_json()
-    usuario = auth['username']
+    #usuario = auth['username']
     metabase_secret_key = auth['metabase_key']
+    object_type = auth['object_type']
+    object_id = auth['object_id']
 
     try:
 
-        payload = {
-            "resource": {"question": 294},
-            "params": {
-                "usuario": usuario
-            },
-            "exp": round(time.time()) + (60 * 10) # 10 minute expiration
-        }
+        if (object_type == 'question'):
+            payload = {
+                "resource": {"question": object_id},
+                "params": {                     
+                },
+                "exp": round(time.time()) + (60 * 10) # 10 minute expiration
+            }
+        else:
+            payload = {
+                "resource": {"dashboard": object_id},
+                "params": {                    
+                },
+                "exp": round(time.time()) + (60 * 10) # 10 minute expiration
+            }
+
         token = jwt.encode(payload, metabase_secret_key, algorithm="HS256")
 
         print(payload)

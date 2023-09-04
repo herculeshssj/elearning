@@ -91,6 +91,8 @@ class Atividade(db.Model):
 class Disciplina(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     nome = db.Column(db.String(100), nullable=False)
+    descricao = db.Column(db.String(1000), nullable=True)
+    imagem = db.Column(db.String(1000), nullable=True)
     escolaId = db.Column('id_escola', db.String(36), db.ForeignKey('escola.id'), nullable=False)
 
 

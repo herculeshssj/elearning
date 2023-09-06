@@ -1,7 +1,7 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required
-from app.models import Disciplina
+from app.models import Disciplina, ProfessorDisciplina
 import uuid
 
 # Define the blueprint: 'disciplina', set its url prefix: app.url/auth
@@ -26,6 +26,17 @@ def disciplina_listar(current_user):
     disciplinas = Disciplina.query.filter_by(escolaId=current_user.escolaId).all()
     resultado = []
     for disciplina in disciplinas:
+
+        # Verifica se a disciplina contém professor
+        """
+        O código abaixo ficará comentado até chegar a fase de entrada em produção do sistema.
+        """
+        """
+        professorDisciplina = ProfessorDisciplina.query.filter_by(disciplinaId=disciplina.id).first()
+        if professorDisciplina is None:
+            continue
+        """
+
         resultado.append(
             {
                 "id": disciplina.id,

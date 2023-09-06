@@ -22,6 +22,7 @@ class StatusDesafio(enum.Enum):
 
 
 class StatusDesafioAluno(enum.Enum):
+    NaoAceito = 'NAO_ACEITO'
     Aceito = 'ACEITO'
     Corrigir = 'CORRIGIR'
     Concluido = 'CONCLUIDO'
@@ -68,6 +69,7 @@ class Acao(enum.Enum):
     ExcluirBatalha = 'EXCLUIR_BATALHA'
     AdicionarDesafioBatalha = 'ADICIONAR_DESAFIO_BATALHA'
     RemoverDesafioBatalha = 'REMOVER_DESAFIO_BATALHA'
+    FaseDesafio = 'FASE_DESAFIO'
 
 
 

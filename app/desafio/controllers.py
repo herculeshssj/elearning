@@ -21,14 +21,8 @@ def buscar_todos_desafios_disponiveis(current_user):
     if desafios is not None:
         for desafio in desafios:
 
-            ### REFATORADO ###
-            # Caso o desafio tenha sido aceito pelo aluno, o mesmo não aparece na lista geral de desafios
-
-            # [DEPRECATED] Recupera o status do desafio caso o mesmo tenha sido aceito
+            # Caso o desafio tenha sido aceito pelo aluno, o mesmo não aparece na lista geral de desafios            
             pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
-            statusDesafioAluno = 0
-            #if pessoaDesafio is not None:
-            #    statusDesafioAluno = pessoaDesafio.statusDesafioAluno
             if pessoaDesafio is not None:
                 continue
 
@@ -58,7 +52,7 @@ def buscar_todos_desafios_disponiveis(current_user):
             dados['turmaId'] = desafio.turmaId
             dados['turma'] = turma.nome
             dados['pontuacao'] = int(desafioAtributo.valorAtributo)
-            dados['statusDesafioAluno'] = statusDesafioAluno
+            dados['statusDesafioAluno'] = StatusDesafioAluno.NaoAceito.value
             dados['nivelDificuldade'] = desafio.nivelDificuldade
 
             resultado.append(dados)

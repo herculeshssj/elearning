@@ -409,3 +409,125 @@ def buscar_todos_desafios_aluno_por_status(current_user, status):
             'sucesso': False,
             'mensagem': 'Nenhum desafio encontrado!'
         })
+
+
+# Recupera todos os desafios disponíveis para uma determinada disciplina
+@mod_desafio.route('/desafios/disciplina/<idDisciplina>', methods=['GET'])
+@token_required
+def buscar_todos_desafios_por_disciplina(current_user, idDisciplina):
+    pass
+
+    # Traz todos os desafios da disciplina que foram publicados pelos professores
+    desafiosDisciplina = Desafio.query.filter_by(disciplinaId=idDisciplina, statusDesafio=StatusDesafio.Publicado.value).all()
+
+    resultado = []
+    if desafiosDisciplina is not None:
+        for desafio in desafiosDisciplina:
+            # Verifica se o desafio já foi aceito pelo aluno, para poder removê-lo da listagem
+            pessoaDesafio = PessoaDesafio.query.filter_by(desafioId=desafio.id, pessoaId=current_user.id).first()
+            if pessoaDesafio is not None:
+                continue
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            # Monta o dicionário de dados
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = StatusDesafioAluno.NaoAceito.value
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
+
+            resultado.append(dados)
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                    acao=Acao.FaseDesafio.value, desafioId=None, observacao=None)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['pontuacao'], reverse=True)
+        })
+
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+
+
+    """
+    # Traz todos os desafios aceitos pelo aluno
+    desafiosAceitos = PessoaDesafio.query.filter_by(pessoaId=current_user.id).all()
+
+    resultado = []
+    if desafiosAceitos is not None:
+        for desafioAceito in desafiosAceitos:
+            # Se o desafio foi rejeitado, o mesmo não aparece mais para o aluno
+            if desafioAceito.statusDesafioAluno == StatusDesafioAluno.Rejeitado.value:
+                continue
+
+            # Traz as informações do desafio
+            desafio = Desafio.query.filter_by(id=desafioAceito.desafioId).first()
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['statusDesafioAluno'] = desafioAceito.statusDesafioAluno
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafioAluno'])
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })
+    """

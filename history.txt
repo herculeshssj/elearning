@@ -1,0 +1,235 @@
+    1  dnf update
+    2  dnf install git libpq-devel gcc python3-devel nano postgresql
+    3  exit
+    4  ls
+    5  cd ..
+    6  ls
+    7  cd home/
+    8  ls
+    9  cd /root/
+   10  ls
+   11  dnf update
+   12  ls -la
+   13  cd .ssh/
+   14  ls
+   15  git
+   16  cd ..
+   17  git clone git@github.com:herculeshssj/elearning.git
+   18  chmod 400 .ssh/id_rsa
+   19  git clone git@github.com:herculeshssj/elearning.git
+   20  exit
+   21  git status
+   22  python -V
+   23  dnf search python
+   24  python3 -V
+   25  python3 -m venv venv
+   26  ls
+   27  cd venv/bin/
+   28  ls
+   29  chmod 755 activate
+   30  cd ..
+   31  ./venv/bin/activate 
+   32  python3 -m pip install -r requirements.txt 
+   33  python3 -m pip install --upgrade pip
+   34  cat /etc/hosts
+   35  nano /etc/hosts
+   36  python3 run.py 
+   37  git status
+   38  git reset --hard HEAD
+   39  git checkout development
+   40  git status
+   41  git commit -m "Teste de deploy da aplicação"
+   42  git add .
+   43  git commit -m "Teste de deploy da aplicação"
+   44  git push origin development
+   45  git checkout main
+   46  git rebase origin/development
+   47  git status
+   48  git rebase origin/main
+   49  git status
+   50  git log --oneline --graph
+   51  git push origin main
+   52  git checkout development
+   53  git status
+   54  git commit -m "Atualizado a versão no Python na imagem Docker"
+   55  git add .
+   56  git commit -m "Atualizado a versão no Python na imagem Docker"
+   57  git push origin development
+   58  git checkout main
+   59  git rebase origin/development
+   60  git rebase origin/main
+   61  git status
+   62  git push origin main
+   63  git checkout development
+   64  git status
+   65  git push origin master
+   66  git remote -v
+   67  git branch -a
+   68  git push origin development
+   69  git checkout main
+   70  git rebase origin/development
+   71  git rebase origin/main
+   72  git status
+   73  git push origin main
+   74  git checkout development
+   75  git checkout main
+   76  git rebase origin/development
+   77  git rebase origin/main
+   78  git push origin main
+   79  git checkout development
+   80  python3 run.py 
+   81  git status
+   82  git log --oneline --graph
+   83  git checkout main
+   84  git rebase origin/development
+   85  git rebase origin/main
+   86  git push origin main
+   87  git checkout development
+   88  git status
+   89  git checkout main
+   90  git rebase origin/development
+   91  git rebase origin/main
+   92  git status
+   93  git log --oneline --graph
+   94  git push origin main
+   95  git checkout development
+   96  git status
+   97  git log --oneline --graph
+   98  git checkout main
+   99  git rebase origin/development
+  100  git rebase origin/main
+  101  git push origin main
+  102  git checkout development
+  103  git log --oneline --graph
+  104  git checkout main
+  105  git rebase origin/development
+  106  git rebase origin/main
+  107  git status
+  108  git push origin main
+  109  git checkout development
+  110  git status
+  111  dnf update
+  112  git status
+  113  git pull
+  114  git status
+  115  git commit -m "Inclusão de entidade para registrar batalha aceita pelo aluno"
+  116  git commit -a -m "Inclusão de entidade para registrar batalha aceita pelo aluno"
+  117  git status
+  118  git commit -a -m "Refatorando os controllers"
+  119  git status
+  120  git push origin development
+  121  git status
+  122  git pull
+  123  git status
+  124  git add .
+  125  git commit -m "Melhorando a geração do token JWT para autenticar no Metabase"
+  126  git pull
+  127  git checkout main
+  128  git rebase origin/development
+  129  git rebase origin/main
+  130  git status
+  131  git log --oneline --graph
+  132  git push origin main
+  133  git checkout development
+  134  git status
+  135  git log --oneline --graph
+  136  git push origin development
+  137  git checkout main
+  138  git rebase origin/development
+  139  git rebase origin/main
+  140  git log --oneline --graph
+  141  git push origin main
+  142  git checkout development
+  143  git status
+  144  git commit -a -m "Desativando por enquanto o blueprint batalha"
+  145  git push origin development
+  146  git checkout main
+  147  git rebase origin/development
+  148  git rebase origin/main
+  149  git status
+  150  git push origin main
+  151  git checkout development
+  152  git status
+  153  git commit -a -m "Comentando parâmetro não utilizado"
+  154  git push origin development
+  155  git checkout main
+  156  git rebase origin/development
+  157  git rebase origin/main
+  158  git push origin main
+  159  git checkout development
+  160  git status
+  161  git branch -a
+  162  git log --oneline --graph
+  163  git checkout main
+  164  git log --oneline --graph
+  165  git checkout development
+  166  exit
+  167  source /root/elearning/venv/bin/activate
+  168  ls
+  169  cd Scripts/
+  170  ls
+  171  ./dump-db-producao.sh 
+  172  pg_dump -h
+  173  pg_dump --help
+  174  ./dump-db-producao-pg_local.sh 
+  175  ls
+  176  ./restore-db-desenvolvimento-pg_local.sh 
+  177  pwd
+  178  cd ~/elearning/
+  179  git status
+  180  git checkout main
+  181  git rebase origin/development
+  182  git rebase origin/main
+  183  git status
+  184  git log --oneline --graph
+  185  git push origin main
+  186  git checkout development
+  187  git status
+  188  git log --oneline --graph
+  189  git status
+  190  git pull
+  191  git status
+  192  git log --oneline --graph
+  193  ls
+  194  python run.py 
+  195  history
+  196  python3 run.py 
+  197  python3 -m pip install -r requirements.txt
+  198  pip install --upgrade pip
+  199  python3 run.py 
+  200  git status
+  201  git commit -a -m "Inclusão dos campos 'descricao' e 'imagem'"
+  202  git status
+  203  git push origin development
+  204  git checkout main
+  205  git rebase origin/development
+  206  git rebase origin/main
+  207  git status
+  208  git push origin main
+  209  git checkout development
+  210  git status
+  211  git pull
+  212  exit
+  213  source /root/elearning/venv/bin/activate
+  214  git status
+  215  git pull
+  216  cd Scripts/
+  217  ls
+  218  ./dump-db-producao-pg_local.sh 
+  219  ls
+  220  ./restore-db-desenvolvimento-pg_local.sh 
+  221  ls -lh
+  222  cd ..
+  223  python3 run.py 
+  224  git status
+  225  git push origin development
+  226  git checkout main
+  227  git rebase origin/development
+  228  git rebase origin/main
+  229  git status
+  230  git log --oneline --graph
+  231  git push origin main
+  232  git checkout development
+  233  history
+  234  ls
+  235  history >> history.txt

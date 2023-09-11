@@ -11,7 +11,7 @@ create table batalha_desafio(
     id varchar(36) default generate_uuid(),
     id_batalha varchar(36) not null,
     id_desafio varchar(36) not null,
-    primary ley (id)
+    primary key (id)
 );
 
 alter table batalha_desafio add constraint fk_batalha_desafio_batalha foreign key(id_batalha) references batalha(id);
@@ -22,7 +22,7 @@ create table batalha_conquista(
     id varchar(36) default generate_uuid(),
     id_batalha varchar(36) not null,
     id_conquista varchar(36) not null,
-    primary ley (id)
+    primary key (id)
 );
 
 alter table batalha_conquista add constraint fk_batalha_conquista_batalha foreign key(id_batalha) references batalha(id);
@@ -35,7 +35,7 @@ create table batalha_aluno(
     id_batalha varchar(36) not null,
     id_pessoa varchar(36) not null,
     status_batalha varchar(15) not null,
-    primary ley (id)
+    primary key (id)
 );
 
 alter table batalha_aluno add constraint fk_batalha_aluno_batalha foreign key(id_batalha) references batalha(id);

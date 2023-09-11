@@ -1,4 +1,5 @@
 eclipse.preferences.version=1
+encoding//Scripts/V20230911203400__Batalhas.sql=UTF-8
 encoding//Scripts/create-database-pgsql.sql=UTF-8
 encoding//Scripts/draft-development.sql=ISO-8859-1
 encoding//Scripts/initialize-database-pssql.sql=UTF-8

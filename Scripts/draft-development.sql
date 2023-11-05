@@ -606,3 +606,16 @@ alter table conquista add column detalhes text null;
 -- Inclusão da coluna id_conquista na tabela atividade
 alter table atividade add column id_conquista varchar(36) null;
 alter table atividade add constraint fk_conquista_atividade foreign key(id_conquista) references conquista(id);
+
+
+/***** Batalhas *****/
+select * from batalha b ;
+select * from batalha_aluno ba ;
+select * from batalha_conquista bc ;
+select * from batalha_desafio bd ;
+
+select * from atividade a order by data_hora desc;
+
+
+
+

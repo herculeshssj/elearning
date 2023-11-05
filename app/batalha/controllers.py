@@ -1,10 +1,7 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Desafio, DesafioAtributo, Acao, Atributo
-from app.models import Pessoa, StatusDesafioAluno
-from app.models import PessoaDesafio, PessoaAtributo
-from app.models import Conquista, Carrinho, HistoricoCompra
+from app.models import Batalha, StatusBatalha, Acao
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha', set its url prefix: app.url/auth
@@ -53,7 +50,7 @@ GET - /batalhas/status/<statusBatalha> - lista todas as batalhas a partir do seu
 """
 @mod_batalha.route('/batalhas/status/<statusBatalha>', methods=['GET'])
 @token_required
-def listar_batalhas(current_user, statusBatalha):
+def listar_batalhas_por_status(current_user, statusBatalha):
     pass
 
 
@@ -63,7 +60,46 @@ POST - /batalha - cadastra uma batalha
 @mod_batalha.route('/batalha', methods=['POST'])
 @token_required
 def cadastrar_batalha(current_user):
-    pass
+    try:
+        
+        # Salva o conteúdo do request
+        data = request.get_json()
+
+        # Valida o preenchimento dos campos obrigatórios
+        if data['descricao'] is None or len(data['descricao']) == 0:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Informe detalhes sobre a batalha!'
+            })
+        
+        # Define o status da batalha
+        statusBatalha = StatusBatalha.Cadastrado.value
+
+        # Seta os valores da nova batalha
+        batalhaId = str(uuid.uuid4())
+        novaBatalha = Batalha(id=batalhaId, descricao=data['descricao'], statusBatalha=statusBatalha)
+
+        # Salva os dados na base
+        db.session.add(novaBatalha)
+        db.session.commit()
+
+        # Registra a atividade do usuário
+        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.CadastrarBatalha.value, desafioId=None, observacao=None, batalhaId=batalhaId)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Batalha cadastrada com sucesso!'
+        })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
+
 
 
 """
@@ -72,7 +108,74 @@ PUT - /batalha/<id> - altera uma batalha
 @mod_batalha.route('/batalha/<idBatalha>', methods=['PUT'])
 @token_required
 def alterar_batalha(current_user, idBatalha):
-    pass
+    try:
+
+        # Salva o conteúdo do request
+        data = request.get_json()
+
+        # Busca a batalha
+        batalha = Batalha.query.filter(Batalha.id == idBatalha, Batalha.statusBatalha != StatusBatalha.Excluido.value).first()
+
+        # Verifica qual status foi informado
+        switcher = {
+            'CADASTRADO': StatusBatalha.Cadastrado.value,
+            'ATIVO': StatusBatalha.Ativo.value,
+            'ENCERRADO': StatusBatalha.Encerrado.value
+        }
+        statusBatalha = switcher.get(data['statusBatalha'], StatusBatalha.Cadastrado.value)
+
+        if batalha is not None:
+
+            # Seta os novos atributos na batalha
+            batalha.descricao = data['descricao']
+            batalha.statusBatalha = statusBatalha
+
+            # Salva as alterações na base
+            db.session.merge(batalha)
+            db.session.commit()
+
+            # Verifica o status da batalha para poder determinar qual atividade registrar
+            # e retornar a mensagem de retorno adequada.
+            if statusBatalha == StatusBatalha.Cadastrado.value:
+                registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.AlterarBatalha.value, desafioId=None, observacao=None, batalhaId=batalha.id)
+                
+                return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Batalha alterada com sucesso!'
+                })
+                
+            elif statusBatalha == StatusBatalha.Ativo.value:
+                registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.AtivarBatalha.value, desafioId=None, observacao=None, batalhaId=batalha.id)
+                
+                return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Batalha ativada com sucesso!'
+                })
+            
+            else:
+                registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.EncerrarBatalha.value, desafioId=None, observacao=None, batalhaId=batalha.id)
+            
+                return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Batalha encerrada com sucesso!'
+                })            
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """
@@ -81,7 +184,42 @@ DELETE - /batalha/<id> - exclui uma batalha
 @mod_batalha.route('/batalha/<idBatalha>', methods=['DELETE'])
 @token_required
 def excluir_batalha(current_user, idBatalha):
-    pass
+    try:
+
+        # Busca a batalha
+        batalha = Batalha.query.filter_by(id=idBatalha).first()
+
+        if batalha is not None:
+
+            # Seta o status de excluído na batalha
+            batalha.statusBatalha = StatusBatalha.Excluido.value
+
+            # Salva as alterações na base
+            db.session.merge(batalha)
+            db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.ExcluirBatalha.value, desafioId=None, observacao=None, batalhaId=batalha.id)
+                
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalha excluída com sucesso!'
+            })         
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

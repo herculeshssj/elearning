@@ -17,6 +17,7 @@ POST - /batalha - cadastra uma batalha
 PUT - /batalha/<id> - altera uma batalha
 DELETE - /batalha/<id> - exclui uma batalha
 
+GET - /batalha/<idBatalha>/desafio - lista todos os desafios vinculados a batalha
 POST - /batalha/<idBatalha>/desafio/<idDesafio> - adiciona um desafio a uma batalha
 DELETE - /batalha/<idBatalha>/desafio/<idDesafio> - remove um desafio de uma batalha
 """

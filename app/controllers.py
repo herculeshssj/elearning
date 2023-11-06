@@ -44,17 +44,6 @@ def token_required(f):
 
     return decorator
 
-
-# Registra a atividade do usuário na API - método sobrecarregado
-def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao):
-    registrar_atividade_usuario(escolaId=escolaId, 
-                                pessoaId=pessoaId, 
-                                desafioId=desafioId, 
-                                conquistaId=conquistaId, 
-                                acao=acao, 
-                                observacao=observacao, 
-                                batalhaId=None)
-
 # Registra a atividade do usuário na API
 def registrar_atividade_usuario(escolaId, pessoaId, desafioId, conquistaId, acao, observacao, batalhaId):
     try:
@@ -92,7 +81,7 @@ def autenticar_usuario():
                             app.config['SECRET_KEY'], "HS512")
 
             # Registrando o login do usuário
-            registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, conquistaId=None, observacao=None)
+            registrar_atividade_usuario(escolaId=auth['escola'], pessoaId=usuario.id, acao=Acao.Login.value, desafioId=None, conquistaId=None, observacao=None, batalhaId=None)
 
             return jsonify({
                 'sucesso': True,

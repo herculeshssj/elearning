@@ -85,7 +85,7 @@ def visualizar_desafio_a_corrigir(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                    acao=Acao.VisualizarDesafio.value, desafioId=desafio.id, observacao=None)
+                                    acao=Acao.VisualizarDesafio.value, desafioId=desafio.id, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,
@@ -150,7 +150,7 @@ def concluir_desafio_a_corrigir(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+                                    acao=Acao.ConcluirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,
@@ -200,7 +200,7 @@ def rejeitar_desafio_a_corrigir(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+                                    acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,

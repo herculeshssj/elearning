@@ -146,7 +146,7 @@ def buscar_desafio(current_user, idDesafio):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, desafioId=desafio.id, 
-                                    conquistaId=None, acao=Acao.VisualizarDesafio.value, observacao=None)
+                                    conquistaId=None, acao=Acao.VisualizarDesafio.value, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,
@@ -179,7 +179,7 @@ def aceitar_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                        acao=Acao.AceitarDesafio.value, desafioId=idDesafio, observacao=None)
+                                        acao=Acao.AceitarDesafio.value, desafioId=idDesafio, observacao=None, batalhaId=None)
 
             return jsonify({
                 'sucesso': True,
@@ -220,7 +220,7 @@ def concluir_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                        acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+                                        acao=Acao.CorrigirDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None, batalhaId=None)
 
             return jsonify({
                 'sucesso': True,
@@ -261,7 +261,7 @@ def rejeitar_desafio(current_user, idDesafio):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                        acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None)
+                                        acao=Acao.RejeitarDesafio.value, desafioId=alterarDesafio.desafioId, observacao=None, batalhaId=None)
 
             return jsonify({
                 'sucesso': True,
@@ -455,7 +455,7 @@ def buscar_todos_desafios_por_disciplina(current_user, idDisciplina):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                    acao=Acao.FaseDesafio.value, desafioId=None, observacao=None)
+                                    acao=Acao.FaseDesafio.value, desafioId=None, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,

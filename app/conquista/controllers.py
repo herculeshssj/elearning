@@ -95,7 +95,7 @@ def efetuar_compras_itens_carrinho_compras(current_user):
 
             # Registra a atividade
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.EfetuarCompra.value, desafioId=None, conquistaId=None, observacao=None)
+                                        acao=Acao.EfetuarCompra.value, desafioId=None, conquistaId=None, observacao=None, batalhaId=None)
 
             return jsonify({
                     'sucesso': True,
@@ -146,7 +146,7 @@ def buscar_historico_conquistas(current_user):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.VisualizarHistorico.value , desafioId=None, conquistaId=None, observacao=None)
+                                        acao=Acao.VisualizarHistorico.value , desafioId=None, conquistaId=None, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,
@@ -186,7 +186,7 @@ def excluir_todos_itens_carrinho_compras(current_user):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.LimparCarrinho.value, desafioId=None, conquistaId=None, observacao=None)
+                                        acao=Acao.LimparCarrinho.value, desafioId=None, conquistaId=None, observacao=None, batalhaId=None)
             
         return jsonify({
                 'sucesso': True,
@@ -231,7 +231,7 @@ def buscar_todos_itens_carrinho_compras(current_user):
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.VisualizarCarrinho.value, desafioId=None, conquistaId=None, observacao=None)
+                                        acao=Acao.VisualizarCarrinho.value, desafioId=None, conquistaId=None, observacao=None, batalhaId=None)
 
         return jsonify({
             'sucesso': True,
@@ -269,7 +269,7 @@ def remover_item_carrinho_compras(current_user, idConquista):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.ConquistaRemover, desafioId=None, conquistaId=idConquista, observacao=None)
+                                        acao=Acao.ConquistaRemover, desafioId=None, conquistaId=idConquista, observacao=None, batalhaId=None)
             
             return jsonify({
                     'sucesso': True,
@@ -346,7 +346,7 @@ def adicionar_item_carrinho_compras(current_user, idConquista):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id,
-                                        acao=Acao.ConquistaAdicionar.value, desafioId=None, conquistaId=idConquista, observacao=None)
+                                        acao=Acao.ConquistaAdicionar.value, desafioId=None, conquistaId=idConquista, observacao=None, batalhaId=None)
             
             return jsonify({
                     'sucesso': True,

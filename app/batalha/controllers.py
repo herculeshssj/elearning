@@ -1,7 +1,8 @@
 from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
-from app.models import Batalha, StatusBatalha, Acao
+from app.models import Batalha, Acao, Desafio, BatalhaDesafio
+from app.models import StatusBatalha, StatusDesafio
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha', set its url prefix: app.url/auth
@@ -256,12 +257,69 @@ def excluir_batalha(current_user, idBatalha):
 
 
 """
-POST - /batalha/<id>/desafio - adiciona um desafio a uma batalha
+POST - /batalha/<idBatalha>/desafio/<idDesafio> - adiciona um desafio a uma batalha
 """
 @mod_batalha.route('/batalha/<idBatalha>/desafio/<idDesafio>', methods=['POST'])
 @token_required
 def adicionar_desafio_a_batalha(current_user, idBatalha, idDesafio):
-    pass
+    try:
+        
+        # Busca a batalha
+        batalha = Batalha.query.filter_by(id=idBatalha).first()
+        if batalha is not None:
+            
+            # Busca o desafio. O mesmo precisa estar cadastrado ou publicado
+            desafio = db.session.query(Desafio).filter(Desafio.id == idDesafio,
+                Desafio.statusDesafio.in_([StatusDesafio.Cadastrado.value, StatusDesafio.Publicado.value])
+            ).first()
+
+            if desafio is not None:
+
+                # Verifica se o desafio já foi adicionado na batalha
+                batalhaDesafio = BatalhaDesafio.query.filter_by(batalhaId=idBatalha, desafioId=idDesafio).first()
+                if batalhaDesafio is not None:
+                    return jsonify({
+                        'sucesso': False,
+                        'mensagem': 'Desafio já adicionado na batalha!'
+                    }) 
+                
+                # Cria um novo objeto BatalhaDesafio
+                batalhaDesafioId = str(uuid.uuid4())
+                novoBatalhaDesafio = BatalhaDesafio(id=batalhaDesafioId, batalhaId=batalha.id, desafioId=desafio.id)
+
+                # Salva os dados na base
+                db.session.add(novoBatalhaDesafio)
+                db.session.commit()
+
+                # Registra a atividade do usuário
+                registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.AdicionarDesafioBatalha.value, desafioId=desafio.id, observacao=None, 
+                                batalhaId=batalha.id)
+                
+                return jsonify({
+                    'sucesso': True,
+                    'mensagem': 'Desafio adicionado a batalha com sucesso!'
+                })  
+
+            else:
+                return jsonify({
+                    'sucesso': False,
+                    'mensagem': 'Desafio não encontrado!'
+                })    
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

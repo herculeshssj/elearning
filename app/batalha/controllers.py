@@ -323,10 +323,37 @@ def adicionar_desafio_a_batalha(current_user, idBatalha, idDesafio):
 
 
 """
-DELETE - /batalha/<id>/desafio/<id> - remove um desafio de uma batalha
+DELETE - /batalha/<idBatalha>/desafio/<idDesafio> - remove um desafio de uma batalha
 """
 @mod_batalha.route('/batalha/<idBatalha>/desafio/<idDesafio>', methods=['DELETE'])
 @token_required
 def remover_desafio_de_batalha(current_user, idBatalha, idDesafio):
-    pass
+    try:
 
+        # Busca a BatalhaDesafio de acordo com os IDs informados
+        batalhaDesafio = BatalhaDesafio.query.filter_by(batalhaId=idBatalha, desafioId=idDesafio).first()
+
+        if batalhaDesafio is not None:
+            
+            # Remove o registro e salva as alterações na base
+            db.session.delete(batalhaDesafio)
+            db.session.commit()
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Desafio removido da batalha com sucesso!'
+            }) 
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha e/ou desafio não encontrados!'
+            }) 
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })

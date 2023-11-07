@@ -610,9 +610,10 @@ alter table atividade add constraint fk_conquista_atividade foreign key(id_conqu
 
 /***** Batalhas *****/
 select * from batalha b ;
+select * from batalha_desafio bd ;
 select * from batalha_aluno ba ;
 select * from batalha_conquista bc ;
-select * from batalha_desafio bd ;
+
 
 select * from atividade a order by data_hora desc;
 

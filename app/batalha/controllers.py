@@ -3,6 +3,7 @@ from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Batalha, Acao, Desafio, BatalhaDesafio
 from app.models import StatusBatalha, StatusDesafio
+from app.models import Pessoa, Disciplina, Turma, Atributo, DesafioAtributo
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha', set its url prefix: app.url/auth
@@ -370,4 +371,116 @@ GET - /batalha/<idBatalha>/desafio - lista todos os desafios vinculados a batalh
 @mod_batalha.route('/batalha/<idBatalha>/desafio', methods=['GET'])
 @token_required
 def listar_batalhas_desafios(current_user, idBatalha):
-    pass
+    try:
+        
+        # Traz os desafios vinculados a batalha selecionada
+        desafiosBatalha = BatalhaDesafio.query.filter_by(batalhaId=idBatalha).all()
+
+        resultado = []
+        if desafiosBatalha is not None:
+            for desafioBatalha in desafiosBatalha:
+                # Busca o desafio
+                desafio = Desafio.query.filter_by(id=desafioBatalha.desafioId).first()
+
+                # Recupera o nome do professor
+                professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+                # Recupera a disciplina
+                disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+                # Recupera a turma
+                turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+                # Recupera a pontuação do desafio
+                atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+                desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+                dados = {}
+                dados['id'] = desafio.id
+                dados['professorId'] = desafio.professorId
+                dados['professor'] = professor.nome
+                dados['statusDesafio'] = desafio.statusDesafio
+                dados['disciplinaId'] = desafio.disciplinaId
+                dados['disciplina'] = disciplina.nome
+                dados['titulo'] = desafio.titulo
+                dados['descricao'] = desafio.descricao
+                dados['turmaId'] = desafio.turmaId
+                dados['turma'] = turma.nome
+                dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+                dados['nivelDificuldade'] = desafio.nivelDificuldade
+                dados['url'] = desafio.url
+                dados['dataExpiracao'] = desafio.dataExpiracao
+
+                resultado.append(dados)
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Desafios encontrados!',
+                'desafios': sorted(resultado, key=lambda d: d['statusDesafio'], reverse=False)
+            })
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Nenhum desafio encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
+
+
+
+    # Traz todos os desafios do professor de todas as suas turmas, removendo os desafios excluídos
+    desafios = db.session.query(Desafio).filter(Desafio.professorId == current_user.id,
+                                                Desafio.statusDesafio.notin_([StatusDesafio.Excluido.value])).all()
+
+    resultado = []
+    if desafios is not None:
+        for desafio in desafios:
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+            # Recupera a pontuação do desafio
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+            desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+            dados = {}
+            dados['id'] = desafio.id
+            dados['professorId'] = desafio.professorId
+            dados['professor'] = professor.nome
+            dados['statusDesafio'] = desafio.statusDesafio
+            dados['disciplinaId'] = desafio.disciplinaId
+            dados['disciplina'] = disciplina.nome
+            dados['titulo'] = desafio.titulo
+            dados['descricao'] = desafio.descricao
+            dados['turmaId'] = desafio.turmaId
+            dados['turma'] = turma.nome
+            dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+            dados['nivelDificuldade'] = desafio.nivelDificuldade
+            dados['url'] = desafio.url
+            dados['dataExpiracao'] = desafio.dataExpiracao
+
+            resultado.append(dados)
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Desafios encontrados!',
+            'desafios': sorted(resultado, key=lambda d: d['statusDesafio'], reverse=False)
+        })
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Nenhum desafio encontrado!'
+        })

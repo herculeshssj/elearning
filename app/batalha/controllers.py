@@ -339,6 +339,11 @@ def remover_desafio_de_batalha(current_user, idBatalha, idDesafio):
             db.session.delete(batalhaDesafio)
             db.session.commit()
 
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                            acao=Acao.RemoverDesafioBatalha.value, desafioId=idDesafio, observacao=None, 
+                            batalhaId=idBatalha)
+
             return jsonify({
                 'sucesso': True,
                 'mensagem': 'Desafio removido da batalha com sucesso!'
@@ -357,3 +362,12 @@ def remover_desafio_de_batalha(current_user, idBatalha, idDesafio):
             'sucesso': False,
             'mensagem': 'Erro: ' + e.__str__()
         })
+
+
+"""
+GET - /batalha/<idBatalha>/desafio - lista todos os desafios vinculados a batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>/desafio', methods=['GET'])
+@token_required
+def listar_batalhas_desafios(current_user, idBatalha):
+    pass

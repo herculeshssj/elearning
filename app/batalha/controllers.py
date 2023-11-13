@@ -258,6 +258,50 @@ def excluir_batalha(current_user, idBatalha):
 
 
 """
+GET - /batalha/<id> - obtém os dados de uma batalha
+"""
+@mod_batalha.route('/batalha/<idBatalha>', methods=['GET'])
+@token_required
+def obter_dados_batalha(current_user, idBatalha):
+    try:
+
+        # Busca a batalha
+        batalha = Batalha.query.filter_by(id=idBatalha).first()
+
+        if batalha is not None:
+
+            data = {
+                "id": batalha.id,
+                "descricao": batalha.descricao,
+                "statusBatalha": batalha.statusBatalha
+            }
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                acao=Acao.VisualizarBatalha.value, desafioId=None, observacao=None, batalhaId=batalha.id)
+                
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalha encontrada!',
+                'batalha': data
+            })       
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
+
+
+"""
 POST - /batalha/<idBatalha>/desafio/<idDesafio> - adiciona um desafio a uma batalha
 """
 @mod_batalha.route('/batalha/<idBatalha>/desafio/<idDesafio>', methods=['POST'])

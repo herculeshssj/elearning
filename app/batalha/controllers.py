@@ -72,7 +72,7 @@ def listar_batalhas_por_status(current_user, statusBatalha):
             return jsonify({
                 'sucesso': True,
                 'mensagem': 'Batalhas encontradas!',
-                'desafios': sorted(resultados, key=lambda d: d['descricao'])
+                'batalhas': sorted(resultados, key=lambda d: d['descricao'])
             })
 
         else:

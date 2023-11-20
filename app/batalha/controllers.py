@@ -58,7 +58,7 @@ def listar_batalhas_por_status(current_user, statusBatalha):
     try:
 
         # Traz todas as batalhas
-        batalhas = Batalha.query.filter_by(statusBatalha=statusBatalha).all()
+        batalhas = Batalha.query.filter_by(statusBatalha=statusBatalha, professorId=current_user.id).all()
 
         resultados = []
         if batalhas is not None:

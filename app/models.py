@@ -214,6 +214,9 @@ class Batalha(db.Model):
     id = db.Column(db.String(36), primary_key=True)
     descricao = db.Column(db.String(100), nullable=False)
     statusBatalha = db.Column('status_batalha', db.String(15), nullable=False)
+    professorId = db.Column('id_pessoa', db.String(36), db.ForeignKey('pessoa.id'), nullable=False)
+    disciplinaId = db.Column('id_disciplina', db.String(36), db.ForeignKey('disciplina.id'), nullable=False)
+    turmaId = db.Column('id_turma', db.String(36), db.ForeignKey('turma.id'), nullable=True)
 
 
 class BatalhaDesafio(db.Model):

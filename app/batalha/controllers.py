@@ -63,10 +63,26 @@ def listar_batalhas_por_status(current_user, statusBatalha):
         resultados = []
         if batalhas is not None:
             for batalha in batalhas:
+
+                # Recupera o nome do professor
+                professor = Pessoa.query.filter_by(id=batalha.professorId).first()
+
+                # Recupera a disciplina
+                disciplina = Disciplina.query.filter_by(id=batalha.disciplinaId).first()
+
+                # Recupera a turma
+                turma = Turma.query.filter_by(id=batalha.turmaId).first()
+
                 dados = {}
                 dados['id'] = batalha.id
                 dados['descricao'] = batalha.descricao
                 dados['statusBatalha'] = batalha.statusBatalha
+                dados['professorId'] = batalha.professorId
+                dados['professor'] = professor.nome
+                dados['disciplinaId'] = batalha.disciplinaId
+                dados['disciplina'] = disciplina.nome
+                dados['turmaId'] = batalha.turmaId
+                dados['turma'] = turma.nome
 
                 resultados.append(dados)
             

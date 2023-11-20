@@ -4,6 +4,7 @@ from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Batalha, Acao, Desafio, BatalhaDesafio
 from app.models import StatusBatalha, StatusDesafio
 from app.models import Pessoa, Disciplina, Turma, Atributo, DesafioAtributo
+from app.models import ProfessorDisciplina, ProfessorTurma
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha', set its url prefix: app.url/auth
@@ -113,6 +114,14 @@ def cadastrar_batalha(current_user):
         # Seta os valores da nova batalha
         batalhaId = str(uuid.uuid4())
         novaBatalha = Batalha(id=batalhaId, descricao=data['descricao'], statusBatalha=statusBatalha)
+        
+        # Recupera e seta o ID da turma e o ID da disciplina na batalha
+        professorDisciplina = ProfessorDisciplina.query.filter_by(professorId=current_user.id).first()
+        professorTurma = ProfessorTurma.query.filter_by(professorId=current_user.id).first()
+
+        novaBatalha.professorId = professorDisciplina.professorId
+        novaBatalha.disciplinaId = professorDisciplina.disciplinaId
+        novaBatalha.turmaId = professorTurma.turmaId
 
         # Salva os dados na base
         db.session.add(novaBatalha)

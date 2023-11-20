@@ -295,10 +295,25 @@ def obter_dados_batalha(current_user, idBatalha):
 
         if batalha is not None:
 
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=batalha.professorId).first()
+
+            # Recupera a disciplina
+            disciplina = Disciplina.query.filter_by(id=batalha.disciplinaId).first()
+
+            # Recupera a turma
+            turma = Turma.query.filter_by(id=batalha.turmaId).first()
+
             data = {
                 "id": batalha.id,
                 "descricao": batalha.descricao,
-                "statusBatalha": batalha.statusBatalha
+                "statusBatalha": batalha.statusBatalha,
+                "professor": professor.nome,
+                "professorId": professor.id,
+                "disciplina": disciplina.nome,
+                "disciplinaId": disciplina.id,
+                "turma": turma.nome,
+                "turmaId": turma.id
             }
 
             # Registra a atividade do usuário

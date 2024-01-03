@@ -24,7 +24,7 @@ Pelo Visual Studio Code, conecte no container usando a extensão "Dev Containers
 Abra um novo terminal no VSCode, atualize a lista de pacotes do Fedora, e instale os pacotes listados abaixo:
 
 ```
-dnf update -y && dnf install -y git libpq-devel gcc make python3-pip python3-devel
+dnf update -y && dnf install -y git libpq-devel gcc make python3-pip python3-devel postgresql
 ```
 
 Terminada a instalação, faça o clone do repositório:

@@ -1,7 +1,6 @@
 #!/bin/bash
 
 echo "Fazendo restore da base 'elearning' no ambiente de desenvolvimento..."
-export PGPASSWORD="eL3*rn!ngE1e4rn$ng"
-pg_restore -U elearning -h elearning-db -w -v -c --if-exists -O -d elearning elearning.backup
+docker run --rm --net=host -e PGPASSWORD='eL3*rn!ngE1e4rn$ng' -v "$PWD":/backup postgres:15 pg_restore -U elearning -h elearning-db -W -v -c --if-exists -O -d elearning /backup/elearning.backup
 
 echo "Restauração finalizada!"

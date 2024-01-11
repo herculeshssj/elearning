@@ -186,6 +186,15 @@ def alterar_batalha(current_user, idBatalha):
 
         if batalha is not None:
 
+            # Verifica se a batalha ativa possui desafios vinculados a ela
+            if statusBatalha == StatusBatalha.Ativo.value:
+                batalhasDesafio = BatalhaDesafio.query.filter(BatalhaDesafio.batalhaId == idBatalha).all()
+                if len(batalhasDesafio) == 0:
+                    return jsonify({
+                        'sucesso': False,
+                        'mensagem': 'Nenhum desafio adicionado à batalha!'
+                    })
+
             # Seta os novos atributos na batalha
             batalha.descricao = data['descricao']
             batalha.statusBatalha = statusBatalha

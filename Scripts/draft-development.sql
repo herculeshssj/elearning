@@ -620,3 +620,22 @@ select * from atividade a order by data_hora desc;
 
 
 
+/*** Adicionar e remover desafios das batalhas ***/
+select * from desafio d ;
+select * from batalha b ;
+select * from batalha_desafio bd ;
+
+select d.* from desafio d inner join batalha_desafio bd on bd.id_desafio = d.id 
+where bd.id_batalha <> '';
+
+select d.* from desafio d left join batalha_desafio bd on d.id = bd.id_desafio where bd.id_batalha <> '334fb95e-29a6-4e31-9c84-9e89f8a934ac';
+
+select * from desafio d ;
+select * from batalha_desafio bd ;
+
+select d.* from desafio d, batalha_desafio bd where d.id = id bd.id_batalha <> '334fb95e-29a6-4e31-9c84-9e89f8a934ac';
+
+
+
+
+

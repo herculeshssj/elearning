@@ -1,104 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <diagram version="1" name="eLearning - DER.erd">
 	<entities>
-		<data-source id="postgres-jdbc-17d307debaa-ac6d99de78a43c3">
-			<entity id="1" name="aluno_turma" fq-name="public.aluno_turma" order="0" x="40" y="40">
+		<data-source id="postgres-jdbc-17d23a6ee30-1a28d3247980b24e">
+			<entity id="1" name="aluno_turma" fq-name="public.aluno_turma" order="0" font="Segoe UI:9:0" x="322" y="325">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="2" name="atividade" fq-name="public.atividade" order="1" x="680" y="260">
+			<entity id="2" name="atividade" fq-name="public.atividade" order="1" border-width="3" font="Segoe UI:9:0" x="20" y="735">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="3" name="atributo" fq-name="public.atributo" order="2" x="1600" y="1220">
+			<entity id="3" name="atributo" fq-name="public.atributo" order="2" font="Segoe UI:9:0" x="642" y="1209">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="4" name="carrinho" fq-name="public.carrinho" order="3" x="1400" y="1000">
+			<entity id="4" name="batalha" fq-name="public.batalha" order="3" font="Segoe UI:9:0" x="322" y="20">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="5" name="conquista" fq-name="public.conquista" order="4" border-width="3" x="780" y="980">
+			<entity id="5" name="batalha_aluno" fq-name="public.batalha_aluno" order="4" font="Segoe UI:9:0" x="20" y="470">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="6" name="desafio" fq-name="public.desafio" order="5" x="20" y="380">
+			<entity id="6" name="batalha_conquista" fq-name="public.batalha_conquista" order="5" font="Segoe UI:9:0" x="20" y="50">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="7" name="desafio_atributo" fq-name="public.desafio_atributo" order="6" x="40" y="1180">
+			<entity id="7" name="batalha_desafio" fq-name="public.batalha_desafio" order="6" font="Segoe UI:9:0" x="20" y="612">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="8" name="disciplina" fq-name="public.disciplina" order="7" x="1320" y="580">
+			<entity id="8" name="carrinho" fq-name="public.carrinho" order="7" font="Segoe UI:9:0" x="20" y="1455">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="9" name="escola" fq-name="public.escola" order="8" x="1600" y="316">
+			<entity id="9" name="conquista" fq-name="public.conquista" order="8" font="Segoe UI:9:0" x="322" y="1277">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="10" name="historico_compra" fq-name="public.historico_compra" order="9" x="340" y="960">
+			<entity id="10" name="desafio" fq-name="public.desafio" order="9" font="Segoe UI:9:0" x="322" y="592">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="11" name="pessoa" fq-name="public.pessoa" order="10" x="800" y="680">
+			<entity id="11" name="desafio_atributo" fq-name="public.desafio_atributo" order="10" font="Segoe UI:9:0" x="20" y="1133">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="12" name="pessoa_atributo" fq-name="public.pessoa_atributo" order="11" x="1560" y="760">
+			<entity id="12" name="disciplina" fq-name="public.disciplina" order="11" font="Segoe UI:9:0" x="642" y="277">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="13" name="pessoa_desafio" fq-name="public.pessoa_desafio" order="12" x="240" y="740">
+			<entity id="13" name="escola" fq-name="public.escola" order="12" font="Segoe UI:9:0" x="918" y="801">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="14" name="professor_disciplina" fq-name="public.professor_disciplina" order="13" x="1140" y="0">
+			<entity id="14" name="historico_compra" fq-name="public.historico_compra" order="13" font="Segoe UI:9:0" x="20" y="1275">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="15" name="professor_turma" fq-name="public.professor_turma" order="14" x="1500" y="100">
+			<entity id="15" name="notificacao" fq-name="public.notificacao" order="14" font="Segoe UI:9:0" x="322" y="869">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
-			<entity id="16" name="turma" fq-name="public.turma" order="15" x="540" y="80">
+			<entity id="16" name="pessoa" fq-name="public.pessoa" order="15" font="Segoe UI:9:0" x="642" y="754">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="17" name="pessoa_atributo" fq-name="public.pessoa_atributo" order="16" font="Segoe UI:9:0" x="322" y="1114">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="18" name="pessoa_desafio" fq-name="public.pessoa_desafio" order="17" font="Segoe UI:9:0" x="20" y="972">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="19" name="professor_disciplina" fq-name="public.professor_disciplina" order="18" font="Segoe UI:9:0" x="322" y="202">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="20" name="professor_turma" fq-name="public.professor_turma" order="19" font="Segoe UI:9:0" x="322" y="448">
+				<path name="public"/>
+				<path name="elearning"/>
+			</entity>
+			<entity id="21" name="turma" fq-name="public.turma" order="20" font="Segoe UI:9:0" x="642" y="438">
 				<path name="public"/>
 				<path name="elearning"/>
 			</entity>
 		</data-source>
 	</entities>
 	<relations>
-		<relation name="fk_conquista_atributo" fq-name="public.conquista.fk_conquista_atributo" type="fk" pk-ref="3" fk-ref="5"/>
-		<relation name="fk_desafio_atributo_atributo" fq-name="public.desafio_atributo.fk_desafio_atributo_atributo" type="fk" pk-ref="3" fk-ref="7">
-			<bend type="abs" x="339" y="1282"/>
-			<bend type="abs" x="678" y="1282"/>
+		<relation name="fk_conquista_atributo" fq-name="public.conquista.fk_conquista_atributo" type="fk" pk-ref="3" fk-ref="9"/>
+		<relation name="fk_desafio_atributo_atributo" fq-name="public.desafio_atributo.fk_desafio_atributo_atributo" type="fk" pk-ref="3" fk-ref="11"/>
+		<relation name="fk_pessoa_atributo_atributo" fq-name="public.pessoa_atributo.fk_pessoa_atributo_atributo" type="fk" pk-ref="3" fk-ref="17"/>
+		<relation name="fk_batalha_atividade" fq-name="public.atividade.fk_batalha_atividade" type="fk" pk-ref="4" fk-ref="2"/>
+		<relation name="fk_batalha_aluno_batalha" fq-name="public.batalha_aluno.fk_batalha_aluno_batalha" type="fk" pk-ref="4" fk-ref="5"/>
+		<relation name="fk_batalha_conquista_batalha" fq-name="public.batalha_conquista.fk_batalha_conquista_batalha" type="fk" pk-ref="4" fk-ref="6"/>
+		<relation name="fk_batalha_conquista_conquista" fq-name="public.batalha_conquista.fk_batalha_conquista_conquista" type="fk" pk-ref="4" fk-ref="6"/>
+		<relation name="fk_batalha_desafio_batalha" fq-name="public.batalha_desafio.fk_batalha_desafio_batalha" type="fk" pk-ref="4" fk-ref="7"/>
+		<relation name="fk_conquista_atividade" fq-name="public.atividade.fk_conquista_atividade" type="fk" pk-ref="9" fk-ref="2"/>
+		<relation name="fk_carrinho_conquista" fq-name="public.carrinho.fk_carrinho_conquista" type="fk" pk-ref="9" fk-ref="8"/>
+		<relation name="fk_historico_compra_conquista" fq-name="public.historico_compra.fk_historico_compra_conquista" type="fk" pk-ref="9" fk-ref="14"/>
+		<relation name="fk_atividade_desafion" fq-name="public.atividade.fk_atividade_desafion" type="fk" pk-ref="10" fk-ref="2"/>
+		<relation name="fk_batalha_desafio_desafio" fq-name="public.batalha_desafio.fk_batalha_desafio_desafio" type="fk" pk-ref="10" fk-ref="7"/>
+		<relation name="fk_desafio_atributo_desafio" fq-name="public.desafio_atributo.fk_desafio_atributo_desafio" type="fk" pk-ref="10" fk-ref="11"/>
+		<relation name="fk_pessoa_desafio_desafio" fq-name="public.pessoa_desafio.fk_pessoa_desafio_desafio" type="fk" pk-ref="10" fk-ref="18"/>
+		<relation name="fk_batalha_disciplina" fq-name="public.batalha.fk_batalha_disciplina" type="fk" pk-ref="12" fk-ref="4"/>
+		<relation name="fk_desafio_disciplina" fq-name="public.desafio.fk_desafio_disciplina" type="fk" pk-ref="12" fk-ref="10"/>
+		<relation name="fk_professor_disciplina_disciplina" fq-name="public.professor_disciplina.fk_professor_disciplina_disciplina" type="fk" pk-ref="12" fk-ref="19"/>
+		<relation name="fk_atividade_escola" fq-name="public.atividade.fk_atividade_escola" type="fk" pk-ref="13" fk-ref="2">
+			<bend type="abs" x="322" y="1020"/>
+			<bend type="abs" x="642" y="1020"/>
 		</relation>
-		<relation name="fk_pessoa_atributo_atributo" fq-name="public.pessoa_atributo.fk_pessoa_atributo_atributo" type="fk" pk-ref="3" fk-ref="12"/>
-		<relation name="fk_carrinho_conquista" fq-name="public.carrinho.fk_carrinho_conquista" type="fk" pk-ref="5" fk-ref="4"/>
-		<relation name="fk_historico_compra_conquista" fq-name="public.historico_compra.fk_historico_compra_conquista" type="fk" pk-ref="5" fk-ref="10"/>
-		<relation name="fk_atividade_desafion" fq-name="public.atividade.fk_atividade_desafion" type="fk" pk-ref="6" fk-ref="2"/>
-		<relation name="fk_desafio_atributo_desafio" fq-name="public.desafio_atributo.fk_desafio_atributo_desafio" type="fk" pk-ref="6" fk-ref="7"/>
-		<relation name="fk_pessoa_desafio_desafio" fq-name="public.pessoa_desafio.fk_pessoa_desafio_desafio" type="fk" pk-ref="6" fk-ref="13"/>
-		<relation name="fk_desafio_disciplina" fq-name="public.desafio.fk_desafio_disciplina" type="fk" pk-ref="8" fk-ref="6"/>
-		<relation name="fk_professor_disciplina_disciplina" fq-name="public.professor_disciplina.fk_professor_disciplina_disciplina" type="fk" pk-ref="8" fk-ref="14"/>
-		<relation name="fk_atividade_escola" fq-name="public.atividade.fk_atividade_escola" type="fk" pk-ref="9" fk-ref="2">
-			<bend type="abs" x="1160" y="354"/>
-		</relation>
-		<relation name="fk_disciplina_escola" fq-name="public.disciplina.fk_disciplina_escola" type="fk" pk-ref="9" fk-ref="8"/>
-		<relation name="fk_pessoa_escola" fq-name="public.pessoa.fk_pessoa_escola" type="fk" pk-ref="9" fk-ref="11"/>
-		<relation name="fk_turma_escola" fq-name="public.turma.fk_turma_escola" type="fk" pk-ref="9" fk-ref="16"/>
-		<relation name="fk_aluno_turma_pessoa" fq-name="public.aluno_turma.fk_aluno_turma_pessoa" type="fk" pk-ref="11" fk-ref="1"/>
-		<relation name="fk_atividade_pessoa" fq-name="public.atividade.fk_atividade_pessoa" type="fk" pk-ref="11" fk-ref="2"/>
-		<relation name="fk_carrinho_pessoa" fq-name="public.carrinho.fk_carrinho_pessoa" type="fk" pk-ref="11" fk-ref="4"/>
-		<relation name="fk_desafio_pessoa" fq-name="public.desafio.fk_desafio_pessoa" type="fk" pk-ref="11" fk-ref="6"/>
-		<relation name="fk_historico_compra_pessoa" fq-name="public.historico_compra.fk_historico_compra_pessoa" type="fk" pk-ref="11" fk-ref="10"/>
-		<relation name="fk_pessoa_atributo_pessoa" fq-name="public.pessoa_atributo.fk_pessoa_atributo_pessoa" type="fk" pk-ref="11" fk-ref="12"/>
-		<relation name="fk_pessoa_desafio_pessoa" fq-name="public.pessoa_desafio.fk_pessoa_desafio_pessoa" type="fk" pk-ref="11" fk-ref="13"/>
-		<relation name="fk_professor_disciplina_pessoa" fq-name="public.professor_disciplina.fk_professor_disciplina_pessoa" type="fk" pk-ref="11" fk-ref="14"/>
-		<relation name="fk_professor_turma_pessoa" fq-name="public.professor_turma.fk_professor_turma_pessoa" type="fk" pk-ref="11" fk-ref="15"/>
-		<relation name="fk_aluno_turma_turma" fq-name="public.aluno_turma.fk_aluno_turma_turma" type="fk" pk-ref="16" fk-ref="1"/>
-		<relation name="fk_desafio_turma" fq-name="public.desafio.fk_desafio_turma" type="fk" pk-ref="16" fk-ref="6"/>
-		<relation name="fk_professor_turma_turma" fq-name="public.professor_turma.fk_professor_turma_turma" type="fk" pk-ref="16" fk-ref="15"/>
+		<relation name="fk_disciplina_escola" fq-name="public.disciplina.fk_disciplina_escola" type="fk" pk-ref="13" fk-ref="12"/>
+		<relation name="fk_pessoa_escola" fq-name="public.pessoa.fk_pessoa_escola" type="fk" pk-ref="13" fk-ref="16"/>
+		<relation name="fk_turma_escola" fq-name="public.turma.fk_turma_escola" type="fk" pk-ref="13" fk-ref="21"/>
+		<relation name="fk_aluno_turma_pessoa" fq-name="public.aluno_turma.fk_aluno_turma_pessoa" type="fk" pk-ref="16" fk-ref="1"/>
+		<relation name="fk_atividade_pessoa" fq-name="public.atividade.fk_atividade_pessoa" type="fk" pk-ref="16" fk-ref="2"/>
+		<relation name="fk_batalha_pessoa" fq-name="public.batalha.fk_batalha_pessoa" type="fk" pk-ref="16" fk-ref="4"/>
+		<relation name="fk_batalha_aluno_pessoa" fq-name="public.batalha_aluno.fk_batalha_aluno_pessoa" type="fk" pk-ref="16" fk-ref="5"/>
+		<relation name="fk_carrinho_pessoa" fq-name="public.carrinho.fk_carrinho_pessoa" type="fk" pk-ref="16" fk-ref="8"/>
+		<relation name="fk_desafio_pessoa" fq-name="public.desafio.fk_desafio_pessoa" type="fk" pk-ref="16" fk-ref="10"/>
+		<relation name="fk_historico_compra_pessoa" fq-name="public.historico_compra.fk_historico_compra_pessoa" type="fk" pk-ref="16" fk-ref="14"/>
+		<relation name="fk_notificacao_pessoa" fq-name="public.notificacao.fk_notificacao_pessoa" type="fk" pk-ref="16" fk-ref="15"/>
+		<relation name="fk_pessoa_atributo_pessoa" fq-name="public.pessoa_atributo.fk_pessoa_atributo_pessoa" type="fk" pk-ref="16" fk-ref="17"/>
+		<relation name="fk_pessoa_desafio_pessoa" fq-name="public.pessoa_desafio.fk_pessoa_desafio_pessoa" type="fk" pk-ref="16" fk-ref="18"/>
+		<relation name="fk_professor_disciplina_pessoa" fq-name="public.professor_disciplina.fk_professor_disciplina_pessoa" type="fk" pk-ref="16" fk-ref="19"/>
+		<relation name="fk_professor_turma_pessoa" fq-name="public.professor_turma.fk_professor_turma_pessoa" type="fk" pk-ref="16" fk-ref="20"/>
+		<relation name="fk_aluno_turma_turma" fq-name="public.aluno_turma.fk_aluno_turma_turma" type="fk" pk-ref="21" fk-ref="1"/>
+		<relation name="fk_batalha_turma" fq-name="public.batalha.fk_batalha_turma" type="fk" pk-ref="21" fk-ref="4"/>
+		<relation name="fk_desafio_turma" fq-name="public.desafio.fk_desafio_turma" type="fk" pk-ref="21" fk-ref="10"/>
+		<relation name="fk_professor_turma_turma" fq-name="public.professor_turma.fk_professor_turma_turma" type="fk" pk-ref="21" fk-ref="20"/>
 	</relations>
 </diagram>

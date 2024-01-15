@@ -186,6 +186,15 @@ def alterar_batalha(current_user, idBatalha):
 
         if batalha is not None:
 
+            # Verifica se a batalha ativa possui desafios vinculados a ela
+            if statusBatalha == StatusBatalha.Ativo.value:
+                batalhasDesafio = BatalhaDesafio.query.filter(BatalhaDesafio.batalhaId == idBatalha).all()
+                if len(batalhasDesafio) == 0:
+                    return jsonify({
+                        'sucesso': False,
+                        'mensagem': 'Nenhum desafio adicionado à batalha!'
+                    })
+
             # Seta os novos atributos na batalha
             batalha.descricao = data['descricao']
             batalha.statusBatalha = statusBatalha
@@ -516,3 +525,85 @@ def listar_batalhas_desafios(current_user, idBatalha):
             'sucesso': False,
             'mensagem': 'Erro: ' + e.__str__()
         })
+
+
+"""
+GET - /batalha/<idBatalha>/desafio/naoincluso - lista todos os desafios cadastrados e ativos
+    que não foram inclusos na batalha selecionada.
+
+    Na ausência de URI melhor, criei este para poder realizar a consulta.
+"""
+@mod_batalha.route('/batalha/<idBatalha>/desafio/naoincluso', methods=['GET'])
+@token_required
+def listar_batalhas_desafios_nao_inclusos(current_user, idBatalha):
+    try:
+        
+        desafios = db.session.query(Desafio).filter(Desafio.professorId == current_user.id,
+                                                Desafio.statusDesafio.in_([StatusDesafio.Cadastrado.value, StatusDesafio.Publicado.value])).all()
+        
+
+        """ Exemplo de prepared statement - lembrando que na função text() são três aspas duplas (docstring)
+        user = session.query(User).from_statement(
+            text(""SELECT * FROM users where name=:name"")
+        ).params(name="ed").all()
+        """
+        
+        resultado = []
+        if desafios is not None:
+            for desafio in desafios:
+                # Verifica se o desafio já foi adicionado a batalha
+                batalhaDesafio = BatalhaDesafio.query.filter_by(batalhaId=idBatalha, desafioId=desafio.id).first()
+                if batalhaDesafio is not None:
+                    continue
+                
+                # Recupera o nome do professor
+                professor = Pessoa.query.filter_by(id=desafio.professorId).first()
+
+                # Recupera a disciplina
+                disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+                # Recupera a turma
+                turma = Turma.query.filter_by(id=desafio.turmaId).first()
+
+                # Recupera a pontuação do desafio
+                atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
+                desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
+
+                dados = {}
+                dados['id'] = desafio.id
+                dados['professorId'] = desafio.professorId
+                dados['professor'] = professor.nome
+                dados['statusDesafio'] = desafio.statusDesafio
+                dados['disciplinaId'] = desafio.disciplinaId
+                dados['disciplina'] = disciplina.nome
+                dados['titulo'] = desafio.titulo
+                dados['descricao'] = desafio.descricao
+                dados['turmaId'] = desafio.turmaId
+                dados['turma'] = turma.nome
+                dados['pontuacao'] = int(desafioAtributo.valorAtributo)
+                dados['nivelDificuldade'] = desafio.nivelDificuldade
+                dados['url'] = desafio.url
+                dados['dataExpiracao'] = desafio.dataExpiracao
+
+                resultado.append(dados)
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Desafios encontrados!',
+                'desafios': sorted(resultado, key=lambda d: d['statusDesafio'], reverse=False)
+            })   
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Nenhum desafio encontrado!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
+

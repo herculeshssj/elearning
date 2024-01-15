@@ -37,6 +37,7 @@ class StatusBatalha(enum.Enum):
     Vencida = 'VENCEU'
     Perdida = 'PERDEU'
     Excluido = 'EXCLUIDO'
+    Desistiu = 'DESISTIU'
 
 
 class Acao(enum.Enum):

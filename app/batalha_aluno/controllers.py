@@ -220,7 +220,7 @@ def desistir_batalha_aluno(current_user, idBatalha):
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
-                                        acao=Acao.DesistiuBatalha, desafioId=None, observacao=None, batalhaId=idBatalha)
+                                        acao=Acao.DesistiuBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
             
             return jsonify({
                 'sucesso': True,

@@ -637,5 +637,11 @@ select d.* from desafio d, batalha_desafio bd where d.id = id bd.id_batalha <> '
 
 
 
+/* Batalhas do aluno */
+select * from batalha b ;
+select * from batalha_aluno ba ;
+
+select * from atividade a order by a.data_hora desc;
+
 
 

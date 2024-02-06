@@ -33,10 +33,13 @@ class StatusBatalha(enum.Enum):
     Cadastrado = 'CADASTRADO'
     Ativo = 'ATIVO'
     Encerrado = 'ENCERRADO'
+    Excluido = 'EXCLUIDO'
+
+
+class StatusBatalhaAluno(enum.Enum):
     Aceito = 'ACEITO'
     Vencida = 'VENCEU'
     Perdida = 'PERDEU'
-    Excluido = 'EXCLUIDO'
     Desistiu = 'DESISTIU'
 
 
@@ -64,6 +67,7 @@ class Acao(enum.Enum):
     VisualizarHistorico = 'VISUALIZAR_HISTORICO'
     VisualizarBatalha = 'VISUALIZAR_BATALHA'
     AceitarBatalha = 'ACEITAR_BATALHA'
+    DesistiuBatalha = 'DESISTIR_BATALHA'
     VenceuBatalha = 'VENCEU_BATALHA'
     PerdeuBatalha = 'PERDEU_BATALHA'
     CadastrarBatalha = 'CADASTRAR_BATALHA'

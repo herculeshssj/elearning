@@ -2,7 +2,7 @@ from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Batalha, Acao, Desafio, BatalhaDesafio, BatalhaAluno
-from app.models import StatusBatalha, StatusDesafio
+from app.models import StatusBatalha, StatusBatalhaAluno
 from app.models import Pessoa, Disciplina, Turma, Atributo, DesafioAtributo
 from app.models import ProfessorDisciplina, ProfessorTurma
 import traceback, uuid, datetime
@@ -22,7 +22,6 @@ GET - /batalha/aluno/novo - lista todas as batalhas não realizadas pelo aluno
 POST - /batalha/<idBatalha>/aluno - inicia uma nova batalha para o aluno
 DELETE - /batalha/<idBatalha>/aluno - encerra a batalha informando que o aluno desistiu
 GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo aluno por status
-GET - /batalha/<idBatalha>/aluno/desafio - lista todos os desafios contidos na batalha
 
 Outras ações serão realizadas em segundo plano quando os desafios das batalhas forem concluídos.
 """
@@ -33,7 +32,57 @@ GET - /batalha/aluno - lista todas as batalhas realizadas pelo aluno
 @mod_batalha_aluno.route('/batalha/aluno')
 @token_required
 def listar_todas_batalhas_aluno(current_user):
-    pass
+    try:
+        # Traz todas as batalhas aceitas pelo aluno
+        batalhasAceitas = BatalhaAluno.query.filter_by(pessoaId=current_user.id).all()
+
+        resultados = []
+        if batalhasAceitas is not None:
+            for batalhaAceita in batalhasAceitas:
+                # Traz as informações da batalha
+                batalha = Batalha.query.filter_by(id=batalhaAceita.batalhaId).first()
+
+                # Recupera o nome do professor
+                professor = Pessoa.query.filter_by(id=batalha.professorId).first()
+
+                # Recupera a disciplina
+                disciplina = Disciplina.query.filter_by(id=batalha.disciplinaId).first()
+
+                # Recupera a turma
+                turma = Turma.query.filter_by(id=batalha.turmaId).first()
+
+                dados = {}
+                dados['id'] = batalha.id
+                dados['descricao'] = batalha.descricao
+                dados['statusBatalha'] = batalhaAceita.statusBatalha
+                dados['professorId'] = batalha.professorId
+                dados['professor'] = professor.nome
+                dados['disciplinaId'] = batalha.disciplinaId
+                dados['disciplina'] = disciplina.nome
+                dados['turmaId'] = batalha.turmaId
+                dados['turma'] = turma.nome
+
+                resultados.append(dados)
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalhas encontradas!',
+                'batalhas': sorted(resultados, key=lambda d: d['descricao'])
+            })
+
+        else:
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Nenhuma batalha encontrada!'
+            })
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """
@@ -100,19 +149,95 @@ def listar_todas_batalhas_novas_aluno(current_user):
 """
 POST - /batalha/<idBatalha>/aluno - inicia uma nova batalha para o aluno
 """
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno')
+@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno', methods=['POST'])
 @token_required
 def iniciar_nova_batalha_aluno(current_user, idBatalha):
-    pass
+    try:
+        batalha = Batalha.query.filter_by(id=idBatalha).first()
+        
+        if batalha is not None:
+            # Verifica se a batalha já foi aceita pelo aluno
+             batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=idBatalha, pessoaId=current_user.id).first()
+             if batalhaAluno is None:
+                  # Cria uma nova entrada em BatalhaAluno
+                  novaBatalha = BatalhaAluno(id=str(uuid.uuid4()), pessoaId=current_user.id, batalhaId=idBatalha,
+                                             statusBatalha=StatusBatalhaAluno.Aceito.value)
+                  db.session.add(novaBatalha)
+                  db.session.commit()
+
+                  # Registra a atividade do usuário
+                  registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.AceitarBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
+                  
+                  return jsonify({
+                        'sucesso': True,
+                        'mensagem': 'Batalha aceita com sucesso!'
+                    })
+
+             else:
+                  return jsonify({
+                       'sucesso': False,
+                       'mensagem': 'Batalha já foi aceita!'
+                  })
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrada!'
+            })
+
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """
 DELETE - /batalha/<idBatalha>/aluno - encerra a batalha informando que o aluno desistiu
 """
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno')
+@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno', methods=['DELETE'])
 @token_required
 def desistir_batalha_aluno(current_user, idBatalha):
-    pass
+    batalha = Batalha.query.filter_by(id=idBatalha).first()
+
+    if batalha is not None:
+        # Verifica se a batalha pode ser interrompida
+        batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=idBatalha, pessoaId=current_user.id,
+                                                    statusBatalha=StatusBatalhaAluno.Aceito.value).first()
+        
+        if batalhaAluno is not None:
+            # Busca a batalha para alterar
+            alterarBatalha = BatalhaAluno.query.filter_by(id=batalhaAluno.id).first()
+
+            # Altera a batalha e salva as mudanças na base
+            alterarBatalha.statusBatalha = StatusBatalhaAluno.Desistiu.value
+            db.session.merge(alterarBatalha)
+            db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.DesistiuBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
+            
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalha foi encerrada!'
+            })
+        
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Não é possível encerrar esta batalha!'
+            })
+
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Batalha não encontrada!'
+        })
 
 
 """
@@ -123,11 +248,3 @@ GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo a
 def listar_batalhas_aluno_por_status(current_user, status):
     pass
 
-
-"""
-GET - /batalha/<idBatalha>/aluno/desafio - lista todos os desafios contidos na batalha
-"""
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno/desafio')
-@token_required
-def listar_desafios_batalha_aluno(current_user, idBatalha):
-    pass

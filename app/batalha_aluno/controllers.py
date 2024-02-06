@@ -2,7 +2,7 @@ from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Batalha, Acao, Desafio, BatalhaDesafio, BatalhaAluno
-from app.models import StatusBatalha, StatusDesafio
+from app.models import StatusBatalha, StatusBatalhaAluno
 from app.models import Pessoa, Disciplina, Turma, Atributo, DesafioAtributo
 from app.models import ProfessorDisciplina, ProfessorTurma
 import traceback, uuid, datetime
@@ -33,7 +33,59 @@ GET - /batalha/aluno - lista todas as batalhas realizadas pelo aluno
 @mod_batalha_aluno.route('/batalha/aluno')
 @token_required
 def listar_todas_batalhas_aluno(current_user):
-    pass
+    try:
+        batalhas = Batalha.query.filter_by(statusBatalha=StatusBatalha.Ativo.value).all()
+
+        resultados = []
+        if batalhas is not None:
+            for batalha in batalhas:
+                # Verifica se o aluno já aceitou a batalha anteriormente
+                batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=batalha.id, pessoaId=current_user.id).first()
+                if batalhaAluno is not None:
+                    continue
+
+                # Recupera o nome do professor
+                professor = Pessoa.query.filter_by(id=batalha.professorId).first()
+
+                # Recupera a disciplina
+                disciplina = Disciplina.query.filter_by(id=batalha.disciplinaId).first()
+
+                # Recupera a turma
+                turma = Turma.query.filter_by(id=batalha.turmaId).first()
+
+                dados = {}
+                dados['id'] = batalha.id
+                dados['descricao'] = batalha.descricao
+                dados['statusBatalha'] = batalha.statusBatalha
+                dados['professorId'] = batalha.professorId
+                dados['professor'] = professor.nome
+                dados['disciplinaId'] = batalha.disciplinaId
+                dados['disciplina'] = disciplina.nome
+                dados['turmaId'] = batalha.turmaId
+                dados['turma'] = turma.nome
+
+                resultados.append(dados)
+
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalhas encontradas!',
+                'batalhas': sorted(resultados, key=lambda d: d['descricao'])
+            })
+
+        else:
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Nenhuma batalha encontrada!'
+            })
+        
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """
@@ -100,10 +152,51 @@ def listar_todas_batalhas_novas_aluno(current_user):
 """
 POST - /batalha/<idBatalha>/aluno - inicia uma nova batalha para o aluno
 """
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno')
+@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno', methods=['POST'])
 @token_required
 def iniciar_nova_batalha_aluno(current_user, idBatalha):
-    pass
+    try:
+        batalha = Batalha.query.filter_by(id=idBatalha).first()
+        
+        if batalha is not None:
+            # Verifica se a batalha já foi aceita pelo aluno
+             batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=idBatalha, pessoaId=current_user.id).first()
+             if batalhaAluno is None:
+                  # Cria uma nova entrada em BatalhaAluno
+                  novaBatalha = BatalhaAluno(id=str(uuid.uuid4()), pessoaId=current_user.id, batalhaId=idBatalha,
+                                             statusBatalha=StatusBatalhaAluno.Aceito.value)
+                  db.session.add(novaBatalha)
+                  db.session.commit()
+
+                  # Registra a atividade do usuário
+                  registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.AceitarBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
+                  
+                  return jsonify({
+                        'sucesso': True,
+                        'mensagem': 'Batalha aceita com sucesso!'
+                    })
+
+             else:
+                  return jsonify({
+                       'sucesso': False,
+                       'mensagem': 'Batalha já foi aceita!'
+                  })
+
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Batalha não encontrada!'
+            })
+
+
+    except Exception as e:
+        db.session.rollback()
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })
 
 
 """

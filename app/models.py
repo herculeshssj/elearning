@@ -33,10 +33,13 @@ class StatusBatalha(enum.Enum):
     Cadastrado = 'CADASTRADO'
     Ativo = 'ATIVO'
     Encerrado = 'ENCERRADO'
+    Excluido = 'EXCLUIDO'
+
+
+class StatusBatalhaAluno(enum.Enum):
     Aceito = 'ACEITO'
     Vencida = 'VENCEU'
     Perdida = 'PERDEU'
-    Excluido = 'EXCLUIDO'
     Desistiu = 'DESISTIU'
 
 

@@ -22,7 +22,6 @@ GET - /batalha/aluno/novo - lista todas as batalhas não realizadas pelo aluno
 POST - /batalha/<idBatalha>/aluno - inicia uma nova batalha para o aluno
 DELETE - /batalha/<idBatalha>/aluno - encerra a batalha informando que o aluno desistiu
 GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo aluno por status
-GET - /batalha/<idBatalha>/aluno/desafio - lista todos os desafios contidos na batalha
 
 Outras ações serão realizadas em segundo plano quando os desafios das batalhas forem concluídos.
 """
@@ -34,15 +33,14 @@ GET - /batalha/aluno - lista todas as batalhas realizadas pelo aluno
 @token_required
 def listar_todas_batalhas_aluno(current_user):
     try:
-        batalhas = Batalha.query.filter_by(statusBatalha=StatusBatalha.Ativo.value).all()
+        # Traz todas as batalhas aceitas pelo aluno
+        batalhasAceitas = BatalhaAluno.query.filter_by(pessoaId=current_user.id).all()
 
         resultados = []
-        if batalhas is not None:
-            for batalha in batalhas:
-                # Verifica se o aluno já aceitou a batalha anteriormente
-                batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=batalha.id, pessoaId=current_user.id).first()
-                if batalhaAluno is not None:
-                    continue
+        if batalhasAceitas is not None:
+            for batalhaAceita in batalhasAceitas:
+                # Traz as informações da batalha
+                batalha = Batalha.query.filter_by(id=batalhaAceita.batalhaId).first()
 
                 # Recupera o nome do professor
                 professor = Pessoa.query.filter_by(id=batalha.professorId).first()
@@ -56,7 +54,7 @@ def listar_todas_batalhas_aluno(current_user):
                 dados = {}
                 dados['id'] = batalha.id
                 dados['descricao'] = batalha.descricao
-                dados['statusBatalha'] = batalha.statusBatalha
+                dados['statusBatalha'] = batalhaAceita.statusBatalha
                 dados['professorId'] = batalha.professorId
                 dados['professor'] = professor.nome
                 dados['disciplinaId'] = batalha.disciplinaId
@@ -77,7 +75,6 @@ def listar_todas_batalhas_aluno(current_user):
                 'sucesso': True,
                 'mensagem': 'Nenhuma batalha encontrada!'
             })
-        
 
     except Exception as e:
         db.session.rollback()
@@ -202,10 +199,45 @@ def iniciar_nova_batalha_aluno(current_user, idBatalha):
 """
 DELETE - /batalha/<idBatalha>/aluno - encerra a batalha informando que o aluno desistiu
 """
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno')
+@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno', methods=['DELETE'])
 @token_required
 def desistir_batalha_aluno(current_user, idBatalha):
-    pass
+    batalha = Batalha.query.filter_by(id=idBatalha).first()
+
+    if batalha is not None:
+        # Verifica se a batalha pode ser interrompida
+        batalhaAluno = BatalhaAluno.query.filter_by(batalhaId=idBatalha, pessoaId=current_user.id,
+                                                    statusBatalha=StatusBatalhaAluno.Aceito.value).first()
+        
+        if batalhaAluno is not None:
+            # Busca a batalha para alterar
+            alterarBatalha = BatalhaAluno.query.filter_by(id=batalhaAluno.id).first()
+
+            # Altera a batalha e salva as mudanças na base
+            alterarBatalha.statusBatalha = StatusBatalhaAluno.Desistiu.value
+            db.session.merge(alterarBatalha)
+            db.session.commit()
+
+            # Registra a atividade do usuário
+            registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.DesistiuBatalha, desafioId=None, observacao=None, batalhaId=idBatalha)
+            
+            return jsonify({
+                'sucesso': True,
+                'mensagem': 'Batalha foi encerrada!'
+            })
+        
+        else:
+            return jsonify({
+                'sucesso': False,
+                'mensagem': 'Não é possível encerrar esta batalha!'
+            })
+
+    else:
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Batalha não encontrada!'
+        })
 
 
 """
@@ -216,11 +248,3 @@ GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo a
 def listar_batalhas_aluno_por_status(current_user, status):
     pass
 
-
-"""
-GET - /batalha/<idBatalha>/aluno/desafio - lista todos os desafios contidos na batalha
-"""
-@mod_batalha_aluno.route('/batalha/<idBatalha>/aluno/desafio')
-@token_required
-def listar_desafios_batalha_aluno(current_user, idBatalha):
-    pass

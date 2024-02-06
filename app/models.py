@@ -67,6 +67,7 @@ class Acao(enum.Enum):
     VisualizarHistorico = 'VISUALIZAR_HISTORICO'
     VisualizarBatalha = 'VISUALIZAR_BATALHA'
     AceitarBatalha = 'ACEITAR_BATALHA'
+    DesistiuBatalha = 'DESISTIR_BATALHA'
     VenceuBatalha = 'VENCEU_BATALHA'
     PerdeuBatalha = 'PERDEU_BATALHA'
     CadastrarBatalha = 'CADASTRAR_BATALHA'

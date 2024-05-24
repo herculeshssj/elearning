@@ -248,3 +248,13 @@ GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo a
 def listar_batalhas_aluno_por_status(current_user, status):
     pass
 
+
+"""
+Método privado que determina o status da batalha após a correção de um desafio pelo professor
+Ações que o método será responsável:
+- alterar o status da batalha;
+- criar uma conquista caso a batalha tenha sido vencida;
+- registrar no histórico de compra do aluno a conquista criada.
+"""
+def finalizar_batalha(current_user, idDesafio):
+    pass

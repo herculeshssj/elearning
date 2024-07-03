@@ -196,3 +196,89 @@ def buscar_quantidade_notificacoes_usuario(current_user):
             'sucesso': False,
             'mensagem': 'Erro: ' + e.__str__()
         })    
+    
+
+"""
+Escola Duck Tales
+
+Inicialização da Escola Duck Tales, para realizar testes do aplicativo com usuários fictícios.
+
+Fonte: https://ducktales.fandom.com/pt-br/wiki/Categoria:Personagens
+"""
+@mod_usuario.route('/usuario/inicializa', methods=['GET'])
+def inicializar_escola_duck_tales():
+    try:
+
+        # Cria a escola
+        escolaId = str(uuid.uuid4())
+        escola = Escola(id=escolaId, nome='Escola Duck Tales')
+        db.session.add(escola)
+
+        # Cria a turma
+        turmaId = str(uuid.uuid4())
+        turma = Turma(id=turmaId, nome='Patópolis', codigo='PT0001', escolaId=escolaId)
+        db.session.add(turma)
+
+        # Cria os alunos
+        listaAlunos = ['Bzom','Darkwing','Geninha','Hortênsia McPato','Huguinho Pato','Irmãos Metralha','Zé Carioca','Lampadinha','Luísinho Pato','Monte','Pateta','Peninha Pato','Teco','Tico','Zézinho Pato']
+        contador = 1
+
+        for itemLista in listaAlunos:
+            pessoaId = str(uuid.uuid4())
+            aluno = Pessoa(id=pessoaId, nome=itemLista, matricula='A'+str(contador).zfill(4), escolaId=escolaId, senha='sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', vinculo=Vinculo.Aluno.value, ativo=True)
+            db.session.add(aluno)
+
+            # Define a pontuação inicial do aluno
+            atributo = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
+            pessoaAtributo = PessoaAtributo(id=str(uuid.uuid4()), atributoId=atributo.id, pessoaId=pessoaId, valorAtributo='0')
+            db.session.add(pessoaAtributo)
+
+            # Adiciona o aluno na turma
+            alunoTurma = AlunoTurma(id=str(uuid.uuid4()), alunoId=pessoaId, turmaId=turmaId)
+            db.session.add(alunoTurma)
+
+            contador += 1
+
+
+        # Cria os professores
+        # A definição das disciplinas é fixa. Para mudar os professores de disciplina, altere a ordem na lista de disciplina ou professores
+        listaProfessores = ['Bentina Patilda','Capitão Boing','Leopoldo','Maga Patalógica','Mamãe Metralha','Pão-Duro MacMônei','Patinhas McPato','Pato Donald','Professor Pardal']
+        listaDisciplinas = ['Português','Matemática','História','Geografia','Física','Química','Artes','Inglês','Redação']
+        contador = 0
+
+        for itemProfessor in listaProfessores:
+            professorId = str(uuid.uuid4())
+            professor = Pessoa(id=professorId, nome=itemProfessor, matricula='P'+str(contador+1).zfill(4), escolaId=escolaId, senha='sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', vinculo=Vinculo.Professor.value, ativo=True)
+            db.session.add(professor)
+
+            # Adiciona o professor na turma
+            professorTurma = ProfessorTurma(id=str(uuid.uuid4()), professorId=pessoaId, turmaId=turmaId)
+            db.session.add(professorTurma)
+
+            # Adiciona a disciplina
+            disciplinaId = str(uuid.uuid4())
+            disciplina = Disciplina(id=disciplinaId, nome=listaDisciplinas[contador], descricao=listaDisciplinas[contador], escolaId=escolaId)
+            db.session.add(disciplina)
+
+            # Adiciona o professor na disciplina
+            professorDisciplina = ProfessorDisciplina(id=str(uuid.uuid4()), professorId=professorId, disciplinaId=disciplinaId)
+            db.session.add(professorDisciplina)
+
+            contador += 1
+
+
+
+        # Salva as alterações na base        
+        db.session.commit()
+
+        return jsonify({
+            'sucesso': True,
+            'mensagem': 'Escola inicializada com sucesso!'
+        })
+        
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({
+            'sucesso': False,
+            'mensagem': 'Erro: ' + e.__str__()
+        })  

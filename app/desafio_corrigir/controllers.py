@@ -4,7 +4,7 @@ from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Desafio, DesafioAtributo, Acao, Atributo
 from app.models import Pessoa, StatusDesafioAluno
 from app.models import PessoaDesafio, PessoaAtributo, Notificacao
-from app.batalha_aluno import finalizar_batalha
+#from app.batalha_aluno import finalizar_batalha
 import uuid, datetime
 
 # Define the blueprint: 'desafio_professor', set its url prefix: app.url/auth
@@ -202,7 +202,7 @@ def rejeitar_desafio_a_corrigir(current_user, idDesafio):
         db.session.commit()
 
         # Invoca o método que determina a conclusão da batalha
-        finalizar_batalha(current_user, idDesafio)
+        #finalizar_batalha(current_user, idDesafio)
 
         # Registra a atividade do usuário
         registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,

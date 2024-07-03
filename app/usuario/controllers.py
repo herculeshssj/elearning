@@ -224,17 +224,17 @@ def inicializar_escola_duck_tales():
         contador = 1
 
         for itemLista in listaAlunos:
-            pessoaId = str(uuid.uuid4())
-            aluno = Pessoa(id=pessoaId, nome=itemLista, matricula='A'+str(contador).zfill(4), escolaId=escolaId, senha='sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', vinculo=Vinculo.Aluno.value, ativo=True)
+            alunoId = str(uuid.uuid4())
+            aluno = Pessoa(id=alunoId, nome=itemLista, matricula='A'+str(contador).zfill(4), escolaId=escolaId, senha='sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', vinculo=Vinculo.Aluno.value, ativo=True)
             db.session.add(aluno)
 
             # Define a pontuação inicial do aluno
             atributo = Atributo.query.filter_by(nome='PONTUACAO_GERAL_ALUNO').first()
-            pessoaAtributo = PessoaAtributo(id=str(uuid.uuid4()), atributoId=atributo.id, pessoaId=pessoaId, valorAtributo='0')
+            pessoaAtributo = PessoaAtributo(id=str(uuid.uuid4()), atributoId=atributo.id, pessoaId=alunoId, valorAtributo='0')
             db.session.add(pessoaAtributo)
 
             # Adiciona o aluno na turma
-            alunoTurma = AlunoTurma(id=str(uuid.uuid4()), alunoId=pessoaId, turmaId=turmaId)
+            alunoTurma = AlunoTurma(id=str(uuid.uuid4()), alunoId=alunoId, turmaId=turmaId)
             db.session.add(alunoTurma)
 
             contador += 1
@@ -252,7 +252,7 @@ def inicializar_escola_duck_tales():
             db.session.add(professor)
 
             # Adiciona o professor na turma
-            professorTurma = ProfessorTurma(id=str(uuid.uuid4()), professorId=pessoaId, turmaId=turmaId)
+            professorTurma = ProfessorTurma(id=str(uuid.uuid4()), professorId=professorId, turmaId=turmaId)
             db.session.add(professorTurma)
 
             # Adiciona a disciplina

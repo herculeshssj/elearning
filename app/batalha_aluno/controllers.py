@@ -243,10 +243,10 @@ def desistir_batalha_aluno(current_user, idBatalha):
 """
 GET - /batalha/aluno/status/<status> - lista todas as batalhas realizadas pelo aluno por status
 """
-@mod_batalha_aluno.route('/batalha/aluno/status/<status>')
-@token_required
-def listar_batalhas_aluno_por_status(current_user, status):
-    pass
+#@mod_batalha_aluno.route('/batalha/aluno/status/<status>')
+#@token_required
+#def listar_batalhas_aluno_por_status(current_user, status):
+#    pass
 
 
 """
@@ -256,5 +256,5 @@ Ações que o método será responsável:
 - criar uma conquista caso a batalha tenha sido vencida;
 - registrar no histórico de compra do aluno a conquista criada.
 """
-def finalizar_batalha(current_user, idDesafio):
-    pass
+#def finalizar_batalha(current_user, idDesafio):
+#    pass

@@ -2,9 +2,9 @@ from flask import jsonify, request, Blueprint
 from app import db
 from app.controllers import token_required, registrar_atividade_usuario
 from app.models import Batalha, Acao, Desafio, BatalhaDesafio, BatalhaAluno
-from app.models import StatusBatalha, StatusBatalhaAluno
+from app.models import StatusBatalha, StatusBatalhaAluno, StatusDesafioAluno
 from app.models import Pessoa, Disciplina, Turma, Atributo, DesafioAtributo
-from app.models import ProfessorDisciplina, ProfessorTurma
+from app.models import ProfessorDisciplina, ProfessorTurma, PessoaDesafio
 import traceback, uuid, datetime
 
 # Define the blueprint: 'batalha_aluno', set its url prefix: app.url/auth
@@ -67,7 +67,7 @@ def listar_todas_batalhas_aluno(current_user):
             return jsonify({
                 'sucesso': True,
                 'mensagem': 'Batalhas encontradas!',
-                'batalhas': sorted(resultados, key=lambda d: d['descricao'])
+                'batalhas': sorted(resultados, key=lambda d: d['statusBatalha'])
             })
 
         else:
@@ -163,11 +163,30 @@ def iniciar_nova_batalha_aluno(current_user, idBatalha):
                   novaBatalha = BatalhaAluno(id=str(uuid.uuid4()), pessoaId=current_user.id, batalhaId=idBatalha,
                                              statusBatalha=StatusBatalhaAluno.Aceito.value)
                   db.session.add(novaBatalha)
+
+                  # Busca os desafios da batalha
+                  desafiosBatalha = BatalhaDesafio.query.filter_by(batalhaId=idBatalha).all()
+                  if desafiosBatalha is not None:
+                      for desafioBatalha in desafiosBatalha:
+                          # Cria uma nova entrada em PessoaDesafio
+                          novoDesafio = PessoaDesafio(id=str(uuid.uuid4()), pessoaId=current_user.id, desafioId=desafioBatalha.desafioId,
+                                        statusDesafioAluno=StatusDesafioAluno.Aceito.value)
+                          db.session.add(novoDesafio)
+                        
+                  # Salva as alterações
                   db.session.commit()
 
                   # Registra a atividade do usuário
                   registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.AceitarBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
+                  
+                  # Registra as atividades do usuário os desafios aceitos
+                  desafiosBatalha = BatalhaDesafio.query.filter_by(batalhaId=idBatalha).all()
+                  if desafiosBatalha is not None:
+                      for desafioBatalha in desafiosBatalha:
+                          registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.AceitarDesafio.value, desafioId=desafioBatalha.desafioId, observacao=None, batalhaId=idBatalha)
+                  
                   
                   return jsonify({
                         'sucesso': True,
@@ -216,11 +235,31 @@ def desistir_batalha_aluno(current_user, idBatalha):
             # Altera a batalha e salva as mudanças na base
             alterarBatalha.statusBatalha = StatusBatalhaAluno.Desistiu.value
             db.session.merge(alterarBatalha)
+
+            # Altera o status dos desafios que o aluno ainda não resolveu
+            desafiosBatalha = BatalhaDesafio.query.filter_by(batalhaId=idBatalha).all()
+            if desafiosBatalha is not None:
+                for desafioBatalha in desafiosBatalha:
+                    pessoaDesafio = PessoaDesafio.query.filter_by(pessoaId=current_user.id, desafioId=desafioBatalha.desafioId).first()
+                    if pessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Aceito.value:
+                        pessoaDesafio.statusDesafioAluno = StatusDesafioAluno.Rejeitado.value
+                        db.session.merge(pessoaDesafio)
+
+            # Salva as alterações
             db.session.commit()
 
             # Registra a atividade do usuário
             registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
                                         acao=Acao.DesistiuBatalha.value, desafioId=None, observacao=None, batalhaId=idBatalha)
+            
+            # Registra nas atividades do usuário os desafios encerrados
+            desafiosBatalha = BatalhaDesafio.query.filter_by(batalhaId=idBatalha).all()
+            if desafiosBatalha is not None:
+                for desafioBatalha in desafiosBatalha:
+                    pessoaDesafio = PessoaDesafio.query.filter_by(pessoaId=current_user.id, desafioId=desafioBatalha.desafioId).first()
+                    if pessoaDesafio.statusDesafioAluno == StatusDesafioAluno.Rejeitado.value:
+                        registrar_atividade_usuario(escolaId=current_user.escolaId, pessoaId=current_user.id, conquistaId=None,
+                                        acao=Acao.RejeitarDesafio.value, desafioId=desafioBatalha.desafioId, observacao=None, batalhaId=idBatalha)
             
             return jsonify({
                 'sucesso': True,

@@ -1,0 +1,679 @@
+{
+	"info": {
+		"_postman_id": "e1be0d84-855c-4475-8796-9288e7c6f07c",
+		"name": "eLearning - Produção",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17917001"
+	},
+	"item": [
+		{
+			"name": "desafios_professor",
+			"item": [
+				{
+					"name": "desafio_professor_status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://wekan.mightysolutions.net/elearning/desafio/professor/{{status}}",
+							"protocol": "https",
+							"host": [
+								"wekan",
+								"mightysolutions",
+								"net"
+							],
+							"path": [
+								"elearning",
+								"desafio",
+								"professor",
+								"{{status}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "batalhas",
+			"item": [
+				{
+					"name": "aceitar_batalha_aluno",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://hssj.dev.br/elearning/batalha/{{idBatalha}}/aluno",
+							"protocol": "https",
+							"host": [
+								"hssj",
+								"dev",
+								"br"
+							],
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"aluno"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "escolas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://hssj.dev.br/elearning/escolas",
+					"protocol": "https",
+					"host": [
+						"hssj",
+						"dev",
+						"br"
+					],
+					"path": [
+						"elearning",
+						"escolas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "autentica",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"matricula\": \"11111\",\r\n    \"senha\": \"123456\",\r\n    \"escola\": \"6f9f2771-43f7-414d-a5cf-b67eb7eec2b7\"\r\n}"
+				},
+				"url": {
+					"raw": "https://hssj.dev.br/elearning/autentica",
+					"protocol": "https",
+					"host": [
+						"hssj",
+						"dev",
+						"br"
+					],
+					"path": [
+						"elearning",
+						"autentica"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usuario",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/usuario",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"usuario"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "duck_tales_inicializa",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/usuario",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"usuario"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "disciplinas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://hssj.dev.br/elearning/disciplina",
+					"protocol": "https",
+					"host": [
+						"hssj",
+						"dev",
+						"br"
+					],
+					"path": [
+						"elearning",
+						"disciplina"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "turma",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/turma",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"turma"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "nova_tarefa",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"descricao\": \"Nova licao 5\",\r\n    \"disciplinaId\": \"52d894f6-8ac4-4866-b5f3-cd537f1bcc78\",\r\n    \"professorId\": \"0f8e1758-e233-41f1-a866-59263e43b838\",\r\n    \"status\": 0,\r\n    \"turmaId\": \"8549dcb1-231b-4b6e-9bab-c605a30691f8\"\r\n}"
+				},
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/tarefa",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"tarefa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafios",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafios",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_atributos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/{{idDesafio}}/atributos",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"atributos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/{{idDesafio}}",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafios_a_corrigir_professor Copy",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafios/professor",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafios",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_listar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"titulo do desafio\",\r\n    \"descricao\": \"descricao do desafio\",\r\n    \"url\": \"https://www.bing.com/\",\r\n    \"dataExpiracao\": \"10/02/2022\",\r\n    \"nivelDificuldade\": 3,\r\n    \"pontuacao\": 300,\r\n    \"liberarDesafio\": false,\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\"\r\n}"
+				},
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/professor",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_visualizar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"titulo do desafio\",\r\n    \"descricao\": \"descricao do desafio\",\r\n    \"url\": \"https://www.bing.com/\",\r\n    \"dataExpiracao\": \"10/02/2022\",\r\n    \"nivelDificuldade\": 3,\r\n    \"pontuacao\": 300,\r\n    \"liberarDesafio\": false,\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\"\r\n}"
+				},
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_corrigir",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/corrigir",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"corrigir"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_corrigir_visualizar",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/desafio/{{idDesafio}}/corrigir",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"corrigir"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "adicionar_conquista_carrinho",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/conquista/{{idConquista}}/carrinho",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"conquista",
+						"{{idConquista}}",
+						"carrinho"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "visualizar_todos_conquistas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://wekan.mightysolutions.net/elearning/conquistas",
+					"protocol": "https",
+					"host": [
+						"wekan",
+						"mightysolutions",
+						"net"
+					],
+					"path": [
+						"elearning",
+						"conquistas"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "usuarioLogado",
+			"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJ1c3VhcmlvSWQiOiJkY2UxNDUyMi00Nzg5LTRhYTQtYWNjZS1mMDAyOGZhNTY0ZmMiLCJleHAiOjE2OTk2NjAwODV9.f5jCg1czl0qorQXVB_izBI4nP2Ejz9ECOZ44iSQw4uRZBmGiZ1k23vtMI7QNKu1vgyO1ov1VRlK9_qE2_TRzsw"
+		},
+		{
+			"key": "idDisciplina",
+			"value": "fc60557c-0422-42d9-a770-7c870e760ad9"
+		},
+		{
+			"key": "idDesafio",
+			"value": "ed6aeb8a-3bb7-2c35-5e00-49cbf1548cc7"
+		},
+		{
+			"key": "status",
+			"value": "CADASTRADO",
+			"type": "string"
+		},
+		{
+			"key": "idConquista",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

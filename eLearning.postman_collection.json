@@ -1,0 +1,1806 @@
+{
+	"info": {
+		"_postman_id": "77a4e6a9-abd5-4c09-ad6e-2fb4016ea2df",
+		"name": "eLearning",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17917001"
+	},
+	"item": [
+		{
+			"name": "desafios_professor",
+			"item": [
+				{
+					"name": "desafio_professor_status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafio/professor/{{status}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafio",
+								"professor",
+								"{{status}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desafio_corrigir",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafio/corrigir",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafio",
+								"corrigir"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desafio_corrigir_visualizar",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/corrigir",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafio",
+								"{{idDesafio}}",
+								"corrigir"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desafio_corrigir_concluir",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/corrigir",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafio",
+								"{{idDesafio}}",
+								"corrigir"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desafio_corrigir_rejeitar",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/corrigir",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafio",
+								"{{idDesafio}}",
+								"corrigir"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "notificacao",
+			"item": [
+				{
+					"name": "notificacoes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/notificacao",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"notificacao"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "usuario_notificacao",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/usuario/notificacao",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"usuario",
+								"notificacao"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notificacoes_visualizadas",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/notificacao",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"notificacao"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notificacao_visualizar",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/notificacao/{{idNotificacao}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"notificacao",
+								"{{idNotificacao}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "conquistas",
+			"item": [
+				{
+					"name": "conquistas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquistas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquistas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "limpar_carrinho",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquistas/carrinho",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquistas",
+								"carrinho"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ver_carrinho",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquistas/carrinho",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquistas",
+								"carrinho"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ver_historico_compra",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquistas/historico",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquistas",
+								"historico"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "efetuar_compra",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquistas/carrinho",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquistas",
+								"carrinho"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "adicionar_carrinho",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquista/{{idConquista}}/carrinho",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquista",
+								"{{idConquista}}",
+								"carrinho"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remover_carrinho",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/conquista/{{idConquista}}/carrinho",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"conquista",
+								"{{idConquista}}",
+								"carrinho"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "disciplina",
+			"item": [
+				{
+					"name": "disciplinas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/disciplina",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"disciplina"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desafios_disciplina",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/desafios/disciplina/{{idDisciplina}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"desafios",
+								"disciplina",
+								"{{idDisciplina}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "batalhas",
+			"item": [
+				{
+					"name": "cadastrar_batalha",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"descricao\": \"Batalha teste 11\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "adicionar_desafio_batalha",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/desafio/{{idDesafio}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"desafio",
+								"{{idDesafio}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "batalhas_desafio",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/desafio",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"desafio"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "batalhas_desafio_naoinclusos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/desafio/naoincluso",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"desafio",
+								"naoincluso"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remover_desafio_batalha",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/desafio/{{idDesafio}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"desafio",
+								"{{idDesafio}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "batalhas_por_status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalhas/status/{{statusBatalha}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalhas",
+								"status",
+								"{{statusBatalha}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "alterar_batalha",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"descricao\": \"Batalha teste 111\",\n    \"statusBatalha\": \"ATIVO\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "excluir_batalha",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "visualizar_batalha",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "batalhas_aluno",
+			"item": [
+				{
+					"name": "batalha_aluno_novo",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/aluno/novo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"aluno",
+								"novo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "batalha_aluno",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/aluno",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"aluno"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "aceitar_batalha_aluno",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/aluno",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"aluno"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "desistir_batalha_aluno",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-access-tokens",
+								"value": "{{usuarioLogado}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/elearning/batalha/{{idBatalha}}/aluno",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"elearning",
+								"batalha",
+								"{{idBatalha}}",
+								"aluno"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "escolas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/escolas",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"escolas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "duck_tales_inicializacao",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/usuario/inicializa",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"usuario",
+						"inicializa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "autentica",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"matricula\": \"02468\",\r\n    \"senha\": \"123456\",\r\n    \"escola\": \"6f9f2771-43f7-414d-a5cf-b67eb7eec2b7\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/autentica",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"autentica"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usuario",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/usuario",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"usuario"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "aluno_tarefa",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/aluno/tarefa",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"aluno",
+						"tarefa"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafios",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafios_aceitos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafios/aluno",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafios",
+						"aluno"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafios_aceitos_status",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafios/aluno/{{status}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafios",
+						"aluno",
+						"{{status}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_aceitar",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/aluno",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"aluno"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usuario_disciplina",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"disciplina_favorita1\": \"ae329bd8-7044-21a3-7df9-e4c6f10daca5\",\n    \"disciplina_favorita2\": \"16062888-c923-425b-9aa2-6093474ea9e6\",\n    \"disciplina_favorita3\": \"33abcb79-286a-20f6-d2ea-dd0b5edfff3a\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/usuario/disciplina",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"usuario",
+						"disciplina"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_cadastrar",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"Desafio de teste\",\r\n    \"descricao\": \"Descrição do desafio de teste\",\r\n    \"url\": \"https://google.com.br\",\r\n    \"dataExpiracao\": \"2007-03-04T21:08:12Z\",\r\n    \"nivelDificuldade\": 3,\r\n    \"pontuacao\": 300,\r\n    \"liberarDesafio\": false,\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_listar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"titulo do desafio\",\r\n    \"descricao\": \"descricao do desafio\",\r\n    \"url\": \"https://www.bing.com/\",\r\n    \"dataExpiracao\": \"10/02/2022\",\r\n    \"nivelDificuldade\": 3,\r\n    \"pontuacao\": 300,\r\n    \"liberarDesafio\": false,\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_visualizar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"titulo do desafio\",\r\n    \"descricao\": \"descricao do desafio\",\r\n    \"url\": \"https://www.bing.com/\",\r\n    \"dataExpiracao\": \"10/02/2022\",\r\n    \"nivelDificuldade\": 3,\r\n    \"pontuacao\": 300,\r\n    \"liberarDesafio\": false,\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_alterar",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dataExpiracao\": \"2022-12-26T00:00:00Z\",\r\n    \"descricao\": \"Descrição alterada adfadfasdfasdfasdfasd\",\r\n    \"disciplina\": \"Português\",\r\n    \"disciplinaId\": \"fc60557c-0422-42d9-a770-7c870e760ad9\",\r\n    \"id\": \"09b14fa5-2aee-4df7-9190-610c67fd7a0c\",\r\n    \"nivelDificuldade\": 1,\r\n    \"pontuacao\": 100,\r\n    \"professor\": \"Arnaldo - Português\",\r\n    \"professorId\": \"dce14522-4789-4aa4-acce-f0028fa564fc\",\r\n    \"statusDesafio\": 0,\r\n    \"titulo\": \"Título alterado asdfasdfasdfasdfasdfasdfas\",\r\n    \"turma\": \"8a ano - Turma A\",\r\n    \"turmaId\": \"0ff65288-eadf-4ef1-858e-012d8d2f3d32\",\r\n    \"url\": \"https://duckduckgo.com/fadfasdfasdfasdfasdfasdfasdf\",\r\n    \"liberarDesafio\":false,\r\n    \"encerrarDesafio\":true\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_professor_excluir",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_concluir",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/aluno",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"aluno"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_concluir_professor",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_rejeitar",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/aluno",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"aluno"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_rejeitar_professor",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/professor",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"professor"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "desafio_atributos",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/desafio/{{idDesafio}}/atributos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"desafio",
+						"{{idDesafio}}",
+						"atributos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "turma",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "x-access-tokens",
+						"value": "{{usuarioLogado}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/elearning/turma",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"elearning",
+						"turma"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "usuarioLogado",
+			"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJ1c3VhcmlvSWQiOiJkMDg3M2I3ZC1jODY2LTQ5ODktYTYwMy0yNGVmYTVlNGM4NDkiLCJleHAiOjE3MDczMDM1NzN9.wqlMpHwu4BmIQgkw1WQQAH60w76UGlJaKYPYJwkB1b_u4sukL4gVI0YliVPscfo21LHO3ICxg9IqKyOOwJuAPg"
+		},
+		{
+			"key": "idDisciplina",
+			"value": "fc60557c-0422-42d9-a770-7c870e760ad9"
+		},
+		{
+			"key": "idDesafio",
+			"value": "a8c2b09a-4f7e-4ef3-b6fe-fd660cc3aa9d"
+		},
+		{
+			"key": "status",
+			"value": "ATIVO",
+			"type": "string"
+		},
+		{
+			"key": "idNotificacao",
+			"value": "39fea5a8-9ee4-4604-b527-88e4c3e44fc6",
+			"type": "string"
+		},
+		{
+			"key": "idConquista",
+			"value": "e7e9e6d3-b166-07d3-cc3b-212ca2c59813",
+			"type": "string"
+		},
+		{
+			"key": "idBatalha",
+			"value": "83629f24-d564-4691-89d8-b4854f812b45",
+			"type": "string"
+		},
+		{
+			"key": "statusBatalha",
+			"value": "ATIVO",
+			"type": "string"
+		}
+	]
+}

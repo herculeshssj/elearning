@@ -68,3 +68,36 @@ VALUES('9e4730f5-00bf-4bd2-bf2b-cd1e8dbcb943', 'b8ac0842-a124-420a-9e4a-c0e4b0bc
 INSERT INTO public.professor_turma
 (id, id_pessoa, id_turma)
 VALUES('913874f1-5d80-429a-88d5-345229c2b05c', '991926f5-8f34-4b21-9556-800de93692d1', 'c4804698-ce2d-40bb-ba78-93486cf6aaf7');
+
+/**********************************************************/
+
+select * from escola e;
+select * from pessoa p ;
+
+-- Professores - 9 professores - P0001 à P0009
+select * from pessoa p where matricula like 'P%';
+-- Alunos - 15 alunos - A0001 à A0015
+select * from pessoa p where matricula like 'A%';
+
+-- 9 disciplinas
+select * from disciplina d 
+inner join professor_disciplina pd on pd.id_disciplina = d.id 
+inner join pessoa p on p.id = pd.id_pessoa 
+where p.id_escola = '12c8d180-5fe7-47df-a056-f19b56cac966';
+
+-- Turmas
+select * from turma t ;
+select * from professor_turma pt 
+select * from aluno_turma at2 ;
+
+
+-- Atributos
+select * from atributo a ;
+select * from pessoa_atributo pa ;
+
+
+-- Desafios
+select * from desafio d 
+
+
+

@@ -14,7 +14,7 @@ mod_desafio = Blueprint('desafio', __name__, url_prefix='/elearning')
 @mod_desafio.route('/desafios', methods=['GET'])
 @token_required
 def buscar_todos_desafios_disponiveis(current_user):
-    # Traz todos os desafios publicados por todos os professores para todas as turmas
+    # Traz todos os desafios publicados por todos os professores para todas as turmas da escola do aluno
     desafios = Desafio.query.filter_by(statusDesafio=StatusDesafio.Publicado.value).all()
 
     resultado = []
@@ -26,11 +26,15 @@ def buscar_todos_desafios_disponiveis(current_user):
             if pessoaDesafio is not None:
                 continue
 
-            # Recupera o nome do professor
-            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
-
             # Recupera a disciplina
             disciplina = Disciplina.query.filter_by(id=desafio.disciplinaId).first()
+
+            # Verifica se a disciplina pertence à escola do aluno
+            if disciplina.escolaId != current_user.escolaId:
+                continue
+
+            # Recupera o nome do professor
+            professor = Pessoa.query.filter_by(id=desafio.professorId).first()
 
             # Recupera a turma
             turma = Turma.query.filter_by(id=desafio.turmaId).first()
@@ -38,7 +42,6 @@ def buscar_todos_desafios_disponiveis(current_user):
             # Recupera a pontuação do desafio
             atributo = Atributo.query.filter_by(nome='PONTUACAO_DESAFIO').first()
             desafioAtributo = DesafioAtributo.query.filter_by(atributoId=atributo.id, desafioId=desafio.id).first()
-
 
             dados = {}
             dados['id'] = desafio.id

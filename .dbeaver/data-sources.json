@@ -13,7 +13,7 @@
 				"url": "jdbc:postgresql://10.0.0.178:5432/elearning",
 				"configurationType": "MANUAL",
 				"home": "postgresql_client",
-				"type": "dev",
+				"type": "prod",
 				"properties": {
 					"connectTimeout": "20",
 					"loginTimeout": "20"
@@ -103,6 +103,18 @@
 		}
 	},
 	"connection-types": {
+		"prod": {
+			"name": "Produção",
+			"color": "org.jkiss.dbeaver.color.connectionType.prod.background",
+			"description": "Banco de dados de produção",
+			"auto-commit": false,
+			"confirm-execute": true,
+			"confirm-data-change": true,
+			"smart-commit": false,
+			"smart-commit-recover": false,
+			"auto-close-transactions": true,
+			"close-transactions-period": 600
+		},
 		"dev": {
 			"name": "Desenvolvimento",
 			"color": "255,255,255",

@@ -45,15 +45,63 @@ update disciplina set descricao = 'Quer viajar o mundo, assistir suas séries fa
 
 ---
 
+-- Inclusão de novas disciplinas
+SELECT * from disciplina d ;
+insert into disciplina (id, nome, id_escola) values (generate_uuid(), 'Biologia', '12c8d180-5fe7-47df-a056-f19b56cac966');
+insert into disciplina (id, nome, id_escola) values (generate_uuid(), 'Sociologia', '12c8d180-5fe7-47df-a056-f19b56cac966');
+insert into disciplina (id, nome, id_escola) values (generate_uuid(), 'Filosofia', '12c8d180-5fe7-47df-a056-f19b56cac966');
+
 Biologia:
-Seu corpo é uma máquina surreal e o planeta um ecossistema gigante cheio de vida! Em Biologia, você vai desvendar os mistérios da natureza, entender como as plantas respiram, os animais se comportam e como a gente funciona. Prepare-se para se surpreender com o ciclo da vida!
+update disciplina set descricao = 'Seu corpo é uma máquina surreal e o planeta um ecossistema gigante cheio de vida! Em Biologia, você vai desvendar os mistérios da natureza, entender como as plantas respiram, os animais se comportam e como a gente funciona. Prepare-se para se surpreender com o ciclo da vida!' where id = 'd4d53490-dfb4-1ff8-f984-999dc0537511';
 
 ---
 
 Sociologia:
-Por que as pessoas se juntam em grupos? Como a internet mudou o nosso jeito de viver? Em Sociologia, você vai desvendar os mistérios das relações humanas, entender como a sociedade funciona e descobrir seu papel nesse tabuleiro gigante. Prepare-se para analisar o mundo ao seu redor!
+update disciplina set descricao = 'Por que as pessoas se juntam em grupos? Como a internet mudou o nosso jeito de viver? Em Sociologia, você vai desvendar os mistérios das relações humanas, entender como a sociedade funciona e descobrir seu papel nesse tabuleiro gigante. Prepare-se para analisar o mundo ao seu redor!' where id = '3c700076-5780-a312-f6c8-62278a6283f3';
 
 ---
 
 Filosofia:
-Já se perguntou "Por quê?" para tudo? O que é a felicidade? Qual o sentido da vida? Em Filosofia, você não recebe respostas prontas, mas sim as ferramentas para pensar por si mesmo! Embarque numa jornada de questionamentos, amplie sua mente e descubra novas formas de ver o mundo. Prepare-se para uma aventura cerebral!
+update disciplina set descricao = 'Já se perguntou "Por quê?" para tudo? O que é a felicidade? Qual o sentido da vida? Em Filosofia, você não recebe respostas prontas, mas sim as ferramentas para pensar por si mesmo! Embarque numa jornada de questionamentos, amplie sua mente e descubra novas formas de ver o mundo. Prepare-se para uma aventura cerebral!' where id = 'bef8a6f6-43ec-977e-37cd-607f958d80b6';
+
+
+
+/********************************************************/
+-- Associação de novos professores para ministrar as novas disciplinas
+select * from escola e ; -- 12c8d180-5fe7-47df-a056-f19b56cac966
+select * from pessoa p ;
+insert into pessoa (id, nome, matricula, senha, vinculo, ativo, id_escola)
+values (generate_uuid(), 'Victor Damasceno', 'P0010', 'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', 'PROFESSOR', true,'12c8d180-5fe7-47df-a056-f19b56cac966');
+insert into pessoa (id, nome, matricula, senha, vinculo, ativo, id_escola)
+values (generate_uuid(), 'Gláucia Figueiredo', 'P0011', 'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', 'PROFESSOR', true, '12c8d180-5fe7-47df-a056-f19b56cac966');
+insert into pessoa (id, nome, matricula, senha, vinculo, ativo, id_escola)
+values (generate_uuid(), 'Roberto Silva', 'P0012', 'sha256$W7AnBYSa26vjksei$ef66b3021af926eee24eb9409ac8d7bf8b10a2d725707aab5e5cca4843092c86', 'PROFESSOR', true, '12c8d180-5fe7-47df-a056-f19b56cac966');
+
+select * from professor_turma pt ;
+select * from turma;
+-- Turma A - c4804698-ce2d-40bb-ba78-93486cf6aaf7
+-- Turma B - 862818d9-ca05-d01c-d81b-f69109ed5c29
+
+-- Alocando os professores que faltam na turma A
+insert into professor_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'e2956892-1605-a4d2-99f7-513780c192ae','c4804698-ce2d-40bb-ba78-93486cf6aaf7');
+insert into professor_turma (id, id_pessoa, id_turma) values (generate_uuid(), '72cd23bd-aa1a-7dc3-c6a7-93c9d39d267b','c4804698-ce2d-40bb-ba78-93486cf6aaf7');
+insert into professor_turma (id, id_pessoa, id_turma) values (generate_uuid(), 'e2e69644-4cc6-d6d8-f897-f6c6615016f6','c4804698-ce2d-40bb-ba78-93486cf6aaf7');
+
+-- Alocando todos os professores na turma B
+insert into professor_turma (id, id_pessoa, id_turma)
+	select
+	generate_uuid(),
+	id_pessoa,
+	'862818d9-ca05-d01c-d81b-f69109ed5c29'
+	from professor_turma 
+	where 
+	id_turma = 'c4804698-ce2d-40bb-ba78-93486cf6aaf7';
+	
+
+-- Alocando os professores novos nas suas disciplinas
+select * from professor_disciplina pd ;
+select * from disciplina d ;
+
+insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(),'e2956892-1605-a4d2-99f7-513780c192ae','d4d53490-dfb4-1ff8-f984-999dc0537511');
+insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(),'72cd23bd-aa1a-7dc3-c6a7-93c9d39d267b','3c700076-5780-a312-f6c8-62278a6283f3');
+insert into professor_disciplina (id, id_pessoa, id_disciplina) values (generate_uuid(),'e2e69644-4cc6-d6d8-f897-f6c6615016f6','bef8a6f6-43ec-977e-37cd-607f958d80b6');
